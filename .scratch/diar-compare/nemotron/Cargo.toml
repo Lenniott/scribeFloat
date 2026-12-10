@@ -1,0 +1,12 @@
+[package]
+name = "diar_nemotron"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# 0.3.8 targets Nemotron-3; pin ort to rc.13 (^rc.13 resolves to rc.15 and breaks).
+parakeet-rs = { version = "=0.3.8", features = ["sortformer"] }
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "download-binaries"] }
+hound = "3.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

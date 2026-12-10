@@ -1,0 +1,165 @@
+{
+  "model": "sortformer-v2",
+  "ranges": [
+    {
+      "end_ms": 4159,
+      "speaker_id": 0,
+      "start_ms": 0
+    },
+    {
+      "end_ms": 29519,
+      "speaker_id": 1,
+      "start_ms": 4091
+    },
+    {
+      "end_ms": 32639,
+      "speaker_id": 1,
+      "start_ms": 31771
+    },
+    {
+      "end_ms": 33199,
+      "speaker_id": 2,
+      "start_ms": 32171
+    },
+    {
+      "end_ms": 77199,
+      "speaker_id": 2,
+      "start_ms": 35131
+    },
+    {
+      "end_ms": 101359,
+      "speaker_id": 2,
+      "start_ms": 78091
+    },
+    {
+      "end_ms": 116719,
+      "speaker_id": 3,
+      "start_ms": 101371
+    },
+    {
+      "end_ms": 121199,
+      "speaker_id": 0,
+      "start_ms": 117291
+    },
+    {
+      "end_ms": 118479,
+      "speaker_id": 2,
+      "start_ms": 117371
+    },
+    {
+      "end_ms": 143039,
+      "speaker_id": 2,
+      "start_ms": 120251
+    },
+    {
+      "end_ms": 152879,
+      "speaker_id": 3,
+      "start_ms": 142171
+    },
+    {
+      "end_ms": 157679,
+      "speaker_id": 3,
+      "start_ms": 153371
+    },
+    {
+      "end_ms": 159199,
+      "speaker_id": 3,
+      "start_ms": 158331
+    },
+    {
+      "end_ms": 162879,
+      "speaker_id": 0,
+      "start_ms": 159611
+    },
+    {
+      "end_ms": 165199,
+      "speaker_id": 3,
+      "start_ms": 163051
+    },
+    {
+      "end_ms": 168079,
+      "speaker_id": 2,
+      "start_ms": 164251
+    },
+    {
+      "end_ms": 173359,
+      "speaker_id": 2,
+      "start_ms": 168411
+    },
+    {
+      "end_ms": 179359,
+      "speaker_id": 3,
+      "start_ms": 173131
+    },
+    {
+      "end_ms": 185039,
+      "speaker_id": 2,
+      "start_ms": 177691
+    },
+    {
+      "end_ms": 190319,
+      "speaker_id": 3,
+      "start_ms": 185451
+    },
+    {
+      "end_ms": 194959,
+      "speaker_id": 3,
+      "start_ms": 190971
+    },
+    {
+      "end_ms": 194719,
+      "speaker_id": 2,
+      "start_ms": 191531
+    },
+    {
+      "end_ms": 196079,
+      "speaker_id": 0,
+      "start_ms": 195131
+    },
+    {
+      "end_ms": 206479,
+      "speaker_id": 3,
+      "start_ms": 196011
+    },
+    {
+      "end_ms": 206719,
+      "speaker_id": 1,
+      "start_ms": 205611
+    },
+    {
+      "end_ms": 210799,
+      "speaker_id": 1,
+      "start_ms": 207851
+    },
+    {
+      "end_ms": 216719,
+      "speaker_id": 1,
+      "start_ms": 211611
+    },
+    {
+      "end_ms": 222639,
+      "speaker_id": 0,
+      "start_ms": 218011
+    },
+    {
+      "end_ms": 223919,
+      "speaker_id": 3,
+      "start_ms": 222571
+    },
+    {
+      "end_ms": 243599,
+      "speaker_id": 1,
+      "start_ms": 223611
+    },
+    {
+      "end_ms": 244319,
+      "speaker_id": 3,
+      "start_ms": 243691
+    },
+    {
+      "end_ms": 262079,
+      "speaker_id": 1,
+      "start_ms": 245691
+    }
+  ]
+}

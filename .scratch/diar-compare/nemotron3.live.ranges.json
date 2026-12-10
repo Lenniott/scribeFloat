@@ -1,0 +1,1655 @@
+{
+  "model": "nemotron3-v3-live",
+  "ranges": [
+    {
+      "end_ms": 1440,
+      "speaker_id": 0,
+      "start_ms": 720
+    },
+    {
+      "end_ms": 2160,
+      "speaker_id": 0,
+      "start_ms": 1440
+    },
+    {
+      "end_ms": 2880,
+      "speaker_id": 0,
+      "start_ms": 2160
+    },
+    {
+      "end_ms": 3600,
+      "speaker_id": 0,
+      "start_ms": 2880
+    },
+    {
+      "end_ms": 5040,
+      "speaker_id": 1,
+      "start_ms": 4320
+    },
+    {
+      "end_ms": 5760,
+      "speaker_id": 1,
+      "start_ms": 5040
+    },
+    {
+      "end_ms": 7200,
+      "speaker_id": 1,
+      "start_ms": 6480
+    },
+    {
+      "end_ms": 7920,
+      "speaker_id": 1,
+      "start_ms": 7200
+    },
+    {
+      "end_ms": 8640,
+      "speaker_id": 1,
+      "start_ms": 7920
+    },
+    {
+      "end_ms": 9360,
+      "speaker_id": 1,
+      "start_ms": 8640
+    },
+    {
+      "end_ms": 10080,
+      "speaker_id": 1,
+      "start_ms": 9360
+    },
+    {
+      "end_ms": 10800,
+      "speaker_id": 1,
+      "start_ms": 10361
+    },
+    {
+      "end_ms": 12240,
+      "speaker_id": 1,
+      "start_ms": 11520
+    },
+    {
+      "end_ms": 12960,
+      "speaker_id": 1,
+      "start_ms": 12240
+    },
+    {
+      "end_ms": 13680,
+      "speaker_id": 1,
+      "start_ms": 12960
+    },
+    {
+      "end_ms": 14289,
+      "speaker_id": 1,
+      "start_ms": 13680
+    },
+    {
+      "end_ms": 15120,
+      "speaker_id": 1,
+      "start_ms": 14411
+    },
+    {
+      "end_ms": 15840,
+      "speaker_id": 1,
+      "start_ms": 15120
+    },
+    {
+      "end_ms": 16560,
+      "speaker_id": 1,
+      "start_ms": 15840
+    },
+    {
+      "end_ms": 17139,
+      "speaker_id": 1,
+      "start_ms": 16560
+    },
+    {
+      "end_ms": 18000,
+      "speaker_id": 1,
+      "start_ms": 17341
+    },
+    {
+      "end_ms": 18720,
+      "speaker_id": 1,
+      "start_ms": 18000
+    },
+    {
+      "end_ms": 19440,
+      "speaker_id": 1,
+      "start_ms": 18720
+    },
+    {
+      "end_ms": 20160,
+      "speaker_id": 1,
+      "start_ms": 19440
+    },
+    {
+      "end_ms": 20880,
+      "speaker_id": 1,
+      "start_ms": 20160
+    },
+    {
+      "end_ms": 21600,
+      "speaker_id": 1,
+      "start_ms": 20880
+    },
+    {
+      "end_ms": 22320,
+      "speaker_id": 1,
+      "start_ms": 21600
+    },
+    {
+      "end_ms": 23760,
+      "speaker_id": 1,
+      "start_ms": 23040
+    },
+    {
+      "end_ms": 24480,
+      "speaker_id": 1,
+      "start_ms": 23760
+    },
+    {
+      "end_ms": 25200,
+      "speaker_id": 1,
+      "start_ms": 24480
+    },
+    {
+      "end_ms": 25920,
+      "speaker_id": 1,
+      "start_ms": 25200
+    },
+    {
+      "end_ms": 26439,
+      "speaker_id": 1,
+      "start_ms": 25920
+    },
+    {
+      "end_ms": 27360,
+      "speaker_id": 1,
+      "start_ms": 26681
+    },
+    {
+      "end_ms": 28080,
+      "speaker_id": 1,
+      "start_ms": 27360
+    },
+    {
+      "end_ms": 28800,
+      "speaker_id": 1,
+      "start_ms": 28080
+    },
+    {
+      "end_ms": 29349,
+      "speaker_id": 1,
+      "start_ms": 28800
+    },
+    {
+      "end_ms": 32400,
+      "speaker_id": 1,
+      "start_ms": 31731
+    },
+    {
+      "end_ms": 33059,
+      "speaker_id": 2,
+      "start_ms": 32400
+    },
+    {
+      "end_ms": 36000,
+      "speaker_id": 2,
+      "start_ms": 35280
+    },
+    {
+      "end_ms": 37440,
+      "speaker_id": 2,
+      "start_ms": 36720
+    },
+    {
+      "end_ms": 38160,
+      "speaker_id": 2,
+      "start_ms": 37440
+    },
+    {
+      "end_ms": 38880,
+      "speaker_id": 2,
+      "start_ms": 38160
+    },
+    {
+      "end_ms": 39600,
+      "speaker_id": 2,
+      "start_ms": 38880
+    },
+    {
+      "end_ms": 40320,
+      "speaker_id": 2,
+      "start_ms": 39600
+    },
+    {
+      "end_ms": 41040,
+      "speaker_id": 2,
+      "start_ms": 40320
+    },
+    {
+      "end_ms": 41760,
+      "speaker_id": 2,
+      "start_ms": 41040
+    },
+    {
+      "end_ms": 42480,
+      "speaker_id": 2,
+      "start_ms": 41760
+    },
+    {
+      "end_ms": 43200,
+      "speaker_id": 2,
+      "start_ms": 42480
+    },
+    {
+      "end_ms": 43920,
+      "speaker_id": 2,
+      "start_ms": 43200
+    },
+    {
+      "end_ms": 44640,
+      "speaker_id": 2,
+      "start_ms": 43920
+    },
+    {
+      "end_ms": 46080,
+      "speaker_id": 2,
+      "start_ms": 45360
+    },
+    {
+      "end_ms": 46800,
+      "speaker_id": 2,
+      "start_ms": 46080
+    },
+    {
+      "end_ms": 48240,
+      "speaker_id": 2,
+      "start_ms": 47520
+    },
+    {
+      "end_ms": 48960,
+      "speaker_id": 2,
+      "start_ms": 48240
+    },
+    {
+      "end_ms": 49680,
+      "speaker_id": 2,
+      "start_ms": 48960
+    },
+    {
+      "end_ms": 50400,
+      "speaker_id": 2,
+      "start_ms": 49680
+    },
+    {
+      "end_ms": 51120,
+      "speaker_id": 2,
+      "start_ms": 50400
+    },
+    {
+      "end_ms": 51840,
+      "speaker_id": 2,
+      "start_ms": 51120
+    },
+    {
+      "end_ms": 52560,
+      "speaker_id": 2,
+      "start_ms": 51840
+    },
+    {
+      "end_ms": 53280,
+      "speaker_id": 2,
+      "start_ms": 52560
+    },
+    {
+      "end_ms": 53939,
+      "speaker_id": 2,
+      "start_ms": 53280
+    },
+    {
+      "end_ms": 54720,
+      "speaker_id": 2,
+      "start_ms": 54000
+    },
+    {
+      "end_ms": 55440,
+      "speaker_id": 2,
+      "start_ms": 54720
+    },
+    {
+      "end_ms": 56160,
+      "speaker_id": 2,
+      "start_ms": 55440
+    },
+    {
+      "end_ms": 56880,
+      "speaker_id": 2,
+      "start_ms": 56160
+    },
+    {
+      "end_ms": 57600,
+      "speaker_id": 2,
+      "start_ms": 56880
+    },
+    {
+      "end_ms": 58320,
+      "speaker_id": 2,
+      "start_ms": 57621
+    },
+    {
+      "end_ms": 59040,
+      "speaker_id": 2,
+      "start_ms": 58320
+    },
+    {
+      "end_ms": 59760,
+      "speaker_id": 2,
+      "start_ms": 59321
+    },
+    {
+      "end_ms": 60480,
+      "speaker_id": 2,
+      "start_ms": 59760
+    },
+    {
+      "end_ms": 61200,
+      "speaker_id": 2,
+      "start_ms": 60480
+    },
+    {
+      "end_ms": 61920,
+      "speaker_id": 2,
+      "start_ms": 61200
+    },
+    {
+      "end_ms": 62640,
+      "speaker_id": 2,
+      "start_ms": 61920
+    },
+    {
+      "end_ms": 63360,
+      "speaker_id": 2,
+      "start_ms": 62640
+    },
+    {
+      "end_ms": 64080,
+      "speaker_id": 2,
+      "start_ms": 63360
+    },
+    {
+      "end_ms": 64800,
+      "speaker_id": 2,
+      "start_ms": 64080
+    },
+    {
+      "end_ms": 65520,
+      "speaker_id": 2,
+      "start_ms": 64800
+    },
+    {
+      "end_ms": 66240,
+      "speaker_id": 2,
+      "start_ms": 65520
+    },
+    {
+      "end_ms": 66960,
+      "speaker_id": 2,
+      "start_ms": 66240
+    },
+    {
+      "end_ms": 68389,
+      "speaker_id": 2,
+      "start_ms": 67721
+    },
+    {
+      "end_ms": 69120,
+      "speaker_id": 2,
+      "start_ms": 68421
+    },
+    {
+      "end_ms": 69840,
+      "speaker_id": 2,
+      "start_ms": 69120
+    },
+    {
+      "end_ms": 70560,
+      "speaker_id": 2,
+      "start_ms": 69840
+    },
+    {
+      "end_ms": 71280,
+      "speaker_id": 2,
+      "start_ms": 70560
+    },
+    {
+      "end_ms": 72000,
+      "speaker_id": 2,
+      "start_ms": 71280
+    },
+    {
+      "end_ms": 72720,
+      "speaker_id": 2,
+      "start_ms": 72000
+    },
+    {
+      "end_ms": 73440,
+      "speaker_id": 2,
+      "start_ms": 72720
+    },
+    {
+      "end_ms": 74880,
+      "speaker_id": 2,
+      "start_ms": 74160
+    },
+    {
+      "end_ms": 75600,
+      "speaker_id": 2,
+      "start_ms": 74880
+    },
+    {
+      "end_ms": 76320,
+      "speaker_id": 2,
+      "start_ms": 75600
+    },
+    {
+      "end_ms": 77040,
+      "speaker_id": 2,
+      "start_ms": 76320
+    },
+    {
+      "end_ms": 79200,
+      "speaker_id": 2,
+      "start_ms": 78480
+    },
+    {
+      "end_ms": 79920,
+      "speaker_id": 2,
+      "start_ms": 79200
+    },
+    {
+      "end_ms": 80640,
+      "speaker_id": 2,
+      "start_ms": 79920
+    },
+    {
+      "end_ms": 81360,
+      "speaker_id": 2,
+      "start_ms": 80640
+    },
+    {
+      "end_ms": 82080,
+      "speaker_id": 2,
+      "start_ms": 81361
+    },
+    {
+      "end_ms": 82779,
+      "speaker_id": 2,
+      "start_ms": 82080
+    },
+    {
+      "end_ms": 83520,
+      "speaker_id": 2,
+      "start_ms": 82800
+    },
+    {
+      "end_ms": 83520,
+      "speaker_id": 0,
+      "start_ms": 83001
+    },
+    {
+      "end_ms": 84240,
+      "speaker_id": 2,
+      "start_ms": 83520
+    },
+    {
+      "end_ms": 84960,
+      "speaker_id": 2,
+      "start_ms": 84240
+    },
+    {
+      "end_ms": 85680,
+      "speaker_id": 2,
+      "start_ms": 84960
+    },
+    {
+      "end_ms": 86400,
+      "speaker_id": 2,
+      "start_ms": 85871
+    },
+    {
+      "end_ms": 87120,
+      "speaker_id": 2,
+      "start_ms": 86400
+    },
+    {
+      "end_ms": 88560,
+      "speaker_id": 2,
+      "start_ms": 87840
+    },
+    {
+      "end_ms": 89280,
+      "speaker_id": 2,
+      "start_ms": 88560
+    },
+    {
+      "end_ms": 90000,
+      "speaker_id": 2,
+      "start_ms": 89280
+    },
+    {
+      "end_ms": 90720,
+      "speaker_id": 2,
+      "start_ms": 90000
+    },
+    {
+      "end_ms": 91440,
+      "speaker_id": 2,
+      "start_ms": 90720
+    },
+    {
+      "end_ms": 92139,
+      "speaker_id": 2,
+      "start_ms": 91440
+    },
+    {
+      "end_ms": 92880,
+      "speaker_id": 2,
+      "start_ms": 92251
+    },
+    {
+      "end_ms": 93600,
+      "speaker_id": 2,
+      "start_ms": 92880
+    },
+    {
+      "end_ms": 94320,
+      "speaker_id": 2,
+      "start_ms": 93600
+    },
+    {
+      "end_ms": 95040,
+      "speaker_id": 2,
+      "start_ms": 94320
+    },
+    {
+      "end_ms": 95760,
+      "speaker_id": 2,
+      "start_ms": 95040
+    },
+    {
+      "end_ms": 96480,
+      "speaker_id": 2,
+      "start_ms": 95760
+    },
+    {
+      "end_ms": 97200,
+      "speaker_id": 2,
+      "start_ms": 96480
+    },
+    {
+      "end_ms": 97920,
+      "speaker_id": 2,
+      "start_ms": 97200
+    },
+    {
+      "end_ms": 99360,
+      "speaker_id": 2,
+      "start_ms": 98791
+    },
+    {
+      "end_ms": 100080,
+      "speaker_id": 2,
+      "start_ms": 99360
+    },
+    {
+      "end_ms": 100800,
+      "speaker_id": 2,
+      "start_ms": 100080
+    },
+    {
+      "end_ms": 102240,
+      "speaker_id": 3,
+      "start_ms": 101520
+    },
+    {
+      "end_ms": 102960,
+      "speaker_id": 3,
+      "start_ms": 102240
+    },
+    {
+      "end_ms": 103680,
+      "speaker_id": 3,
+      "start_ms": 102960
+    },
+    {
+      "end_ms": 104400,
+      "speaker_id": 3,
+      "start_ms": 103680
+    },
+    {
+      "end_ms": 105120,
+      "speaker_id": 3,
+      "start_ms": 104400
+    },
+    {
+      "end_ms": 105840,
+      "speaker_id": 3,
+      "start_ms": 105120
+    },
+    {
+      "end_ms": 107280,
+      "speaker_id": 3,
+      "start_ms": 106560
+    },
+    {
+      "end_ms": 108000,
+      "speaker_id": 3,
+      "start_ms": 107280
+    },
+    {
+      "end_ms": 108720,
+      "speaker_id": 3,
+      "start_ms": 108000
+    },
+    {
+      "end_ms": 109440,
+      "speaker_id": 3,
+      "start_ms": 108720
+    },
+    {
+      "end_ms": 110160,
+      "speaker_id": 3,
+      "start_ms": 109440
+    },
+    {
+      "end_ms": 110880,
+      "speaker_id": 3,
+      "start_ms": 110160
+    },
+    {
+      "end_ms": 111600,
+      "speaker_id": 3,
+      "start_ms": 110880
+    },
+    {
+      "end_ms": 112320,
+      "speaker_id": 3,
+      "start_ms": 111600
+    },
+    {
+      "end_ms": 113040,
+      "speaker_id": 3,
+      "start_ms": 112320
+    },
+    {
+      "end_ms": 113760,
+      "speaker_id": 3,
+      "start_ms": 113040
+    },
+    {
+      "end_ms": 114480,
+      "speaker_id": 3,
+      "start_ms": 113760
+    },
+    {
+      "end_ms": 115200,
+      "speaker_id": 3,
+      "start_ms": 114581
+    },
+    {
+      "end_ms": 115920,
+      "speaker_id": 3,
+      "start_ms": 115200
+    },
+    {
+      "end_ms": 116569,
+      "speaker_id": 3,
+      "start_ms": 115920
+    },
+    {
+      "end_ms": 117360,
+      "speaker_id": 0,
+      "start_ms": 116901
+    },
+    {
+      "end_ms": 118080,
+      "speaker_id": 2,
+      "start_ms": 117360
+    },
+    {
+      "end_ms": 118800,
+      "speaker_id": 0,
+      "start_ms": 118080
+    },
+    {
+      "end_ms": 119520,
+      "speaker_id": 0,
+      "start_ms": 118800
+    },
+    {
+      "end_ms": 119520,
+      "speaker_id": 2,
+      "start_ms": 119021
+    },
+    {
+      "end_ms": 120240,
+      "speaker_id": 0,
+      "start_ms": 119520
+    },
+    {
+      "end_ms": 120759,
+      "speaker_id": 0,
+      "start_ms": 120240
+    },
+    {
+      "end_ms": 120960,
+      "speaker_id": 2,
+      "start_ms": 120240
+    },
+    {
+      "end_ms": 121680,
+      "speaker_id": 2,
+      "start_ms": 120960
+    },
+    {
+      "end_ms": 122400,
+      "speaker_id": 2,
+      "start_ms": 121680
+    },
+    {
+      "end_ms": 123069,
+      "speaker_id": 2,
+      "start_ms": 122400
+    },
+    {
+      "end_ms": 123840,
+      "speaker_id": 2,
+      "start_ms": 123120
+    },
+    {
+      "end_ms": 124560,
+      "speaker_id": 2,
+      "start_ms": 123840
+    },
+    {
+      "end_ms": 125280,
+      "speaker_id": 2,
+      "start_ms": 124560
+    },
+    {
+      "end_ms": 126000,
+      "speaker_id": 2,
+      "start_ms": 125280
+    },
+    {
+      "end_ms": 126720,
+      "speaker_id": 2,
+      "start_ms": 126000
+    },
+    {
+      "end_ms": 127440,
+      "speaker_id": 2,
+      "start_ms": 126720
+    },
+    {
+      "end_ms": 128089,
+      "speaker_id": 2,
+      "start_ms": 127440
+    },
+    {
+      "end_ms": 129600,
+      "speaker_id": 2,
+      "start_ms": 128880
+    },
+    {
+      "end_ms": 130320,
+      "speaker_id": 2,
+      "start_ms": 129600
+    },
+    {
+      "end_ms": 130909,
+      "speaker_id": 2,
+      "start_ms": 130320
+    },
+    {
+      "end_ms": 131760,
+      "speaker_id": 2,
+      "start_ms": 131040
+    },
+    {
+      "end_ms": 132480,
+      "speaker_id": 2,
+      "start_ms": 131760
+    },
+    {
+      "end_ms": 133200,
+      "speaker_id": 2,
+      "start_ms": 132480
+    },
+    {
+      "end_ms": 133920,
+      "speaker_id": 2,
+      "start_ms": 133200
+    },
+    {
+      "end_ms": 134640,
+      "speaker_id": 2,
+      "start_ms": 133920
+    },
+    {
+      "end_ms": 135299,
+      "speaker_id": 2,
+      "start_ms": 134640
+    },
+    {
+      "end_ms": 136080,
+      "speaker_id": 2,
+      "start_ms": 135360
+    },
+    {
+      "end_ms": 136800,
+      "speaker_id": 2,
+      "start_ms": 136080
+    },
+    {
+      "end_ms": 137520,
+      "speaker_id": 2,
+      "start_ms": 136800
+    },
+    {
+      "end_ms": 138240,
+      "speaker_id": 2,
+      "start_ms": 137520
+    },
+    {
+      "end_ms": 138960,
+      "speaker_id": 2,
+      "start_ms": 138240
+    },
+    {
+      "end_ms": 139549,
+      "speaker_id": 2,
+      "start_ms": 138960
+    },
+    {
+      "end_ms": 140400,
+      "speaker_id": 2,
+      "start_ms": 139771
+    },
+    {
+      "end_ms": 141120,
+      "speaker_id": 2,
+      "start_ms": 140400
+    },
+    {
+      "end_ms": 141840,
+      "speaker_id": 2,
+      "start_ms": 141120
+    },
+    {
+      "end_ms": 143280,
+      "speaker_id": 3,
+      "start_ms": 142560
+    },
+    {
+      "end_ms": 144000,
+      "speaker_id": 3,
+      "start_ms": 143280
+    },
+    {
+      "end_ms": 144720,
+      "speaker_id": 3,
+      "start_ms": 144000
+    },
+    {
+      "end_ms": 145440,
+      "speaker_id": 3,
+      "start_ms": 144720
+    },
+    {
+      "end_ms": 146160,
+      "speaker_id": 3,
+      "start_ms": 145440
+    },
+    {
+      "end_ms": 146880,
+      "speaker_id": 3,
+      "start_ms": 146160
+    },
+    {
+      "end_ms": 147600,
+      "speaker_id": 3,
+      "start_ms": 146880
+    },
+    {
+      "end_ms": 148320,
+      "speaker_id": 3,
+      "start_ms": 147600
+    },
+    {
+      "end_ms": 149040,
+      "speaker_id": 3,
+      "start_ms": 148320
+    },
+    {
+      "end_ms": 149759,
+      "speaker_id": 3,
+      "start_ms": 149040
+    },
+    {
+      "end_ms": 150480,
+      "speaker_id": 3,
+      "start_ms": 149760
+    },
+    {
+      "end_ms": 151200,
+      "speaker_id": 3,
+      "start_ms": 150480
+    },
+    {
+      "end_ms": 151920,
+      "speaker_id": 3,
+      "start_ms": 151200
+    },
+    {
+      "end_ms": 152640,
+      "speaker_id": 3,
+      "start_ms": 151920
+    },
+    {
+      "end_ms": 153360,
+      "speaker_id": 0,
+      "start_ms": 152681
+    },
+    {
+      "end_ms": 154080,
+      "speaker_id": 3,
+      "start_ms": 153360
+    },
+    {
+      "end_ms": 154800,
+      "speaker_id": 3,
+      "start_ms": 154080
+    },
+    {
+      "end_ms": 155520,
+      "speaker_id": 3,
+      "start_ms": 154800
+    },
+    {
+      "end_ms": 156240,
+      "speaker_id": 3,
+      "start_ms": 155520
+    },
+    {
+      "end_ms": 156960,
+      "speaker_id": 3,
+      "start_ms": 156240
+    },
+    {
+      "end_ms": 157589,
+      "speaker_id": 3,
+      "start_ms": 156960
+    },
+    {
+      "end_ms": 159120,
+      "speaker_id": 3,
+      "start_ms": 158400
+    },
+    {
+      "end_ms": 160560,
+      "speaker_id": 0,
+      "start_ms": 159840
+    },
+    {
+      "end_ms": 160369,
+      "speaker_id": 2,
+      "start_ms": 159840
+    },
+    {
+      "end_ms": 161280,
+      "speaker_id": 0,
+      "start_ms": 160560
+    },
+    {
+      "end_ms": 162000,
+      "speaker_id": 0,
+      "start_ms": 161280
+    },
+    {
+      "end_ms": 162720,
+      "speaker_id": 0,
+      "start_ms": 162000
+    },
+    {
+      "end_ms": 163440,
+      "speaker_id": 3,
+      "start_ms": 162991
+    },
+    {
+      "end_ms": 164880,
+      "speaker_id": 2,
+      "start_ms": 164160
+    },
+    {
+      "end_ms": 164769,
+      "speaker_id": 3,
+      "start_ms": 164160
+    },
+    {
+      "end_ms": 165600,
+      "speaker_id": 2,
+      "start_ms": 164880
+    },
+    {
+      "end_ms": 166320,
+      "speaker_id": 2,
+      "start_ms": 165600
+    },
+    {
+      "end_ms": 167040,
+      "speaker_id": 2,
+      "start_ms": 166320
+    },
+    {
+      "end_ms": 167760,
+      "speaker_id": 2,
+      "start_ms": 167040
+    },
+    {
+      "end_ms": 169200,
+      "speaker_id": 2,
+      "start_ms": 168480
+    },
+    {
+      "end_ms": 169920,
+      "speaker_id": 2,
+      "start_ms": 169200
+    },
+    {
+      "end_ms": 170640,
+      "speaker_id": 2,
+      "start_ms": 169920
+    },
+    {
+      "end_ms": 171360,
+      "speaker_id": 2,
+      "start_ms": 170640
+    },
+    {
+      "end_ms": 172080,
+      "speaker_id": 2,
+      "start_ms": 171360
+    },
+    {
+      "end_ms": 172800,
+      "speaker_id": 2,
+      "start_ms": 172080
+    },
+    {
+      "end_ms": 173520,
+      "speaker_id": 3,
+      "start_ms": 173071
+    },
+    {
+      "end_ms": 174240,
+      "speaker_id": 3,
+      "start_ms": 173520
+    },
+    {
+      "end_ms": 174960,
+      "speaker_id": 3,
+      "start_ms": 174240
+    },
+    {
+      "end_ms": 175680,
+      "speaker_id": 3,
+      "start_ms": 174960
+    },
+    {
+      "end_ms": 176400,
+      "speaker_id": 3,
+      "start_ms": 175680
+    },
+    {
+      "end_ms": 177120,
+      "speaker_id": 3,
+      "start_ms": 176400
+    },
+    {
+      "end_ms": 177840,
+      "speaker_id": 3,
+      "start_ms": 177120
+    },
+    {
+      "end_ms": 178560,
+      "speaker_id": 2,
+      "start_ms": 177840
+    },
+    {
+      "end_ms": 178560,
+      "speaker_id": 3,
+      "start_ms": 177840
+    },
+    {
+      "end_ms": 179280,
+      "speaker_id": 2,
+      "start_ms": 178560
+    },
+    {
+      "end_ms": 179229,
+      "speaker_id": 3,
+      "start_ms": 178560
+    },
+    {
+      "end_ms": 180000,
+      "speaker_id": 2,
+      "start_ms": 179280
+    },
+    {
+      "end_ms": 180720,
+      "speaker_id": 2,
+      "start_ms": 180000
+    },
+    {
+      "end_ms": 181440,
+      "speaker_id": 2,
+      "start_ms": 180720
+    },
+    {
+      "end_ms": 182160,
+      "speaker_id": 2,
+      "start_ms": 181440
+    },
+    {
+      "end_ms": 182880,
+      "speaker_id": 2,
+      "start_ms": 182160
+    },
+    {
+      "end_ms": 183600,
+      "speaker_id": 2,
+      "start_ms": 182880
+    },
+    {
+      "end_ms": 184320,
+      "speaker_id": 2,
+      "start_ms": 183671
+    },
+    {
+      "end_ms": 185040,
+      "speaker_id": 2,
+      "start_ms": 184320
+    },
+    {
+      "end_ms": 185679,
+      "speaker_id": 2,
+      "start_ms": 185040
+    },
+    {
+      "end_ms": 185760,
+      "speaker_id": 3,
+      "start_ms": 185311
+    },
+    {
+      "end_ms": 186480,
+      "speaker_id": 3,
+      "start_ms": 185760
+    },
+    {
+      "end_ms": 187079,
+      "speaker_id": 3,
+      "start_ms": 186480
+    },
+    {
+      "end_ms": 187759,
+      "speaker_id": 3,
+      "start_ms": 187200
+    },
+    {
+      "end_ms": 188640,
+      "speaker_id": 3,
+      "start_ms": 187920
+    },
+    {
+      "end_ms": 190080,
+      "speaker_id": 3,
+      "start_ms": 189360
+    },
+    {
+      "end_ms": 191520,
+      "speaker_id": 3,
+      "start_ms": 190911
+    },
+    {
+      "end_ms": 192240,
+      "speaker_id": 2,
+      "start_ms": 191771
+    },
+    {
+      "end_ms": 192960,
+      "speaker_id": 2,
+      "start_ms": 192240
+    },
+    {
+      "end_ms": 193680,
+      "speaker_id": 4,
+      "start_ms": 192960
+    },
+    {
+      "end_ms": 194259,
+      "speaker_id": 2,
+      "start_ms": 193680
+    },
+    {
+      "end_ms": 194959,
+      "speaker_id": 2,
+      "start_ms": 194400
+    },
+    {
+      "end_ms": 195840,
+      "speaker_id": 0,
+      "start_ms": 195161
+    },
+    {
+      "end_ms": 197280,
+      "speaker_id": 4,
+      "start_ms": 196560
+    },
+    {
+      "end_ms": 198000,
+      "speaker_id": 4,
+      "start_ms": 197280
+    },
+    {
+      "end_ms": 199439,
+      "speaker_id": 4,
+      "start_ms": 198720
+    },
+    {
+      "end_ms": 200880,
+      "speaker_id": 4,
+      "start_ms": 200160
+    },
+    {
+      "end_ms": 201600,
+      "speaker_id": 4,
+      "start_ms": 200880
+    },
+    {
+      "end_ms": 202320,
+      "speaker_id": 4,
+      "start_ms": 201600
+    },
+    {
+      "end_ms": 203739,
+      "speaker_id": 3,
+      "start_ms": 203040
+    },
+    {
+      "end_ms": 204480,
+      "speaker_id": 3,
+      "start_ms": 203760
+    },
+    {
+      "end_ms": 205129,
+      "speaker_id": 3,
+      "start_ms": 204480
+    },
+    {
+      "end_ms": 205920,
+      "speaker_id": 3,
+      "start_ms": 205211
+    },
+    {
+      "end_ms": 206579,
+      "speaker_id": 1,
+      "start_ms": 205920
+    },
+    {
+      "end_ms": 207360,
+      "speaker_id": 3,
+      "start_ms": 206640
+    },
+    {
+      "end_ms": 208800,
+      "speaker_id": 1,
+      "start_ms": 208080
+    },
+    {
+      "end_ms": 209520,
+      "speaker_id": 1,
+      "start_ms": 208800
+    },
+    {
+      "end_ms": 210240,
+      "speaker_id": 1,
+      "start_ms": 209520
+    },
+    {
+      "end_ms": 210789,
+      "speaker_id": 1,
+      "start_ms": 210240
+    },
+    {
+      "end_ms": 212400,
+      "speaker_id": 1,
+      "start_ms": 211680
+    },
+    {
+      "end_ms": 213120,
+      "speaker_id": 1,
+      "start_ms": 212400
+    },
+    {
+      "end_ms": 213840,
+      "speaker_id": 1,
+      "start_ms": 213120
+    },
+    {
+      "end_ms": 214560,
+      "speaker_id": 1,
+      "start_ms": 213840
+    },
+    {
+      "end_ms": 216000,
+      "speaker_id": 1,
+      "start_ms": 215361
+    },
+    {
+      "end_ms": 216679,
+      "speaker_id": 1,
+      "start_ms": 216000
+    },
+    {
+      "end_ms": 218880,
+      "speaker_id": 0,
+      "start_ms": 218160
+    },
+    {
+      "end_ms": 219600,
+      "speaker_id": 0,
+      "start_ms": 218880
+    },
+    {
+      "end_ms": 219600,
+      "speaker_id": 2,
+      "start_ms": 218911
+    },
+    {
+      "end_ms": 220320,
+      "speaker_id": 0,
+      "start_ms": 219600
+    },
+    {
+      "end_ms": 221040,
+      "speaker_id": 0,
+      "start_ms": 220320
+    },
+    {
+      "end_ms": 221760,
+      "speaker_id": 0,
+      "start_ms": 221040
+    },
+    {
+      "end_ms": 222480,
+      "speaker_id": 0,
+      "start_ms": 221760
+    },
+    {
+      "end_ms": 223200,
+      "speaker_id": 3,
+      "start_ms": 222511
+    },
+    {
+      "end_ms": 223909,
+      "speaker_id": 3,
+      "start_ms": 223311
+    },
+    {
+      "end_ms": 224640,
+      "speaker_id": 1,
+      "start_ms": 223920
+    },
+    {
+      "end_ms": 225169,
+      "speaker_id": 0,
+      "start_ms": 224640
+    },
+    {
+      "end_ms": 225360,
+      "speaker_id": 1,
+      "start_ms": 224640
+    },
+    {
+      "end_ms": 226080,
+      "speaker_id": 1,
+      "start_ms": 225360
+    },
+    {
+      "end_ms": 227520,
+      "speaker_id": 1,
+      "start_ms": 226800
+    },
+    {
+      "end_ms": 228240,
+      "speaker_id": 1,
+      "start_ms": 227520
+    },
+    {
+      "end_ms": 228960,
+      "speaker_id": 1,
+      "start_ms": 228240
+    },
+    {
+      "end_ms": 229680,
+      "speaker_id": 1,
+      "start_ms": 228960
+    },
+    {
+      "end_ms": 230400,
+      "speaker_id": 1,
+      "start_ms": 229680
+    },
+    {
+      "end_ms": 231089,
+      "speaker_id": 1,
+      "start_ms": 230400
+    },
+    {
+      "end_ms": 231809,
+      "speaker_id": 3,
+      "start_ms": 231211
+    },
+    {
+      "end_ms": 231840,
+      "speaker_id": 1,
+      "start_ms": 231231
+    },
+    {
+      "end_ms": 232560,
+      "speaker_id": 1,
+      "start_ms": 231840
+    },
+    {
+      "end_ms": 233280,
+      "speaker_id": 1,
+      "start_ms": 232560
+    },
+    {
+      "end_ms": 234000,
+      "speaker_id": 1,
+      "start_ms": 233280
+    },
+    {
+      "end_ms": 234519,
+      "speaker_id": 0,
+      "start_ms": 234000
+    },
+    {
+      "end_ms": 234720,
+      "speaker_id": 1,
+      "start_ms": 234000
+    },
+    {
+      "end_ms": 236160,
+      "speaker_id": 1,
+      "start_ms": 235440
+    },
+    {
+      "end_ms": 237600,
+      "speaker_id": 1,
+      "start_ms": 236880
+    },
+    {
+      "end_ms": 238320,
+      "speaker_id": 1,
+      "start_ms": 237600
+    },
+    {
+      "end_ms": 239040,
+      "speaker_id": 1,
+      "start_ms": 238320
+    },
+    {
+      "end_ms": 239760,
+      "speaker_id": 1,
+      "start_ms": 239040
+    },
+    {
+      "end_ms": 240480,
+      "speaker_id": 1,
+      "start_ms": 239760
+    },
+    {
+      "end_ms": 241200,
+      "speaker_id": 1,
+      "start_ms": 240480
+    },
+    {
+      "end_ms": 241920,
+      "speaker_id": 1,
+      "start_ms": 241341
+    },
+    {
+      "end_ms": 242640,
+      "speaker_id": 1,
+      "start_ms": 241920
+    },
+    {
+      "end_ms": 243360,
+      "speaker_id": 1,
+      "start_ms": 242640
+    },
+    {
+      "end_ms": 243949,
+      "speaker_id": 3,
+      "start_ms": 243360
+    },
+    {
+      "end_ms": 244759,
+      "speaker_id": 3,
+      "start_ms": 244080
+    },
+    {
+      "end_ms": 246240,
+      "speaker_id": 1,
+      "start_ms": 245691
+    },
+    {
+      "end_ms": 246960,
+      "speaker_id": 1,
+      "start_ms": 246240
+    },
+    {
+      "end_ms": 247680,
+      "speaker_id": 1,
+      "start_ms": 246960
+    },
+    {
+      "end_ms": 248400,
+      "speaker_id": 1,
+      "start_ms": 247680
+    },
+    {
+      "end_ms": 249120,
+      "speaker_id": 1,
+      "start_ms": 248400
+    },
+    {
+      "end_ms": 249840,
+      "speaker_id": 1,
+      "start_ms": 249120
+    },
+    {
+      "end_ms": 250560,
+      "speaker_id": 1,
+      "start_ms": 249840
+    },
+    {
+      "end_ms": 251280,
+      "speaker_id": 1,
+      "start_ms": 250560
+    },
+    {
+      "end_ms": 252000,
+      "speaker_id": 1,
+      "start_ms": 251280
+    },
+    {
+      "end_ms": 252720,
+      "speaker_id": 1,
+      "start_ms": 252000
+    },
+    {
+      "end_ms": 253440,
+      "speaker_id": 1,
+      "start_ms": 252720
+    },
+    {
+      "end_ms": 254880,
+      "speaker_id": 1,
+      "start_ms": 254251
+    },
+    {
+      "end_ms": 255600,
+      "speaker_id": 1,
+      "start_ms": 254880
+    },
+    {
+      "end_ms": 257040,
+      "speaker_id": 1,
+      "start_ms": 256320
+    },
+    {
+      "end_ms": 257760,
+      "speaker_id": 1,
+      "start_ms": 257040
+    },
+    {
+      "end_ms": 259200,
+      "speaker_id": 1,
+      "start_ms": 258480
+    },
+    {
+      "end_ms": 259920,
+      "speaker_id": 1,
+      "start_ms": 259200
+    },
+    {
+      "end_ms": 260640,
+      "speaker_id": 1,
+      "start_ms": 259920
+    },
+    {
+      "end_ms": 261360,
+      "speaker_id": 1,
+      "start_ms": 260640
+    },
+    {
+      "end_ms": 261879,
+      "speaker_id": 1,
+      "start_ms": 261360
+    }
+  ]
+}

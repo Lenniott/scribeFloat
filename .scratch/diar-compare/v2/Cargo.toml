@@ -1,0 +1,12 @@
+[package]
+name = "diar_v2"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Match scribefloat lock: parakeet 0.3.6 + ort rc.13 (rc.15 breaks Session::builder API).
+parakeet-rs = { version = "=0.3.6", features = ["sortformer"] }
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "download-binaries"] }
+hound = "3.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

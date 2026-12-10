@@ -23,3 +23,6 @@ vite.config.ts.timestamp-*
 
 # Local capture fixtures (not for git — large binaries)
 /tests/*.wav
+
+# Scratch compare models (ONNX > GitHub 100MB limit)
+.scratch/diar-compare/models/

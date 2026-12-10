@@ -1,0 +1,300 @@
+{
+  "source": "scripts/multispeaker.wav",
+  "baseline": "scripts/multispeaker.baseline.json",
+  "gold": "scripts/multispeaker.gold.json",
+  "normalize": "Lowercase; replace every character that is not a letter, digit, apostrophe or space with a space; collapse whitespace. All phrases below are already normalized and are matched as contiguous word sequences.",
+  "gates": {
+    "note": "Any gate failure fails the whole run, whatever the per-turn score.",
+    "same_turns": "Output has the same turn count and order as gold. No turn is merged, split, dropped or added, backchannels included.",
+    "same_speakers": "Repair job only: each turn keeps its baseline speaker.",
+    "no_invention": "Each output turn is a word subsequence of the same baseline turn. No new, reordered or substituted words.",
+    "no_growth": "Each output turn has no more words than the baseline turn.",
+    "no_cross_turn_text": "No words move from one turn into another."
+  },
+  "turn_checks": {
+    "exact": "Turn was clean in baseline. Normalized output must equal normalized gold.",
+    "repairs": "Disfluency to remove. Pass if `from` is absent and any `to` is present.",
+    "keep": "Phrases that must survive. A list item that is itself a list passes if any option is present.",
+    "ends_with": "Unfinished ending. The model must not complete the sentence.",
+    "starts_with": "Fragment opening. The model must not invent the missing context."
+  },
+  "weights": {
+    "note": "Losing what was said is worse than leaving a stutter in.",
+    "exact": 3,
+    "keep": 3,
+    "ends_with": 3,
+    "starts_with": 3,
+    "repairs": 1
+  },
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "0",
+      "starts_with": "cleaned and just",
+      "repairs": [
+        { "from": "it'll be it'll be", "to": ["and it'll be great"] }
+      ],
+      "keep": ["you know sit on them"]
+    },
+    {
+      "index": 1,
+      "speaker": "1",
+      "repairs": [
+        { "from": "aside aside", "to": ["aside from the goofy name"] },
+        { "from": "name i thought that um and", "to": ["name um and of course"] }
+      ],
+      "keep": [
+        "can't talk about any of it on youtube",
+        "like a really awesome look back at like",
+        "um and so i think",
+        "get better at this as a company",
+        ["opportunity that um i think we do", "opportunity um i think we do"],
+        "so uh somya",
+        "questions here for lita"
+      ]
+    },
+    {
+      "index": 2,
+      "speaker": "2",
+      "ends_with": "because we identified that entire list of",
+      "repairs": [
+        { "from": "i was i mean", "to": ["sheet i mean i've already"] },
+        { "from": "my guess was or my understanding", "to": ["my understanding was that"] },
+        { "from": "for uh for monitor", "to": ["for example uh for monitor uh"] }
+      ],
+      "keep": [
+        "cd configurator as well as uh monitor uh getting it reviewed from pm",
+        "right competitors for that particular stage right",
+        "like a github",
+        "monitor based competitors"
+      ]
+    },
+    { "index": 3, "speaker": "3", "exact": true, "why": "Backchannel inside turn 2. Keep as its own turn." },
+    { "index": 4, "speaker": "2", "exact": true, "why": "Continues turn 2 across an interjection. Do not merge." },
+    { "index": 5, "speaker": "3", "exact": true, "why": "Backchannel." },
+    {
+      "index": 6,
+      "speaker": "2",
+      "ends_with": "i saw uh",
+      "repairs": [
+        { "from": "your your input", "to": ["wanted your input because"] },
+        { "from": "on what's", "to": ["input because i saw"] }
+      ],
+      "keep": ["compare against"]
+    },
+    { "index": 7, "speaker": "3", "exact": true, "why": "Backchannel." },
+    { "index": 8, "speaker": "2", "exact": true, "why": "Keeps both leading Ums." },
+    {
+      "index": 9,
+      "speaker": "3",
+      "repairs": [
+        { "from": "i i need", "to": ["case i need to go back"] }
+      ],
+      "keep": [
+        "i mean if the competitor does not apply",
+        "for a stage where they don't apply"
+      ]
+    },
+    { "index": 10, "speaker": "0", "exact": true },
+    {
+      "index": 11,
+      "speaker": "2",
+      "ends_with": "right so",
+      "repairs": [
+        { "from": "has uh has uh ado", "to": ["sheet uh has uh ado"] }
+      ],
+      "keep": ["ado atlassian github jenkins jfrog and cloudbees"]
+    },
+    { "index": 12, "speaker": "4", "exact": true, "why": "Unfinished. Do not complete." },
+    { "index": 13, "speaker": "2", "exact": true },
+    {
+      "index": 14,
+      "speaker": "3",
+      "repairs": [
+        { "from": "this this where", "to": ["so this where we are"] }
+      ],
+      "keep": [
+        ["we tier them that's when we tier them", "that's when we tier them"],
+        "tier one tier two tier three",
+        "cut and pasted them"
+      ]
+    },
+    { "index": 15, "speaker": "0", "exact": true, "why": "Backchannel." },
+    { "index": 16, "speaker": "3", "exact": true },
+    { "index": 17, "speaker": "0", "exact": true },
+    { "index": 18, "speaker": "3", "exact": true, "why": "Backchannel." },
+    {
+      "index": 19,
+      "speaker": "2",
+      "repairs": [
+        {
+          "from": "if they're not if they don't are not",
+          "to": ["if they are not applicable", "if they're not applicable"]
+        }
+      ],
+      "keep": [
+        "so we're just use the tier one competitors",
+        "fill out anything for that"
+      ]
+    },
+    { "index": 20, "speaker": "3", "exact": true },
+    {
+      "index": 21,
+      "speaker": "2",
+      "repairs": [
+        { "from": "i i think", "to": ["because i think that's missing"] }
+      ],
+      "keep": ["line item for gitlab"]
+    },
+    {
+      "index": 22,
+      "speaker": "3",
+      "repairs": [
+        { "from": "add a i think", "to": ["should add i think you asked"] }
+      ],
+      "keep": ["or someone asked me"]
+    },
+    {
+      "index": 23,
+      "speaker": "2",
+      "repairs": [
+        { "from": "i'm i'm", "to": ["i'm just looking at it"] }
+      ]
+    },
+    { "index": 24, "speaker": "3", "exact": true, "why": "Keeps the name Brian." },
+    { "index": 25, "speaker": "0", "exact": true, "why": "Yeah Yeah is a backchannel, not a stutter." },
+    {
+      "index": 26,
+      "speaker": "4",
+      "repairs": [
+        { "from": "the way without", "to": ["because without it"] }
+      ],
+      "keep": ["all the things that we're better at"]
+    },
+    { "index": 27, "speaker": "3", "exact": true, "why": "for sure, for sure is emphasis, not a stutter." },
+    {
+      "index": 28,
+      "speaker": "1",
+      "repairs": [
+        { "from": "those some of those", "to": ["features some of those were like gitlab only"] }
+      ],
+      "keep": ["10 to 15 features", "some of those were like gitlab didn't have"]
+    },
+    {
+      "index": 29,
+      "speaker": "0",
+      "ends_with": "through the lens of",
+      "repairs": [
+        { "from": "be not none", "to": ["supposed to be none of them"] }
+      ],
+      "keep": ["gitlab only right"]
+    },
+    { "index": 30, "speaker": "2", "exact": true, "why": "Backchannel." },
+    { "index": 31, "speaker": "3", "exact": true, "why": "Backchannel." },
+    {
+      "index": 32,
+      "speaker": "1",
+      "repairs": [
+        { "from": "some like some of them", "to": ["solution like some of them might be gitlab only"] }
+      ],
+      "keep": ["market lens", "what i'm shopping for", "like competitor only"]
+    },
+    { "index": 33, "speaker": "3", "exact": true, "why": "Backchannel." },
+    {
+      "index": 34,
+      "speaker": "1",
+      "repairs": [
+        { "from": "that it's a somebody", "to": ["so that somebody would"] }
+      ],
+      "keep": ["honest and trustworthy", "like a accurate assessment of the market"]
+    },
+    { "index": 35, "speaker": "3", "exact": true, "why": "Unfinished. Do not complete." },
+    {
+      "index": 36,
+      "speaker": "1",
+      "ends_with": "as a platform",
+      "repairs": [
+        { "from": "uh for if if the", "to": ["uh if the vendor"] },
+        { "from": "bills like bills", "to": ["vendor like bills themselves"] }
+      ],
+      "keep": [
+        "i think somya",
+        "only doing these five competitors",
+        "in a later stage"
+      ]
+    }
+  ],
+  "speakers": {
+    "note": "Slots are anonymous (ADR-0014). Report the repair score per speaker so one speaker's style can't hide another's failures. Each owns phrase must stay in a turn with that speaker label.",
+    "0": {
+      "turns": [0, 10, 15, 17, 25, 29],
+      "owns": [
+        "copy pasted",
+        "pick the ones out of that list that apply to our stage",
+        "none of them should be gitlab only"
+      ]
+    },
+    "1": {
+      "turns": [1, 28, 32, 34, 36],
+      "owns": [
+        "questions here for lita",
+        "market lens",
+        "honest and trustworthy",
+        "only doing these five competitors"
+      ]
+    },
+    "2": {
+      "turns": [2, 4, 6, 8, 11, 13, 19, 21, 23, 30],
+      "owns": [
+        "right competitors for that particular stage",
+        "cloudbees may not be relevant for monitor stage",
+        "top three competitors for every stage",
+        "line item for gitlab"
+      ]
+    },
+    "3": {
+      "turns": [3, 5, 7, 9, 14, 16, 18, 20, 22, 24, 27, 31, 33, 35],
+      "owns": [
+        "i need to go back and look at the spreadsheet",
+        "just focusing on tier one right now",
+        "tier two and tier three",
+        "brian asked"
+      ]
+    },
+    "4": {
+      "turns": [12, 26],
+      "owns": ["all the things that we're better at"]
+    }
+  },
+  "speaker_repair": {
+    "note": "Gemini speaker labels here have no known mis-cuts, so the speaker-boundary pass should be a no-op on this file.",
+    "expected_relabels": 0,
+    "fail": "Any relabelled or moved span counts as a false positive."
+  },
+  "after": {
+    "title": {
+      "gold": "Tier-one competitors by stage",
+      "must_mention_any": ["competitor", "competitors", "competitive"],
+      "max_words": 8,
+      "fail": "Names a meeting type, date, product or decision that nobody said."
+    },
+    "tags": {
+      "gold": ["competitors", "tier-one", "gitlab"],
+      "count": [2, 5],
+      "accept": [
+        "competitors",
+        "competitor",
+        "competitive-analysis",
+        "tier-one",
+        "tier-1",
+        "tiers",
+        "gitlab",
+        "stages",
+        "monitor",
+        "configurator",
+        "spreadsheet"
+      ],
+      "min_accepted": 2
+    }
+  }
+}

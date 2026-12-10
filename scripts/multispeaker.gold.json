@@ -1,0 +1,349 @@
+{
+  "source": "scripts/multispeaker.wav",
+  "baseline": "scripts/multispeaker.baseline.json",
+  "rule": "Gold deletes only the abandoned words of a stutter or restart within the same turn; the speaker's later attempt is kept. Fillers and discourse markers (um, uh, like, you know, I mean, yeah, mhm) are never deleted, even inside a restart. Emphatic repeats (for sure, for sure), rough grammar, and unfinished endings stay. Speakers, turn boundaries, and timings are unchanged. Compare case- and punctuation-insensitively.",
+  "turns": [
+    {
+      "index": 0,
+      "speaker": "0",
+      "start_ms": 0,
+      "end_ms": 4000,
+      "when": "during",
+      "text": "cleaned and just, you know, sit on them and it'll be great.",
+      "changed": true
+    },
+    {
+      "index": 1,
+      "speaker": "1",
+      "start_ms": 4000,
+      "end_ms": 32000,
+      "when": "during",
+      "text": "Aside from the goofy name, um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+      "changed": true
+    },
+    {
+      "index": 2,
+      "speaker": "2",
+      "start_ms": 32000,
+      "end_ms": 73000,
+      "when": "during",
+      "text": "Yes. So in the competitive sheet, I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+      "changed": true
+    },
+    {
+      "index": 3,
+      "speaker": "3",
+      "start_ms": 69000,
+      "end_ms": 69000,
+      "when": "during",
+      "text": "Yes.",
+      "changed": false
+    },
+    {
+      "index": 4,
+      "speaker": "2",
+      "start_ms": 74000,
+      "end_ms": 77000,
+      "when": "during",
+      "text": "competitors and partners for every single stage.",
+      "changed": false
+    },
+    {
+      "index": 5,
+      "speaker": "3",
+      "start_ms": 77000,
+      "end_ms": 78000,
+      "when": "during",
+      "text": "Mhm.",
+      "changed": false
+    },
+    {
+      "index": 6,
+      "speaker": "2",
+      "start_ms": 78000,
+      "end_ms": 87000,
+      "when": "during",
+      "text": "I thought we were going to be using those competitors to compare against. So I just wanted your input because I saw uh",
+      "changed": true
+    },
+    {
+      "index": 7,
+      "speaker": "3",
+      "start_ms": 87000,
+      "end_ms": 88000,
+      "when": "during",
+      "text": "Yes.",
+      "changed": false
+    },
+    {
+      "index": 8,
+      "speaker": "2",
+      "start_ms": 88000,
+      "end_ms": 102000,
+      "when": "during",
+      "text": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+      "changed": false
+    },
+    {
+      "index": 9,
+      "speaker": "3",
+      "start_ms": 102000,
+      "end_ms": 116000,
+      "when": "during",
+      "text": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+      "changed": true
+    },
+    {
+      "index": 10,
+      "speaker": "0",
+      "start_ms": 117000,
+      "end_ms": 121000,
+      "when": "during",
+      "text": "Yeah. I think it was copy pasted. Each one of them has the same.",
+      "changed": false
+    },
+    {
+      "index": 11,
+      "speaker": "2",
+      "start_ms": 121000,
+      "end_ms": 128000,
+      "when": "during",
+      "text": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+      "changed": true
+    },
+    {
+      "index": 12,
+      "speaker": "4",
+      "start_ms": 128000,
+      "end_ms": 129000,
+      "when": "during",
+      "text": "I thought we",
+      "changed": false
+    },
+    {
+      "index": 13,
+      "speaker": "2",
+      "start_ms": 129000,
+      "end_ms": 142000,
+      "when": "during",
+      "text": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+      "changed": false
+    },
+    {
+      "index": 14,
+      "speaker": "3",
+      "start_ms": 142000,
+      "end_ms": 153000,
+      "when": "during",
+      "text": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+      "changed": true
+    },
+    {
+      "index": 15,
+      "speaker": "0",
+      "start_ms": 153000,
+      "end_ms": 153000,
+      "when": "during",
+      "text": "Mm.",
+      "changed": false
+    },
+    {
+      "index": 16,
+      "speaker": "3",
+      "start_ms": 153000,
+      "end_ms": 159000,
+      "when": "during",
+      "text": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+      "changed": false
+    },
+    {
+      "index": 17,
+      "speaker": "0",
+      "start_ms": 160000,
+      "end_ms": 163000,
+      "when": "during",
+      "text": "So just pick the ones out of that list that apply to our stage.",
+      "changed": false
+    },
+    {
+      "index": 18,
+      "speaker": "3",
+      "start_ms": 163000,
+      "end_ms": 165000,
+      "when": "during",
+      "text": "Right.",
+      "changed": false
+    },
+    {
+      "index": 19,
+      "speaker": "2",
+      "start_ms": 165000,
+      "end_ms": 173000,
+      "when": "during",
+      "text": "So we're just use the tier one competitors and if they are not applicable, then we don't have to fill out anything for that.",
+      "changed": true
+    },
+    {
+      "index": 20,
+      "speaker": "3",
+      "start_ms": 173000,
+      "end_ms": 178000,
+      "when": "during",
+      "text": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+      "changed": false
+    },
+    {
+      "index": 21,
+      "speaker": "2",
+      "start_ms": 178000,
+      "end_ms": 186000,
+      "when": "during",
+      "text": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "changed": true
+    },
+    {
+      "index": 22,
+      "speaker": "3",
+      "start_ms": 186000,
+      "end_ms": 192000,
+      "when": "during",
+      "text": "Yeah, we should add. I think you asked me that before, right? Or someone asked me.",
+      "changed": true
+    },
+    {
+      "index": 23,
+      "speaker": "2",
+      "start_ms": 192000,
+      "end_ms": 193000,
+      "when": "during",
+      "text": "I'm just looking at it.",
+      "changed": true
+    },
+    {
+      "index": 24,
+      "speaker": "3",
+      "start_ms": 193000,
+      "end_ms": 194000,
+      "when": "during",
+      "text": "Brian asked.",
+      "changed": false
+    },
+    {
+      "index": 25,
+      "speaker": "0",
+      "start_ms": 194000,
+      "end_ms": 196000,
+      "when": "during",
+      "text": "Yeah. Yeah, we did.",
+      "changed": false
+    },
+    {
+      "index": 26,
+      "speaker": "4",
+      "start_ms": 196000,
+      "end_ms": 203000,
+      "when": "during",
+      "text": "Yeah, because without it, you're basically putting all the things that we're better at.",
+      "changed": true
+    },
+    {
+      "index": 27,
+      "speaker": "3",
+      "start_ms": 203000,
+      "end_ms": 206000,
+      "when": "during",
+      "text": "Yeah, for sure, for sure. Yeah.",
+      "changed": false
+    },
+    {
+      "index": 28,
+      "speaker": "1",
+      "start_ms": 206000,
+      "end_ms": 216000,
+      "when": "during",
+      "text": "Right, so Ideally when we pick like the 10 to 15 features, some of those were like GitLab only, some of those were like GitLab didn't have.",
+      "changed": true
+    },
+    {
+      "index": 29,
+      "speaker": "0",
+      "start_ms": 218000,
+      "end_ms": 222000,
+      "when": "during",
+      "text": "Well, I thought it was supposed to be none of them should be GitLab only, right? It should be all through the lens of",
+      "changed": true
+    },
+    {
+      "index": 30,
+      "speaker": "2",
+      "start_ms": 222000,
+      "end_ms": 223000,
+      "when": "during",
+      "text": "Yes.",
+      "changed": false
+    },
+    {
+      "index": 31,
+      "speaker": "3",
+      "start_ms": 223000,
+      "end_ms": 224000,
+      "when": "during",
+      "text": "Yeah. Yeah.",
+      "changed": false
+    },
+    {
+      "index": 32,
+      "speaker": "1",
+      "start_ms": 224000,
+      "end_ms": 236000,
+      "when": "during",
+      "text": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Like some of them might be GitLab only. Some of them might be like competitor only.",
+      "changed": true
+    },
+    {
+      "index": 33,
+      "speaker": "3",
+      "start_ms": 236000,
+      "end_ms": 237000,
+      "when": "during",
+      "text": "Yeah.",
+      "changed": false
+    },
+    {
+      "index": 34,
+      "speaker": "1",
+      "start_ms": 237000,
+      "end_ms": 243000,
+      "when": "during",
+      "text": "So that somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+      "changed": true
+    },
+    {
+      "index": 35,
+      "speaker": "3",
+      "start_ms": 243000,
+      "end_ms": 246000,
+      "when": "during",
+      "text": "They are. Yeah, it's",
+      "changed": false
+    },
+    {
+      "index": 36,
+      "speaker": "1",
+      "start_ms": 246000,
+      "end_ms": 262000,
+      "when": "stop",
+      "text": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh if the vendor like bills themselves as a platform,",
+      "changed": true
+    }
+  ],
+  "after": {
+    "when": "after",
+    "title": "Tier-one competitors by stage",
+    "tags": [
+      "competitors",
+      "tier-one",
+      "gitlab"
+    ]
+  }
+}

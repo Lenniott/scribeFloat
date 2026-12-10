@@ -7,7 +7,8 @@ pub mod types;
 #[cfg(test)]
 mod acl_capabilities_test;
 
-use std::sync::Arc;
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
 use tauri::{
     image::Image,
     menu::{Menu, MenuItem, PredefinedMenuItem},
@@ -15,6 +16,28 @@ use tauri::{
     AppHandle, Emitter, Manager, RunEvent, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
     WindowEvent,
 };
+
+/// Audio paths from OS Open With / argv that arrived before controllers were managed.
+struct PendingOsAudioPaths(Mutex<Vec<PathBuf>>);
+
+impl PendingOsAudioPaths {
+    fn new() -> Self {
+        Self(Mutex::new(Vec::new()))
+    }
+
+    fn push_all(&self, paths: Vec<PathBuf>) {
+        if paths.is_empty() {
+            return;
+        }
+        let mut guard = self.0.lock().unwrap_or_else(|p| p.into_inner());
+        guard.extend(paths);
+    }
+
+    fn take(&self) -> Vec<PathBuf> {
+        let mut guard = self.0.lock().unwrap_or_else(|p| p.into_inner());
+        std::mem::take(&mut *guard)
+    }
+}
 
 /// One-shot startup log. Captures the CPU, core counts, RAM, arch, and app version so
 /// user-reported performance issues can be correlated with their hardware without us
@@ -122,6 +145,7 @@ fn total_ram_bytes() -> Option<u64> {
 }
 
 pub(crate) const DICTATE_WINDOW_LABEL: &str = "dictate";
+pub(crate) const UPLOAD_HUD_WINDOW_LABEL: &str = "upload-hud";
 const HISTORY_WINDOW_LABEL: &str = "history";
 const ONBOARDING_WINDOW_LABEL: &str = "onboarding";
 
@@ -305,6 +329,118 @@ fn prewarm_dictate_window(app: &AppHandle) {
     })();
     if let Err(err) = result {
         tracing::warn!(error = %err, "failed to prewarm dictate window");
+    }
+}
+
+fn prewarm_upload_hud_window(app: &AppHandle) {
+    let result: tauri::Result<()> = (|| {
+        let (x, y) = primary_monitor_dictate_position(app);
+        WebviewWindowBuilder::new(
+            app,
+            UPLOAD_HUD_WINDOW_LABEL,
+            WebviewUrl::App("?view=upload-hud".into()),
+        )
+        .inner_size(DICTATE_WINDOW_W, DICTATE_WINDOW_H)
+        .decorations(false)
+        .resizable(false)
+        .always_on_top(true)
+        .skip_taskbar(true)
+        .shadow(true)
+        .position(x, y)
+        .visible(false)
+        .build()?;
+        Ok(())
+    })();
+    if let Err(err) = result {
+        tracing::warn!(error = %err, "failed to prewarm upload HUD window");
+    }
+}
+
+pub(crate) fn open_upload_hud_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
+    if let Some(window) = app.get_webview_window(UPLOAD_HUD_WINDOW_LABEL) {
+        let (x, y) = primary_monitor_dictate_position(app);
+        let _ = window.set_position(tauri::LogicalPosition::new(x, y));
+        window.show()?;
+        return Ok(window);
+    }
+
+    let (x, y) = primary_monitor_dictate_position(app);
+    let window = WebviewWindowBuilder::new(
+        app,
+        UPLOAD_HUD_WINDOW_LABEL,
+        WebviewUrl::App("?view=upload-hud".into()),
+    )
+    .inner_size(DICTATE_WINDOW_W, DICTATE_WINDOW_H)
+    .decorations(false)
+    .resizable(false)
+    .always_on_top(true)
+    .skip_taskbar(true)
+    .shadow(true)
+    .position(x, y)
+    .visible(true)
+    .build()?;
+    Ok(window)
+}
+
+pub(crate) fn hide_upload_hud_window(app: &AppHandle) {
+    if let Some(window) = app.get_webview_window(UPLOAD_HUD_WINDOW_LABEL) {
+        if let Err(err) = window.hide() {
+            tracing::debug!(error = %err, "failed to hide upload HUD");
+        }
+    }
+    platform::window_impl::sync_activation_policy(app);
+}
+
+/// Filter OS-opened paths to supported audio files / session folders, then start Upload-from-OS.
+pub(crate) fn handle_os_opened_audio(app: &AppHandle, paths: Vec<PathBuf>) {
+    let audio_paths: Vec<PathBuf> = paths
+        .into_iter()
+        .filter(|p| p.is_dir() || services::transcribe_input::is_supported_audio_file(p))
+        .collect();
+    if audio_paths.is_empty() {
+        return;
+    }
+
+    // Defer until setup finishes (controllers managed). Also buffer while onboarding is
+    // incomplete — save folder / model readiness aren't trustworthy yet.
+    let ctrl = app.try_state::<Arc<controllers::transcribe::TranscribeController>>();
+    let onboarding_done = app
+        .try_state::<Arc<services::config::ConfigService>>()
+        .is_some_and(|cfg| cfg.get().onboarding_complete);
+    if ctrl.is_none() || !onboarding_done {
+        if let Some(pending) = app.try_state::<PendingOsAudioPaths>() {
+            pending.push_all(audio_paths);
+        } else {
+            tracing::warn!("OS audio open ignored — app not ready and no pending buffer");
+        }
+        return;
+    }
+
+    let ctrl = ctrl.expect("checked above");
+    let as_strings: Vec<String> = audio_paths
+        .iter()
+        .map(|p| p.to_string_lossy().into_owned())
+        .collect();
+    controllers::transcribe::TranscribeController::start_from_os_open(
+        Arc::clone(&ctrl),
+        as_strings,
+    );
+}
+
+fn collect_argv_audio_paths() -> Vec<PathBuf> {
+    // Windows / Linux Open With passes plain paths on argv. Skip flags.
+    std::env::args()
+        .skip(1)
+        .filter(|arg| !arg.starts_with('-'))
+        .map(PathBuf::from)
+        .collect()
+}
+
+/// Flush buffered Open With paths (e.g. after onboarding completes).
+pub(crate) fn drain_pending_os_audio(app: &AppHandle) {
+    let pending = app.state::<PendingOsAudioPaths>().take();
+    if !pending.is_empty() {
+        handle_os_opened_audio(app, pending);
     }
 }
 
@@ -560,6 +696,7 @@ pub fn run() {
         )
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .manage(PendingOsAudioPaths::new())
         .setup(move |app| {
             let data_dir = app.path().app_data_dir()?;
             #[cfg(target_os = "macos")]
@@ -781,10 +918,27 @@ pub fn run() {
                 open_onboarding_window(app.handle())?;
             }
             prewarm_dictate_window(app.handle());
+            prewarm_upload_hud_window(app.handle());
             // Tao applies Regular activation at launch; `set_dock_visibility(false)` only runs when we
             // call it. Sync once after prewarm so a tray-only start hides the Dock (plist LSUIElement
             // is not sufficient on its own).
             platform::window_impl::sync_activation_policy(app.handle());
+
+            // Cold-start Open With: macOS may have buffered `RunEvent::Opened` paths; Windows
+            // passes files on argv. Drain after controllers exist so Upload-from-OS can start.
+            // Skip while onboarding is incomplete (paths stay in the pending buffer).
+            {
+                let mut pending = app.state::<PendingOsAudioPaths>().take();
+                #[cfg(any(windows, target_os = "linux"))]
+                pending.extend(collect_argv_audio_paths());
+                if !pending.is_empty() {
+                    if is_first_run {
+                        app.state::<PendingOsAudioPaths>().push_all(pending);
+                    } else {
+                        handle_os_opened_audio(app.handle(), pending);
+                    }
+                }
+            }
 
             // On first run, the save folder hasn't been confirmed via onboarding yet, so don't
             // touch it here — that's what fires the Documents-folder TCC prompt before the
@@ -857,8 +1011,10 @@ pub fn run() {
                 if let Err(err) = window.hide() {
                     tracing::debug!(label = window.label(), error = %err, "failed to hide window");
                 }
-                // Dictate is a HUD overlay — its close should never affect Dock visibility.
-                if window.label() != DICTATE_WINDOW_LABEL {
+                // Dictate / Upload HUDs are overlays — close must not affect Dock visibility.
+                if window.label() != DICTATE_WINDOW_LABEL
+                    && window.label() != UPLOAD_HUD_WINDOW_LABEL
+                {
                     platform::window_impl::sync_activation_policy(window.app_handle());
                 }
             }
@@ -920,6 +1076,8 @@ pub fn run() {
             commands::settings::settings_set_keep_wav,
             commands::settings::settings_get_save_transcripts_as_markdown,
             commands::settings::settings_set_save_transcripts_as_markdown,
+            commands::settings::settings_get_save_transcript_beside_source,
+            commands::settings::settings_set_save_transcript_beside_source,
             commands::settings::settings_get_user_display_name,
             commands::settings::settings_set_user_display_name,
             commands::dictate::dictate_cancel,
@@ -951,11 +1109,21 @@ pub fn run() {
             commands::transcribe::transcribe_start,
             commands::transcribe::transcribe_open_output,
             commands::transcribe::transcribe_show_window,
+            commands::transcribe::upload_hud_dismiss,
             commands::update::update_check,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app_handle, event| {
+            #[cfg(any(target_os = "macos", target_os = "ios"))]
+            if let RunEvent::Opened { urls } = &event {
+                let files = urls
+                    .iter()
+                    .filter_map(|url| url.to_file_path().ok())
+                    .collect::<Vec<_>>();
+                handle_os_opened_audio(app_handle, files);
+            }
+
             if let RunEvent::ExitRequested { code, api, .. } = event {
                 // Drop WhisperContext instances before audio teardown so Metal GPU
                 // resources are freed while the Rust runtime is still fully live.

@@ -26,6 +26,15 @@ pub struct TranscribeStartRequest {
     pub include_timestamps: Option<bool>,
 }
 
+/// What to do after a batch finishes (or fails to start).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TranscribeFollowUp {
+    /// In-app Upload start — no window choreography.
+    None,
+    /// OS Open With / file association: mini HUD then raise Upload.
+    OsOpen,
+}
+
 pub struct TranscribeController {
     inner: Mutex<Inner>,
     input: Arc<TranscribeInputService>,
@@ -83,6 +92,40 @@ impl TranscribeController {
     }
 
     pub fn start(this: Arc<Self>, request: TranscribeStartRequest) -> Result<(), String> {
+        Self::start_with_follow_up(this, request, TranscribeFollowUp::None)
+    }
+
+    /// Open With / file-association entry: show the Dictate-sized HUD, run Upload, then open the app.
+    pub fn start_from_os_open(this: Arc<Self>, input_paths: Vec<String>) {
+        if let Err(err) = crate::open_upload_hud_window(&this.app) {
+            tracing::warn!(error = %err, "failed to open upload HUD for OS open");
+        }
+        let request = TranscribeStartRequest {
+            input_paths: input_paths.clone(),
+            output_folder: None,
+            include_timestamps: None,
+        };
+        if let Err(err) =
+            Self::start_with_follow_up(Arc::clone(&this), request, TranscribeFollowUp::OsOpen)
+        {
+            tracing::warn!(error = %err, "OS open transcribe failed to start");
+            this.emit_queue_state(
+                TranscribeState::Error,
+                Vec::new(),
+                None,
+                None,
+                Some(err),
+            );
+            let _ = this.app.emit("upload://prefill-paths", &input_paths);
+            Self::schedule_os_open_hand_off(&this.app, None);
+        }
+    }
+
+    pub fn start_with_follow_up(
+        this: Arc<Self>,
+        request: TranscribeStartRequest,
+        follow_up: TranscribeFollowUp,
+    ) -> Result<(), String> {
         let cfg = this.config.get();
         let inputs = this.input.expand_inputs(&request.input_paths)?;
         let output_folder =
@@ -135,11 +178,15 @@ impl TranscribeController {
                     this.lock().state = TranscribeState::Done;
                     this.emit_queue_state(
                         TranscribeState::Done,
-                        final_queue,
+                        final_queue.clone(),
                         Some(1.0),
                         None,
                         None,
                     );
+                    if follow_up == TranscribeFollowUp::OsOpen {
+                        let _ = this.app.emit("upload://queue-sync", &final_queue);
+                        Self::schedule_os_open_hand_off(&this.app, Some(final_queue));
+                    }
                 }
                 Ok(Err(err)) => {
                     this.lock().state = TranscribeState::Error;
@@ -150,6 +197,9 @@ impl TranscribeController {
                         None,
                         Some(err),
                     );
+                    if follow_up == TranscribeFollowUp::OsOpen {
+                        Self::schedule_os_open_hand_off(&this.app, None);
+                    }
                 }
                 Err(err) => {
                     this.lock().state = TranscribeState::Error;
@@ -160,11 +210,29 @@ impl TranscribeController {
                         None,
                         Some(format!("transcribe task failed: {err}")),
                     );
+                    if follow_up == TranscribeFollowUp::OsOpen {
+                        Self::schedule_os_open_hand_off(&this.app, None);
+                    }
                 }
             }
         });
 
         Ok(())
+    }
+
+    fn schedule_os_open_hand_off(
+        app: &AppHandle,
+        _final_queue: Option<Vec<TranscribeQueueItem>>,
+    ) {
+        let app = app.clone();
+        tauri::async_runtime::spawn(async move {
+            // Match Dictate's brief complete-hold so the HUD can flash Done/Error.
+            tokio::time::sleep(std::time::Duration::from_millis(450)).await;
+            if let Err(err) = crate::open_transcribe_window(&app) {
+                tracing::warn!(error = %err, "failed to open Upload after OS open");
+            }
+            crate::hide_upload_hud_window(&app);
+        });
     }
 
     pub fn open_output_path(&self, path: &str) -> Result<(), String> {
@@ -208,11 +276,12 @@ impl TranscribeController {
         include_timestamps: bool,
         queue: &mut [TranscribeQueueItem],
     ) -> Result<Vec<TranscribeQueueItem>, String> {
-        // Snapshot once: history records always go to the save folder; `.md` is opt-in (and may
-        // target a different output folder).
+        // Snapshot once: history records always go to the save folder; `.md` and sibling `.txt`
+        // are independent opt-ins (`.md` may target a different output folder).
         let cfg = self.config.get();
         let save_folder = cfg.save_folder.clone();
         let markdown_on = cfg.save_transcripts_as_markdown;
+        let sidecar_txt_on = cfg.save_transcript_beside_source;
         for (index, input) in inputs.iter().enumerate() {
             if queue.get(index).is_none() {
                 continue;
@@ -352,6 +421,19 @@ impl TranscribeController {
                 None
             };
 
+            // Optional sibling plain text beside the source audio (`meeting.m4a` → `meeting.txt`).
+            // Failure here must not fail the Note — warn and continue.
+            if sidecar_txt_on {
+                let sidecar = sibling_txt_path(&input.source_path);
+                if let Err(err) = self.output.write_plain_transcript(&segments, &sidecar) {
+                    tracing::warn!(
+                        error = %err,
+                        path = %sidecar.display(),
+                        "failed to write sibling .txt transcript"
+                    );
+                }
+            }
+
             // Persist the canonical record — always, regardless of the markdown toggle.
             let mut record = HistoryRecord::from_transcribe(
                 input.display_name.clone(),
@@ -438,6 +520,11 @@ fn resolve_output_folder(
         return Err(format!("output folder `{chosen}` must be absolute"));
     }
     output.ensure_output_dir(path).map_err(|e| e.to_string())
+}
+
+/// `meeting.m4a` → `meeting.txt`; a session directory becomes `{dirname}.txt` beside it.
+fn sibling_txt_path(source: &Path) -> PathBuf {
+    source.with_extension("txt")
 }
 
 fn slugify(name: &str) -> String {
@@ -527,6 +614,18 @@ mod tests {
         // (1.0 + 0.0 + 0.5 + 1.0) / 4 = 0.625
         let p = overall_progress(&items);
         assert!((p - 0.625).abs() < 1e-5, "expected 0.625, got {p}");
+    }
+
+    #[test]
+    fn sibling_txt_path_replaces_audio_extension() {
+        assert_eq!(
+            sibling_txt_path(Path::new("/tmp/meeting.m4a")),
+            PathBuf::from("/tmp/meeting.txt")
+        );
+        assert_eq!(
+            sibling_txt_path(Path::new(r"C:\clips\call.wav")),
+            PathBuf::from(r"C:\clips\call.txt")
+        );
     }
 
     #[test]

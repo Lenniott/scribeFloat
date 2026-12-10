@@ -49,6 +49,13 @@ pub fn transcribe_show_window(app: AppHandle) -> Result<(), AppError> {
         .map_err(|e| AppError::Internal(e.to_string()))
 }
 
+/// Hide the Upload-from-OS progress HUD. Does not cancel an in-flight batch.
+#[tauri::command]
+pub fn upload_hud_dismiss(app: AppHandle) -> Result<(), AppError> {
+    crate::hide_upload_hud_window(&app);
+    Ok(())
+}
+
 fn validate_input_paths(paths: &[String]) -> Result<(), AppError> {
     if paths.is_empty() {
         return Err(AppError::InvalidInput(

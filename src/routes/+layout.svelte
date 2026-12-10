@@ -17,6 +17,7 @@
 	import Checkbox from '@components/controls/Checkbox.svelte';
 	import Modal from '@primitives/layout/Modal.svelte';
 	import DictateView from '@views/dictate.svelte';
+	import UploadHudView from '@views/upload_hud.svelte';
 	import OnboardingView from '@views/onboarding.svelte';
 	import { appState } from '@stores/appState.svelte';
 	import { scribe } from '@stores/scribeController.svelte';
@@ -204,6 +205,8 @@
 	<OnboardingView />
 {:else if viewParam === 'dictate'}
 	<DictateView />
+{:else if viewParam === 'upload-hud'}
+	<UploadHudView />
 {:else}
 	<div class="flex h-screen flex-col overflow-hidden bg-canvas">
 		<ShellTitleBar

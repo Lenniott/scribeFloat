@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-settings-get-save-transcript-beside-source"
+description = "Enables the settings_get_save_transcript_beside_source command without any pre-configured scope."
+commands.allow = ["settings_get_save_transcript_beside_source"]
+
+[[permission]]
+identifier = "deny-settings-get-save-transcript-beside-source"
+description = "Denies the settings_get_save_transcript_beside_source command without any pre-configured scope."
+commands.deny = ["settings_get_save_transcript_beside_source"]

@@ -5,7 +5,10 @@ pub fn sync_activation_policy(app: &tauri::AppHandle) {
     let has_visible_window = app
         .webview_windows()
         .iter()
-        .filter(|(label, _)| label.as_str() != crate::DICTATE_WINDOW_LABEL)
+        .filter(|(label, _)| {
+            let label = label.as_str();
+            label != crate::DICTATE_WINDOW_LABEL && label != crate::UPLOAD_HUD_WINDOW_LABEL
+        })
         .any(|(_, w)| w.is_visible().unwrap_or(false));
 
     set_has_visible_windows(app, has_visible_window);
@@ -13,8 +16,8 @@ pub fn sync_activation_policy(app: &tauri::AppHandle) {
 
 #[cfg(target_os = "macos")]
 pub fn set_has_visible_windows(app: &tauri::AppHandle, has_visible_window: bool) {
-    // The dictate HUD is intentionally excluded from Dock visibility — it is a
-    // floating overlay, not a user-facing content window. Only Scribe/Settings
+    // Dictate / Upload HUDs are intentionally excluded from Dock visibility — they are
+    // floating overlays, not user-facing content windows. Only the main shell
     // windows should cause the Dock icon to appear.
     // LSUIElement=true in Info.plist keeps us menu-bar-only by default; this
     // call makes the Dock icon appear/disappear as real windows open/close.

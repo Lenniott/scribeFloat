@@ -274,6 +274,35 @@
       "transcribe://item-progress",
       (event) => handleItemProgress(event.payload),
     );
+    const ulPrefill = await listen<string[]>("upload://prefill-paths", (event) => {
+      void queuePaths(event.payload);
+    });
+    const ulQueueSync = await listen<TranscribeQueueItemView[]>(
+      "upload://queue-sync",
+      (event) => {
+        const items = event.payload ?? [];
+        queue = items;
+        const anyError = items.some((item) => item.status === "ERROR");
+        const allDone =
+          items.length > 0 &&
+          items.every(
+            (item) => item.status === "DONE" || item.status === "ERROR",
+          );
+        if (allDone) {
+          phase = anyError ? "error" : "done";
+          rawProgress = 1;
+          capture.complete();
+          if (anyError) {
+            errorMessage = items
+              .map((item) => item.error)
+              .filter(Boolean)
+              .join("; ");
+          }
+        } else if (items.some((item) => item.status === "PROCESSING")) {
+          phase = "processing";
+        }
+      },
+    );
     const ulNativeDrop = embedded
       ? null
       : await getCurrentWindow().onDragDropEvent((event) => {
@@ -293,7 +322,13 @@
         void queuePaths(event.payload.paths);
       }
     });
-    unlisteners = [ulState, ulProgress, ...(ulNativeDrop ? [ulNativeDrop] : [])];
+    unlisteners = [
+      ulState,
+      ulProgress,
+      ulPrefill,
+      ulQueueSync,
+      ...(ulNativeDrop ? [ulNativeDrop] : []),
+    ];
   });
 
   onDestroy(() => {

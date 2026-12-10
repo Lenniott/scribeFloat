@@ -45,9 +45,9 @@ and an ADR (or an explicit park).
 - Gold bar is **discourse repair** (false starts, abandoned restarts, explicit
   self-corrections like “And no”), not um-stripping. Canonical pair:
   [research/sample-discourse-repair.md](research/sample-discourse-repair.md)
-  (exact human target; WAV fixture not in tree yet). Eval candidates on that
-  pair first — mumble-cleanup-style FTs (false start / repair) may matter as
-  much as BitVoice (punct + filler).
+  (exact human target; WAV at `scripts/test_cleanup_audio.wav`). Eval
+  candidates on that pair first — mumble-cleanup-style FTs (false start /
+  repair) may matter as much as BitVoice (punct + filler).
 
 ## Frontier
 

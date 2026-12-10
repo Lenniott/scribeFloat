@@ -290,22 +290,6 @@ pub fn settings_set_save_transcripts_as_markdown(
 }
 
 #[tauri::command]
-pub fn settings_get_save_transcript_beside_source(
-    ctrl: State<'_, Arc<SettingsController>>,
-) -> Result<bool, AppError> {
-    Ok(ctrl.get_save_transcript_beside_source())
-}
-
-#[tauri::command]
-pub fn settings_set_save_transcript_beside_source(
-    ctrl: State<'_, Arc<SettingsController>>,
-    enabled: bool,
-) -> Result<(), AppError> {
-    ctrl.set_save_transcript_beside_source(enabled)
-        .map_err(AppError::from)
-}
-
-#[tauri::command]
 pub fn settings_show_window(app: AppHandle) -> Result<(), AppError> {
     crate::open_settings_window(&app)
         .map(|_| ())

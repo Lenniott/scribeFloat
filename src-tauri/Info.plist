@@ -10,5 +10,38 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>ScribeFloat needs microphone access to capture and transcribe audio.</string>
+	<!--
+	  Document types for Finder → Open With. This key is applied after Tauri's
+	  fileAssociations merge, so it is the source of truth on macOS.
+	  Extensions alone are not enough on modern macOS — LSItemContentTypes
+	  (UTIs) is what Launch Services uses to populate the Open With menu.
+	-->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Audio File</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Default</string>
+			<key>CFBundleTypeExtensions</key>
+			<array>
+				<string>wav</string>
+				<string>mp3</string>
+				<string>m4a</string>
+				<string>ogg</string>
+				<string>flac</string>
+			</array>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.microsoft.waveform-audio</string>
+				<string>public.mp3</string>
+				<string>public.mpeg-4-audio</string>
+				<string>org.xiph.ogg-vorbis</string>
+				<string>org.xiph.flac</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

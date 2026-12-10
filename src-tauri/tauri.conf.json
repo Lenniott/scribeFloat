@@ -42,9 +42,16 @@
     "fileAssociations": [
       {
         "ext": ["wav", "mp3", "m4a", "ogg", "flac"],
-        "name": "Audio",
+        "name": "Audio File",
         "role": "Viewer",
-        "rank": "Alternate"
+        "rank": "Default",
+        "contentTypes": [
+          "com.microsoft.waveform-audio",
+          "public.mp3",
+          "public.mpeg-4-audio",
+          "org.xiph.ogg-vorbis",
+          "org.xiph.flac"
+        ]
       }
     ],
     "icon": [

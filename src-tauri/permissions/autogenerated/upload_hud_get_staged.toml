@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-upload-hud-get-staged"
+description = "Enables the upload_hud_get_staged command without any pre-configured scope."
+commands.allow = ["upload_hud_get_staged"]
+
+[[permission]]
+identifier = "deny-upload-hud-get-staged"
+description = "Denies the upload_hud_get_staged command without any pre-configured scope."
+commands.deny = ["upload_hud_get_staged"]

@@ -1,9 +1,12 @@
 [[set]]
 identifier = "upload-hud-overlay"
 description = """
-App commands for the Upload-from-OS HUD satellite (Dictate-sized progress pill).
+App commands for the Dock/Open With Upload staging popover.
 """
 permissions = [
   "allow-upload-hud-dismiss",
+  "allow-upload-hud-get-staged",
+  "allow-upload-hud-stage-path",
+  "allow-upload-hud-start",
   "allow-settings-get-theme-mode"
 ]

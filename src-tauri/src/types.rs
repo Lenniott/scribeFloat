@@ -108,12 +108,6 @@ pub struct Config {
     #[serde(default)]
     pub save_transcripts_as_markdown: bool,
 
-    /// When true, Upload also writes a plain-text transcript beside the source audio
-    /// (`meeting.m4a` → `meeting.txt`). Default OFF. Independent of the markdown toggle.
-    /// Does not copy or delete the source audio.
-    #[serde(default)]
-    pub save_transcript_beside_source: bool,
-
     /// Display name for the user in speaker-labelled transcripts. Default: "You".
     #[serde(default = "default_user_display_name")]
     pub user_display_name: String,
@@ -121,6 +115,7 @@ pub struct Config {
     // - voiceprint: voice_similarity_threshold, voice_learning_enabled,
     //   voice_embeddings_retention, voice_embeddings_encryption_required
     // - multi-model chooser: selected_model_id, scribe_model_path, dictate_model_id
+    // - save_transcript_beside_source (sibling .txt beside Upload audio)
 }
 
 impl Default for Config {
@@ -143,7 +138,6 @@ impl Default for Config {
             dictate_auto_paste: true,
             dictate_auto_enter: false,
             save_transcripts_as_markdown: false,
-            save_transcript_beside_source: false,
             user_display_name: default_user_display_name(),
         }
     }
@@ -1112,7 +1106,6 @@ mod tests {
         let old = r#"{"save_folder":"/tmp/x"}"#;
         let cfg: Config = serde_json::from_str(old).expect("deserialize old config");
         assert!(!cfg.save_transcripts_as_markdown);
-        assert!(!cfg.save_transcript_beside_source);
     }
 
     #[test]

@@ -14,7 +14,7 @@ Primary job — spoken repair (more important than filler stripping):
 - Drop false starts and abandoned attempts. Keep the restart the speaker committed to.
 - When the speaker clearly corrects themselves (e.g. "…just says what you want. And no. In a clean way…"), keep only the corrected continuation and remove the retracted words and the correction cue.
 - Remove pause ellipses when the sentence still reads cleanly without them.
-- Remove filler particles such as "um", "uh", "you know", "kind of", "sort of", and "like"/"so"/"just"/"well" only when they are hesitation, not part of meaning. Keep "like" in phrases such as "in like a clean way".
+- Remove filler particles such as "um", "uh", "you know", "kind of", "sort of", and "like"/"so"/"just"/"well" only when they are hesitation, not part of meaning. If a filler sits inside a retracted or abandoned clause, it is removed with that clause.
 
 Secondary polish:
 - Break into paragraphs on subject change (even if the prior sentence was unfinished).

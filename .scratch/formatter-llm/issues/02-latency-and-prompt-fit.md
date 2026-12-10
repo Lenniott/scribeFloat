@@ -16,8 +16,9 @@ inference stay off the Dictate critical path for long captures?
 ## Need
 
 - Primary eval: [discourse-repair gold pair](../research/sample-discourse-repair.md)
-  (and `scripts/test_cleanup_audio.wav` when present). Must drop false starts /
-  “And no.” retraction and keep content-`like`.
+  (and `scripts/test_cleanup_audio.wav` when present). Must match the exact
+  target: drop false starts / abandoned restarts / “And no.” retraction; leave
+  only the committed sentence.
 - Secondary: [lesson-plan sample](../research/sample-lesson-plan.md) through 1–2
   candidate models offline (CLI is fine).
 - Measure: cold load, warm prefix, per-chunk latency for ~200–400 word chunks,

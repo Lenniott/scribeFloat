@@ -43,10 +43,11 @@ and an ADR (or an explicit park).
 - Bundle-size starting point: ~230–400 MB GGUF (SmolLM2-360M / Qwen3-0.6B class),
   Apache-2.0 preferred. Prompt prefix cached once per process.
 - Gold bar is **discourse repair** (false starts, abandoned restarts, explicit
-  self-corrections), not um-stripping. Canonical pair:
-  [research/sample-discourse-repair.md](research/sample-discourse-repair.md).
-  Keep content-`like` (“in like a clean way”). Eval candidates on that pair
-  first; mumble-cleanup-style FTs may matter as much as BitVoice.
+  self-corrections like “And no”), not um-stripping. Canonical pair:
+  [research/sample-discourse-repair.md](research/sample-discourse-repair.md)
+  (exact human target; WAV fixture not in tree yet). Eval candidates on that
+  pair first — mumble-cleanup-style FTs (false start / repair) may matter as
+  much as BitVoice (punct + filler).
 
 ## Frontier
 

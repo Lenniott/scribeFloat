@@ -11,8 +11,8 @@ repair**, not um-stripping alone:
 - abandoned restarts mid-sentence
 - explicit self-corrections (“…just says what you want. And no. In a clean way…”)
 - pause ellipses
-- context-sensitive fillers (`like` / `you know` only when they are particles —
-  keep `like` in “in like a clean way”)
+- context-sensitive fillers (`like` / `you know` / `so` only when particles;
+  a `like` inside a **retracted** clause dies with that clause — see gold pair)
 
 Plus lighter polish: punctuation, paragraphs, British spelling, lists, word→symbol
 when safe. Deterministic cleanup only strips Whisper artifacts and exact repeats.

@@ -18,7 +18,9 @@ use for Dictate polish on macOS (primary) and Windows?
   (llama.cpp via a Rust binding is the obvious peer to whisper-rs; confirm crate
   maturity / Metal / Vulkan or CPU paths).
 - Model: Apache-2.0 preferred; dictation-cleanup fine-tune preferred over raw
-  instruct; injection resistance mandatory for paste.
+  instruct; injection resistance mandatory for paste. Must be evaluated on
+  discourse repair (false starts / “And no” corrections), not um-stripping alone
+  — see `research/sample-discourse-repair.md`.
 - Load once, keep system-prompt KV warm across chunk calls.
 - Fail-open path if load/inference fails.
 

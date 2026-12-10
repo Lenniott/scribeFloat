@@ -1,8 +1,8 @@
 # Gold sample: discourse repair (not just fillers)
 
-Canonical target for the formatter. Intended fixture:
-`scripts/test_cleanup_audio.wav` — **not in the tree yet** (path named by human;
-add when available). The text pair below is the product bar either way.
+Canonical target for the formatter. Audio fixture:
+`scripts/test_cleanup_audio.wav` (on `main` as of 2026-12-10; PCM mono 48 kHz).
+The text pair below is the product bar either way.
 
 ## Raw
 

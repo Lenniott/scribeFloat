@@ -79,13 +79,14 @@ and more structured** than typical “remove um/uh + punctuate” FTs.
 
 Options:
 
-1. **Start with an off-the-shelf cleanup FT** + short prompt; measure gaps on
-   the lesson-plan sample and edge cases.
+1. **Start with an off-the-shelf cleanup FT** + short prompt; measure on the
+   discourse-repair gold pair first, then the lesson-plan sample.
 2. **Slightly larger instruct (≤1.5B)** + full custom prompt + **hard validator**
    (reject if output word count > input, or if novel tokens appear beyond
    punctuation/casing/British variants).
-3. **Later fine-tune** on synthetic pairs generated from these rules (BitVoice’s
-   recipe is public) if (1)/(2) miss British/list/symbol cases.
+3. **Later fine-tune** on synthetic repair pairs (false starts, “And no”
+   retractions, hedges) if stock FTs only strip fillers and leave abandoned
+   restarts. BitVoice’s public recipe is a starting point for that effort.
 
 Hard validator is non-negotiable either way: “always ≤ words, never invent.”
 

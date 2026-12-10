@@ -319,6 +319,10 @@ fn navigate_history_path(app: &AppHandle, path: &str) -> tauri::Result<WebviewWi
     let path = path.trim_start_matches('/');
     if let Some(window) = app.get_webview_window(HISTORY_WINDOW_LABEL) {
         raise_webview_window(app, &window)?;
+        // Reopening a previously hidden shell must re-show the Dock; close-hide
+        // syncs visibility off, and this existing-window path never went through
+        // open_or_focus_window which already calls set_has_visible_windows(true).
+        platform::window_impl::set_has_visible_windows(app, true);
         let target = if path.is_empty() {
             "/?view=history".to_string()
         } else {

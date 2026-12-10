@@ -751,7 +751,7 @@ pub fn run() {
             std::fs::create_dir_all(&models_dir)?;
             let resource_dir = app.path().resource_dir().ok();
             let diarization = services::diarization::DiarizationService::with_resource_dir(
-                models_dir.join(services::diarization::SORTFORMER_MODEL_FILENAME),
+                models_dir.join(services::diarization::DIARIZATION_MODEL_FILENAME),
                 resource_dir.clone(),
             );
             app.manage(Arc::clone(&diarization));
@@ -782,11 +782,11 @@ pub fn run() {
             // skipped). Actual model use is always lazy (first Scribe/Dictate/Transcribe
             // session), so this has ample time to finish before anything needs it.
             //
-            // Large models (Whisper ~181 MB, Sortformer ~469 MB) only get a
+            // Large models (Whisper ~181 MB, Nemotron ~384 MB) only get a
             // missing/empty check here — full SHA-256 runs on first use
             // (`ensure_model` / whisper load). Debug builds use soft SHA-256;
-            // hashing Sortformer on the main thread was ~30–40s of 100% CPU
-            // before the tray appeared.
+            // hashing the diarization ONNX on the main thread was ~30–40s of
+            // 100% CPU before the tray appeared.
             let model_seed_bg = Arc::clone(&model);
             tauri::async_runtime::spawn(async move {
                 // Runs on a blocking-pool thread, not a core async-runtime worker: the
@@ -814,8 +814,8 @@ pub fn run() {
                             true, // tiny — fine to pin every launch
                         ),
                         (
-                            services::diarization::SORTFORMER_MODEL_FILENAME,
-                            services::diarization::SORTFORMER_MODEL_SHA256,
+                            services::diarization::DIARIZATION_MODEL_FILENAME,
+                            services::diarization::DIARIZATION_MODEL_SHA256,
                             false, // hash at use-time (same reason as Whisper)
                         ),
                     ];

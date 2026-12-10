@@ -5,7 +5,7 @@
 //! delegates to it for speaker-silence detection.
 //!
 //! This module used to host live pitch/loudness voice-change-cut detection
-//! (ADR-0013). That machinery was superseded by Sortformer diarization
+//! (ADR-0013). That machinery was superseded by anonymous diarization
 //! (ADR-0014) and had zero consumers, so it was removed; see
 //! `.scratch/context-chunking-strategy/issues/01-remove-dead-pitch-loudness-analyzer.md`.
 

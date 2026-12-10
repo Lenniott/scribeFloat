@@ -24,7 +24,7 @@
     "resources": {
       "bundled-models/ggml-small.en-q5_1.bin": "ggml-small.en-q5_1.bin",
       "bundled-models/ggml-silero-v6.2.0.bin": "ggml-silero-v6.2.0.bin",
-      "bundled-models/diar_streaming_sortformer_4spk-v2.onnx": "diar_streaming_sortformer_4spk-v2.onnx"
+      "bundled-models/nemotron3_diar_v3.onnx": "nemotron3_diar_v3.onnx"
     },
     "externalBin": [
       "binaries/scribefloat-cli"

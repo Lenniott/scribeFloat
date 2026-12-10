@@ -60,14 +60,14 @@ cargo check                        # Fast compile check
 
 ### Bundled models
 
-Release builds bundle the Whisper Small, Silero VAD, and Sortformer ONNX models
-(`tauri.conf.json` → `bundle.resources`):
+Release builds bundle the Whisper Small, Silero VAD, and Nemotron-3 diarization
+ONNX models (`tauri.conf.json` → `bundle.resources`):
 
 - `ggml-small.en-q5_1.bin`
 - `ggml-silero-v6.2.0.bin`
-- `diar_streaming_sortformer_4spk-v2.onnx`
+- `nemotron3_diar_v3.onnx`
 
-Speaker labelling is anonymous Sortformer diarization
+Speaker labelling is anonymous Nemotron-3 diarization
 ([ADR-0014](docs/adr/0014-anonymous-diarization-replaces-voiceprint-identity.md)).
 
 **Run `scripts/fetch-bundled-models.sh` before `cargo tauri build`** to download

@@ -283,7 +283,7 @@ pub fn windows_save_folder_needs_migration(_path: &str) -> bool {
 /// Mark the calling thread as background/utility work so macOS's scheduler
 /// yields CPU to interactive threads (window paint, JS init) instead of
 /// racing them. Without this, startup model-seeding/preload (Whisper context
-/// load, Sortformer hash) is CPU-bound enough to visibly stall a window
+/// load, diarization-model hash) is CPU-bound enough to visibly stall a window
 /// opened in the first ~20-30s after launch — exactly the case a first-run
 /// user hits immediately after install.
 #[cfg(target_os = "macos")]

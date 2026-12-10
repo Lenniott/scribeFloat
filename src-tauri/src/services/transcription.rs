@@ -209,7 +209,7 @@ where
     let mut on_model_loaded = input.on_model_loaded.take();
 
     // An on-demand diarization pass only needs the (already-decoded) mic PCM, and
-    // Sortformer is a separate ONNX-backed engine loaded fresh per call — it shares
+    // Diarization is a separate ONNX-backed engine loaded fresh per call — it shares
     // no lock or state with Whisper's inference_gate (see ticket 34's dual-source
     // finding, which is specific to whisper_full reentrancy, not diarization). So run
     // it on a scoped thread concurrently with the ASR pass instead of strictly after.

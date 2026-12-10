@@ -1,8 +1,8 @@
 //! Align timed ASR segments to anonymous diarization ranges.
 //!
-//! Pure functions, no I/O: given Whisper's `Segment`s and Sortformer's
+//! Pure functions, no I/O: given Whisper's `Segment`s and diarization
 //! [`DiarizationRange`]s, produce display-ready `SpeakerBlock`s labeled
-//! "Speaker 1".."Speaker 4". A segment takes the label of the speaker with the
+//! "Speaker 1".."Speaker 8". A segment takes the label of the speaker with the
 //! **maximum summed time overlap**; no overlap at all → [`UNKNOWN_SPEAKER_LABEL`].
 //! Adjacent same-label blocks merge (single space join) via
 //! `speaker_blocks::merge_blocks`.
@@ -14,7 +14,7 @@ use crate::types::{DiarizationRange, Segment, SpeakerBlock};
 /// frontend needs no changes.
 pub const UNKNOWN_SPEAKER_LABEL: &str = "Other";
 
-/// Display label for a Sortformer slot: 0 → "Speaker 1".
+/// Display label for a diarization slot: 0 → "Speaker 1".
 pub fn speaker_label(speaker_id: u8) -> String {
     format!("Speaker {}", u16::from(speaker_id) + 1)
 }
@@ -99,6 +99,7 @@ mod tests {
     fn speaker_label_is_one_based() {
         assert_eq!(speaker_label(0), "Speaker 1");
         assert_eq!(speaker_label(3), "Speaker 4");
+        assert_eq!(speaker_label(7), "Speaker 8");
     }
 
     #[test]

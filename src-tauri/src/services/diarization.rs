@@ -1,13 +1,12 @@
-//! Sortformer v2 speaker diarization: anonymous "who spoke when" spans.
+//! Nemotron-3 speaker diarization: anonymous "who spoke when" spans.
 //!
 //! Owns the ONNX model lifetime; controllers never touch inference directly.
 //! Two capabilities behind small traits so the transcription seam and the live
 //! worker loop are testable without model files:
 //! - [`Diarizer`]: one full-audio pass (Upload).
-//! - [`StreamingDiarizer`]: incremental feed/flush (live Record worker, added
-//!   with the capture wiring).
+//! - [`StreamingDiarizer`]: incremental feed/flush (live Record worker).
 //!
-//! No identity, no embeddings: output is [`DiarizationRange`] slots 0..=3.
+//! No identity, no embeddings: output is [`DiarizationRange`] slots 0..=7.
 
 use crate::services::bundled_models;
 use crate::types::DiarizationRange;
@@ -15,24 +14,44 @@ use anyhow::{anyhow, Context, Result};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-pub const SORTFORMER_MODEL_FILENAME: &str = "diar_streaming_sortformer_4spk-v2.onnx";
+pub const DIARIZATION_MODEL_FILENAME: &str = "nemotron3_diar_v3.onnx";
 
-/// Verified lowercase-hex SHA-256 of the bundled Sortformer ONNX
+/// Verified lowercase-hex SHA-256 of the bundled Nemotron-3 ONNX
 /// (see scripts/fetch-bundled-models.sh).
-pub const SORTFORMER_MODEL_SHA256: &str =
-    "cc520901a8cc25a8d7f7c2c8561a465709b67dd4f1df0572a97530087f3fbc73";
+pub const DIARIZATION_MODEL_SHA256: &str =
+    "c32d6056f1ca52bdd50a74e1e7c66d91e5147bc29f19ffa4c39cbe5452397d15";
 
-/// Sortformer emits sample offsets at 16 kHz; the app timeline is ms.
+/// Pre-Nemotron Sortformer v2 filename — deleted from app-data on upgrade so the
+/// old ~469 MB file does not linger beside the new model.
+const LEGACY_SORTFORMER_FILENAME: &str = "diar_streaming_sortformer_4spk-v2.onnx";
+
+/// Nemotron emits sample offsets at 16 kHz; the app timeline is ms.
 fn samples_to_ms(samples: u64) -> u64 {
     samples * 1_000 / 16_000
 }
 
-/// Map one Sortformer span (16 kHz sample offsets) into the app's ms timeline.
+/// Map one diarization span (16 kHz sample offsets) into the app's ms timeline.
 fn range_from_samples(speaker_id: usize, start_samples: u64, end_samples: u64) -> DiarizationRange {
     DiarizationRange {
         speaker_id: speaker_id.min(u8::MAX as usize) as u8,
         start_ms: samples_to_ms(start_samples),
         end_ms: samples_to_ms(end_samples),
+    }
+}
+
+/// Post-process thresholds formerly exposed as `DiarizationConfig::callhome()`
+/// on parakeet-rs 0.3.6. DIHARD3-style sensitivity was tried and reverted
+/// (2026-07-17) — it split single speakers into phantom slots. CallHome
+/// occasionally under-counts a brief speaker, which is the safer failure mode.
+fn diarization_postprocess_config() -> parakeet_rs::sortformer::DiarizationConfig {
+    parakeet_rs::sortformer::DiarizationConfig {
+        onset: 0.641,
+        offset: 0.561,
+        pad_onset: 0.229,
+        pad_offset: 0.079,
+        min_duration_on: 0.511,
+        min_duration_off: 0.296,
+        median_window: 11,
     }
 }
 
@@ -159,13 +178,13 @@ impl DiarizationService {
             .unwrap_or(false)
     }
 
-    /// Whether the on-disk Sortformer file matches the bundled SHA-256.
+    /// Whether the on-disk diarization file matches the bundled SHA-256.
     pub fn model_integrity_ok(&self) -> bool {
         if !self.model_available() {
             return false;
         }
         bundled_models::file_sha256_hex(&self.model_path)
-            .map(|actual| actual == SORTFORMER_MODEL_SHA256.to_ascii_lowercase())
+            .map(|actual| actual == DIARIZATION_MODEL_SHA256.to_ascii_lowercase())
             .unwrap_or(false)
     }
 
@@ -175,24 +194,49 @@ impl DiarizationService {
     /// `model_integrity_ok_cached` — so a recording start doesn't re-hash this file
     /// (streamed SHA-256 over the full ONNX model) on every single call.
     pub fn ensure_model(&self) -> bool {
+        self.purge_legacy_sortformer();
         if !bundled_models::dest_needs_bundle_restore_cached(
             &self.model_path,
-            SORTFORMER_MODEL_SHA256,
+            DIARIZATION_MODEL_SHA256,
         ) {
             return true;
         }
         bundled_models::ensure_bundled_file(
             self.resource_dir.as_deref(),
             &self.model_path,
-            SORTFORMER_MODEL_FILENAME,
-            SORTFORMER_MODEL_SHA256,
+            DIARIZATION_MODEL_FILENAME,
+            DIARIZATION_MODEL_SHA256,
         )
     }
 
+    /// Drop the retired Sortformer v2 weights from the writable models dir.
+    fn purge_legacy_sortformer(&self) {
+        let Some(dir) = self.model_path.parent() else {
+            return;
+        };
+        let legacy = dir.join(LEGACY_SORTFORMER_FILENAME);
+        if legacy.is_file() {
+            if let Err(err) = std::fs::remove_file(&legacy) {
+                tracing::warn!(
+                    path = %legacy.display(),
+                    error = %err,
+                    "failed to remove legacy Sortformer diarization model"
+                );
+            } else {
+                tracing::info!(
+                    path = %legacy.display(),
+                    "removed legacy Sortformer diarization model"
+                );
+            }
+        }
+        let legacy_integrity = dir.join(format!(".{LEGACY_SORTFORMER_FILENAME}.integrity"));
+        let _ = std::fs::remove_file(legacy_integrity);
+    }
+
     /// Spawn the live worker for one recording, or `None` when the model is
-    /// missing/untrusted (recording proceeds without speaker labels). The ~2 s
-    /// model load happens inside the worker thread while early PCM buffers in
-    /// the channel, so capture start is never delayed.
+    /// missing/untrusted (recording proceeds without speaker labels). Model
+    /// load happens inside the worker thread while early PCM buffers in the
+    /// channel, so capture start is never delayed.
     pub fn start_live_session(self: &Arc<Self>) -> Option<LiveDiarization> {
         if !self.ensure_model() {
             if self.model_available() {
@@ -206,13 +250,13 @@ impl DiarizationService {
         }
         let service = Arc::clone(self);
         Some(LiveDiarization::spawn(move || {
-            Ok(SortformerStreaming {
-                inner: service.load_sortformer()?,
+            Ok(NemotronStreaming {
+                inner: service.load_engine(true)?,
             })
         }))
     }
 
-    fn load_sortformer(&self) -> Result<parakeet_rs::sortformer::Sortformer> {
+    fn load_engine(&self, live: bool) -> Result<parakeet_rs::sortformer::Sortformer> {
         if !self.ensure_model() {
             if !self.model_available() {
                 anyhow::bail!(
@@ -224,27 +268,34 @@ impl DiarizationService {
                 "diarization model failed integrity check. Reinstall the app to restore bundled models."
             );
         }
-        // CallHome tuning (min_duration_on ~0.5s), not DIHARD3 (~7ms): DIHARD3
-        // was tried and reverted (2026-07-17) — its sensitivity split single
-        // speakers into phantom extra slots on real recordings. CallHome
-        // occasionally under-counts a very brief speaker, which is the safer
-        // failure mode than fabricating one.
-        parakeet_rs::sortformer::Sortformer::with_config(
+        let mut engine = parakeet_rs::sortformer::Sortformer::with_config(
             &self.model_path,
             None,
-            parakeet_rs::sortformer::DiarizationConfig::callhome(),
+            diarization_postprocess_config(),
         )
-        .map_err(|e| anyhow::anyhow!("failed to load diarization model: {e}"))
+        .map_err(|e| anyhow::anyhow!("failed to load diarization model: {e}"))?;
+        // Live Record needs low buffer latency so feed()/flush() keep up during
+        // capture. Upload's one-shot diarize() uses the offline profile (better
+        // accuracy, fewer steps).
+        let profile = if live {
+            parakeet_rs::sortformer::StreamingProfile::low_latency()
+        } else {
+            parakeet_rs::sortformer::StreamingProfile::offline()
+        };
+        engine
+            .set_profile(profile)
+            .map_err(|e| anyhow::anyhow!("failed to set diarization streaming profile: {e}"))?;
+        Ok(engine)
     }
 }
 
 /// Adapts the parakeet-rs Sortformer streaming API to [`StreamingDiarizer`],
 /// converting sample offsets (absolute across feeds) to ms.
-struct SortformerStreaming {
+struct NemotronStreaming {
     inner: parakeet_rs::sortformer::Sortformer,
 }
 
-impl StreamingDiarizer for SortformerStreaming {
+impl StreamingDiarizer for NemotronStreaming {
     fn feed(&mut self, pcm_16k: &[f32]) -> Result<Vec<DiarizationRange>> {
         let segments = self
             .inner
@@ -272,8 +323,8 @@ impl Diarizer for DiarizationService {
     fn diarize(&self, pcm_16k: &[f32]) -> Result<Vec<DiarizationRange>> {
         // Loaded per call and dropped after: Upload passes are rare, and the
         // engine holds hundreds of MB we don't want resident between notes.
-        let mut sortformer = self.load_sortformer()?;
-        let segments = sortformer
+        let mut engine = self.load_engine(false)?;
+        let segments = engine
             .diarize(pcm_16k.to_vec(), 16_000, 1)
             .map_err(|e| anyhow::anyhow!("diarization failed: {e}"))
             .context("full-audio diarization pass")?;
@@ -289,7 +340,7 @@ mod tests {
     use super::*;
 
     fn service_in(dir: &std::path::Path) -> Arc<DiarizationService> {
-        DiarizationService::new(dir.join(SORTFORMER_MODEL_FILENAME))
+        DiarizationService::new(dir.join(DIARIZATION_MODEL_FILENAME))
     }
 
     #[test]
@@ -323,21 +374,21 @@ mod tests {
     #[test]
     fn model_available_false_for_zero_byte_placeholder() {
         let dir = tempfile::tempdir().unwrap();
-        std::fs::write(dir.path().join(SORTFORMER_MODEL_FILENAME), b"").unwrap();
+        std::fs::write(dir.path().join(DIARIZATION_MODEL_FILENAME), b"").unwrap();
         assert!(!service_in(dir.path()).model_available());
     }
 
     #[test]
     fn model_available_true_for_non_empty_file() {
         let dir = tempfile::tempdir().unwrap();
-        std::fs::write(dir.path().join(SORTFORMER_MODEL_FILENAME), b"onnx").unwrap();
+        std::fs::write(dir.path().join(DIARIZATION_MODEL_FILENAME), b"onnx").unwrap();
         assert!(service_in(dir.path()).model_available());
     }
 
     #[test]
     fn model_integrity_rejects_non_empty_wrong_bytes() {
         let dir = tempfile::tempdir().unwrap();
-        std::fs::write(dir.path().join(SORTFORMER_MODEL_FILENAME), b"onnx").unwrap();
+        std::fs::write(dir.path().join(DIARIZATION_MODEL_FILENAME), b"onnx").unwrap();
         let svc = service_in(dir.path());
         assert!(svc.model_available());
         assert!(!svc.model_integrity_ok());
@@ -347,7 +398,7 @@ mod tests {
     #[test]
     fn ensure_model_trusts_cached_fingerprint_without_rehashing() {
         let dir = tempfile::tempdir().unwrap();
-        let model_path = dir.path().join(SORTFORMER_MODEL_FILENAME);
+        let model_path = dir.path().join(DIARIZATION_MODEL_FILENAME);
         std::fs::write(&model_path, b"not-real-onnx-bytes").unwrap();
         let meta = std::fs::metadata(&model_path).unwrap();
         let mtime = meta
@@ -359,18 +410,18 @@ mod tests {
         let size = meta.len();
         let cache_path = dir
             .path()
-            .join(format!(".{SORTFORMER_MODEL_FILENAME}.integrity"));
+            .join(format!(".{DIARIZATION_MODEL_FILENAME}.integrity"));
         std::fs::write(
             &cache_path,
             format!(
                 "{mtime}:{size}:{}",
-                SORTFORMER_MODEL_SHA256.to_ascii_lowercase()
+                DIARIZATION_MODEL_SHA256.to_ascii_lowercase()
             ),
         )
         .unwrap();
 
         let svc = service_in(dir.path());
-        // Content doesn't actually hash to SORTFORMER_MODEL_SHA256, but the fingerprint
+        // Content doesn't actually hash to DIARIZATION_MODEL_SHA256, but the fingerprint
         // cache already attests this exact (mtime, size) as verified — ensure_model must
         // trust that and skip the expensive re-hash, same as Whisper's cached path.
         assert!(svc.ensure_model());
@@ -383,9 +434,9 @@ mod tests {
         let models = dir.path().join("models");
         std::fs::create_dir_all(&resource).unwrap();
         std::fs::create_dir_all(&models).unwrap();
-        std::fs::write(models.join(SORTFORMER_MODEL_FILENAME), b"corrupt").unwrap();
+        std::fs::write(models.join(DIARIZATION_MODEL_FILENAME), b"corrupt").unwrap();
         let svc = DiarizationService::with_resource_dir(
-            models.join(SORTFORMER_MODEL_FILENAME),
+            models.join(DIARIZATION_MODEL_FILENAME),
             Some(resource),
         );
         // Empty/missing resource cannot heal; restore covered in bundled_models tests.
@@ -404,7 +455,7 @@ mod tests {
     #[test]
     fn diarize_errors_when_model_fails_integrity() {
         let dir = tempfile::tempdir().unwrap();
-        std::fs::write(dir.path().join(SORTFORMER_MODEL_FILENAME), b"not-onnx").unwrap();
+        std::fs::write(dir.path().join(DIARIZATION_MODEL_FILENAME), b"not-onnx").unwrap();
         let svc = service_in(dir.path());
         let err = svc.diarize(&[0.0; 16_000]).unwrap_err();
         assert!(err.to_string().contains("integrity check"), "{err}");
@@ -555,11 +606,11 @@ mod tests {
     }
 
     /// Manual smoke test against the real model. Run with:
-    /// `SORTFORMER_MODEL=/path/to/diar_streaming_sortformer_4spk-v2.onnx cargo test -- --ignored diarize_real_model`
+    /// `DIARIZATION_MODEL=/path/to/nemotron3_diar_v3.onnx cargo test -- --ignored diarize_real_model`
     #[test]
     #[ignore]
     fn diarize_real_model_returns_ranges_for_speech() {
-        let model = std::env::var("SORTFORMER_MODEL").expect("set SORTFORMER_MODEL");
+        let model = std::env::var("DIARIZATION_MODEL").expect("set DIARIZATION_MODEL");
         let svc = DiarizationService::new(PathBuf::from(model));
         assert!(svc.model_available());
         // 10 s of alternating 200 Hz / 400 Hz tone bursts is enough for the
@@ -572,9 +623,27 @@ mod tests {
         }
         let ranges = svc.diarize(&pcm).unwrap();
         for r in &ranges {
-            assert!(r.speaker_id < 4);
+            assert!(r.speaker_id < 8);
             assert!(r.end_ms > r.start_ms);
             assert!(r.end_ms <= 10_000);
         }
+    }
+
+    #[test]
+    fn ensure_model_purges_legacy_sortformer_weights() {
+        let dir = tempfile::tempdir().unwrap();
+        let models = dir.path();
+        std::fs::write(models.join(LEGACY_SORTFORMER_FILENAME), b"old-onnx").unwrap();
+        std::fs::write(
+            models.join(format!(".{LEGACY_SORTFORMER_FILENAME}.integrity")),
+            b"stale",
+        )
+        .unwrap();
+        let svc = DiarizationService::new(models.join(DIARIZATION_MODEL_FILENAME));
+        let _ = svc.ensure_model();
+        assert!(!models.join(LEGACY_SORTFORMER_FILENAME).exists());
+        assert!(!models
+            .join(format!(".{LEGACY_SORTFORMER_FILENAME}.integrity"))
+            .exists());
     }
 }

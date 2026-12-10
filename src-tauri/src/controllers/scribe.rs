@@ -63,7 +63,7 @@ struct ActiveSession {
     session_dir: PathBuf,
     started_at: Instant,
     started_at_iso: String,
-    /// Live Sortformer worker fed by the same tap; `finish()`/`cancel()` only
+    /// Live diarization worker fed by the same tap; `finish()`/`cancel()` only
     /// after `stop_and_finalize` joins the writer (which drops the tap's channel
     /// sender — joining earlier would deadlock the worker's recv loop).
     live_diarization: Option<LiveDiarization>,

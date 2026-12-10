@@ -19,6 +19,12 @@ Upload also writes `meeting.txt` beside `meeting.m4a`. Independent of
 `transcribe_take_os_open_handoff` (and a late `upload://queue-sync` emit) so a cold
 Upload mount does not miss the finished queue.
 
+**macOS registration:** Finder does **not** add a top-level right-click item. ScribeFloat
+appears under **Open With** after a bundled `.app` is installed (or opened once) so
+Launch Services reads `CFBundleDocumentTypes` / `LSItemContentTypes` from `Info.plist`.
+`cargo tauri dev` does not register Open With. After rebuilding, if the app is still
+missing: open the new `.app` once, or re-register it with `lsregister -f`.
+
 **Not in this decision:** custom Finder Services / Explorer shell extensions, Linux
 file associations (out of scope), CLI `transcribe` subcommand, single-instance forwarding
 for a second Windows process, or aborting an in-flight OS-open batch from the HUD close

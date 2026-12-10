@@ -99,6 +99,23 @@ describe('scribeController', () => {
 		expect(scribe.phase).toBe('idle');
 	});
 
+	it('accumulates live preview segments while recording and clears on stop', async () => {
+		await scribe.startRecording('note-abc');
+		events.scribeLiveSegments({ transcribing: true });
+		expect(scribe.liveTranscribing).toBe(true);
+
+		events.scribeLiveSegments({
+			segments: [{ start_ms: 0, end_ms: 1000, text: 'Hello' }],
+			transcribing: false,
+		});
+		expect(scribe.liveTranscribing).toBe(false);
+		expect(scribe.liveSegments).toHaveLength(1);
+
+		await scribe.stopAndSave();
+		expect(scribe.liveSegments).toHaveLength(0);
+		expect(mockedListen).toHaveBeenCalledWith('scribe://live-segments', expect.any(Function));
+	});
+
 	it('toggles speaker capture during recording', async () => {
 		await scribe.startRecording('note-abc');
 		await scribe.setSpeakerCapture(true);

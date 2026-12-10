@@ -6,7 +6,9 @@ use scribefloat_lib::services::{
     audio::{pcm_as_saved_wav, resample_linear},
     model::ModelService,
     output::format_dictate_segments,
-    streaming_transcription::{transcribe_phrase, PhraseSegmenter, StreamingTranscription},
+    streaming_transcription::{
+        transcribe_phrase, LiveAsrHooks, PhraseSegmenter, StreamingTranscription,
+    },
     transcription::{
         run_post_capture_transcription, CaptureAudio, CaptureProfile, PostCaptureInput,
     },
@@ -136,7 +138,11 @@ fn main() -> Result<()> {
             .transpose()?
             .unwrap_or(3);
         for _ in 0..count {
-            let live = StreamingTranscription::start(std::sync::Arc::clone(&model), path.clone())?;
+            let live = StreamingTranscription::start(
+                std::sync::Arc::clone(&model),
+                path.clone(),
+                LiveAsrHooks::default(),
+            )?;
             let tap = live.tap();
             let recording = Instant::now();
             let mut fed = 0;

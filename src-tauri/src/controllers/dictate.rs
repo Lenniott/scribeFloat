@@ -1,5 +1,5 @@
 use crate::services::audio::read_wav_mono_f32;
-use crate::services::streaming_transcription::StreamingTranscription;
+use crate::services::streaming_transcription::{LiveAsrHooks, StreamingTranscription};
 use crate::services::transcription::{
     finish_dictate_transcription, run_post_capture_transcription, CaptureAudio, CaptureProfile,
     PostCaptureInput,
@@ -582,7 +582,11 @@ impl DictateController {
         }
 
         let wav_path = dictate_temp_wav_path(&self.app)?;
-        let live = StreamingTranscription::start(Arc::clone(&self.model), self.model.default_model_path())
+        let live = StreamingTranscription::start(
+            Arc::clone(&self.model),
+            self.model.default_model_path(),
+            LiveAsrHooks::default(),
+        )
             .map_err(|error| tracing::warn!(%error, "live ASR unavailable; using post-capture transcription"))
             .ok();
         let app = self.app.clone();

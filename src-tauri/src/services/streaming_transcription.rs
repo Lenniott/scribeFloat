@@ -143,6 +143,19 @@ enum Message {
     Finish,
 }
 
+/// Hooks for non-authoritative live preview UI. Default none — workers must not drive post-stop flows.
+#[derive(Clone, Default)]
+pub struct LiveAsrHooks {
+    pub on_transcribing: Option<Arc<dyn Fn() + Send + Sync>>,
+    pub on_phrase_committed: Option<Arc<dyn Fn(Vec<Segment>) + Send + Sync>>,
+}
+
+impl LiveAsrHooks {
+    pub fn noop() -> Self {
+        Self::default()
+    }
+}
+
 #[derive(Debug)]
 pub struct LiveTranscript {
     pub segments: Vec<Segment>,
@@ -161,16 +174,25 @@ pub struct StreamingTranscription {
 }
 
 impl StreamingTranscription {
-    pub fn start(model: Arc<ModelService>, model_path: PathBuf) -> Result<Self> {
+    pub fn start(
+        model: Arc<ModelService>,
+        model_path: PathBuf,
+        hooks: LiveAsrHooks,
+    ) -> Result<Self> {
         Self::spawn(move |receiver, cancelled, invalid| {
             let vad = model
                 .vad_path_for_pcm(RATE * 2)?
                 .ok_or_else(|| anyhow!("VAD unavailable"))?;
             let segmenter = PhraseSegmenter::new(&vad)?;
             let abort = Arc::clone(&cancelled);
-            run_worker(receiver, cancelled, invalid, segmenter, |phrase| {
-                transcribe_phrase(&model, &model_path, phrase, Arc::clone(&abort))
-            })
+            run_worker(
+                receiver,
+                cancelled,
+                invalid,
+                segmenter,
+                hooks,
+                |phrase| transcribe_phrase(&model, &model_path, phrase, Arc::clone(&abort)),
+            )
         })
     }
 
@@ -257,10 +279,22 @@ fn run_worker(
     cancelled: Arc<AtomicBool>,
     invalid: Arc<AtomicBool>,
     mut segmenter: impl AudioSegmenter,
+    hooks: LiveAsrHooks,
     mut transcribe: impl FnMut(AudioPhrase) -> Result<Vec<Segment>>,
 ) -> Result<LiveTranscript> {
     let mut segments = Vec::new();
     let mut audio_samples = 0;
+    let mut commit_phrase = |phrase: AudioPhrase| -> Result<()> {
+        if let Some(on_start) = hooks.on_transcribing.as_ref() {
+            on_start();
+        }
+        let committed = transcribe(phrase)?;
+        if let Some(on_commit) = hooks.on_phrase_committed.as_ref() {
+            on_commit(committed.clone());
+        }
+        segments.extend(committed);
+        Ok(())
+    };
     loop {
         ensure!(!cancelled.load(Ordering::SeqCst), "live ASR cancelled");
         ensure!(!invalid.load(Ordering::SeqCst), "live ASR queue overflowed");
@@ -269,12 +303,12 @@ fn run_worker(
                 audio_samples += pcm.len();
                 for phrase in segmenter.push(&pcm)? {
                     ensure!(!cancelled.load(Ordering::SeqCst), "live ASR cancelled");
-                    segments.extend(transcribe(phrase)?);
+                    commit_phrase(phrase)?;
                 }
             }
             Ok(Message::Finish) => {
                 if let Some(phrase) = segmenter.finish() {
-                    segments.extend(transcribe(phrase)?);
+                    commit_phrase(phrase)?;
                 }
                 ensure!(!invalid.load(Ordering::SeqCst), "live ASR queue overflowed");
                 ensure!(!cancelled.load(Ordering::SeqCst), "live ASR cancelled");
@@ -354,17 +388,59 @@ mod tests {
     }
 
     #[test]
+    fn phrase_commit_hook_fires_after_transcribe() {
+        let (committed_tx, committed_rx) = mpsc::channel();
+        let hooks = LiveAsrHooks {
+            on_phrase_committed: Some(Arc::new(move |segments| {
+                committed_tx.send(segments).unwrap();
+            })),
+            ..LiveAsrHooks::default()
+        };
+        let live = StreamingTranscription::spawn(move |rx, cancel, failed| {
+            run_worker(
+                rx,
+                cancel,
+                failed,
+                PhraseBuffer::default(),
+                hooks,
+                |phrase| {
+                    Ok(vec![Segment::new(
+                        phrase.start_sample as i64,
+                        phrase.ready_sample as i64,
+                        "hooked",
+                    )])
+                },
+            )
+        })
+        .unwrap();
+        live.tap()(&fixture());
+        let committed = committed_rx
+            .recv_timeout(Duration::from_secs(2))
+            .expect("hook must fire when phrase commits");
+        assert_eq!(committed.len(), 1);
+        assert_eq!(committed[0].text, "hooked");
+        live.finish().unwrap();
+    }
+
+    #[test]
     fn audio_tap_transcribes_before_stop_then_flushes_tail_in_order() {
         let (done, received) = mpsc::channel();
         let live = StreamingTranscription::spawn(move |rx, cancel, failed| {
-            run_worker(rx, cancel, failed, PhraseBuffer::default(), |phrase| {
-                done.send(phrase.start_sample).unwrap();
-                Ok(vec![Segment::new(
-                    phrase.start_sample as i64,
-                    phrase.ready_sample as i64,
-                    "words",
-                )])
-            })
+            run_worker(
+                rx,
+                cancel,
+                failed,
+                PhraseBuffer::default(),
+                LiveAsrHooks::default(),
+                |phrase| {
+                    done.send(phrase.start_sample).unwrap();
+                    Ok(vec![Segment::new(
+                        phrase.start_sample as i64,
+                        phrase.ready_sample as i64,
+                        "words",
+                    )])
+                },
+            )
         })
         .unwrap();
         live.tap()(&fixture());
@@ -389,14 +465,21 @@ mod tests {
         use crate::types::DiarizationRange;
         let (done, received) = mpsc::channel();
         let live = StreamingTranscription::spawn(move |rx, cancel, failed| {
-            run_worker(rx, cancel, failed, PhraseBuffer::default(), |phrase| {
-                done.send(()).unwrap();
-                Ok(vec![Segment::new(
-                    (phrase.start_sample * 1000 / RATE) as i64,
-                    (phrase.ready_sample * 1000 / RATE) as i64,
-                    "recorded words",
-                )])
-            })
+            run_worker(
+                rx,
+                cancel,
+                failed,
+                PhraseBuffer::default(),
+                LiveAsrHooks::default(),
+                |phrase| {
+                    done.send(()).unwrap();
+                    Ok(vec![Segment::new(
+                        (phrase.start_sample * 1000 / RATE) as i64,
+                        (phrase.ready_sample * 1000 / RATE) as i64,
+                        "recorded words",
+                    )])
+                },
+            )
         })
         .unwrap();
         let abort = live.cancel_flag();
@@ -446,10 +529,17 @@ mod tests {
     fn cancelling_at_stop_discards_completed_phrases_and_tail() {
         let (done, received) = mpsc::channel();
         let live = StreamingTranscription::spawn(move |rx, cancel, failed| {
-            run_worker(rx, cancel, failed, PhraseBuffer::default(), |_| {
-                done.send(()).unwrap();
-                Ok(vec![Segment::new(0, 1000, "must not save")])
-            })
+            run_worker(
+                rx,
+                cancel,
+                failed,
+                PhraseBuffer::default(),
+                LiveAsrHooks::default(),
+                |_| {
+                    done.send(()).unwrap();
+                    Ok(vec![Segment::new(0, 1000, "must not save")])
+                },
+            )
         })
         .unwrap();
         live.tap()(&fixture());
@@ -461,9 +551,14 @@ mod tests {
     #[test]
     fn inference_failure_discards_partial_results_without_cancelling_fallback() {
         let live = StreamingTranscription::spawn(move |rx, cancel, failed| {
-            run_worker(rx, cancel, failed, PhraseBuffer::default(), |_| {
-                Err(anyhow!("test inference failure"))
-            })
+            run_worker(
+                rx,
+                cancel,
+                failed,
+                PhraseBuffer::default(),
+                LiveAsrHooks::default(),
+                |_| Err(anyhow!("test inference failure")),
+            )
         })
         .unwrap();
         let cancel = live.cancel_flag();
@@ -481,11 +576,18 @@ mod tests {
         let (entered, received) = mpsc::channel();
         let (release, blocked) = mpsc::channel();
         let mut live = StreamingTranscription::spawn(move |rx, cancel, failed| {
-            run_worker(rx, cancel, failed, PhraseBuffer::default(), |_| {
-                entered.send(()).unwrap();
-                blocked.recv().unwrap();
-                Ok(Vec::new())
-            })
+            run_worker(
+                rx,
+                cancel,
+                failed,
+                PhraseBuffer::default(),
+                LiveAsrHooks::default(),
+                |_| {
+                    entered.send(()).unwrap();
+                    blocked.recv().unwrap();
+                    Ok(Vec::new())
+                },
+            )
         })
         .unwrap();
         let tap = live.tap();
@@ -503,9 +605,14 @@ mod tests {
         let (release, blocked) = mpsc::channel();
         let live = StreamingTranscription::spawn(move |rx, cancel, failed| {
             blocked.recv().unwrap();
-            run_worker(rx, cancel, failed, PhraseBuffer::default(), |_| {
-                Ok(Vec::new())
-            })
+            run_worker(
+                rx,
+                cancel,
+                failed,
+                PhraseBuffer::default(),
+                LiveAsrHooks::default(),
+                |_| Ok(Vec::new()),
+            )
         })
         .unwrap();
         live.tap()(&vec![0.1; PACKET * 513]);

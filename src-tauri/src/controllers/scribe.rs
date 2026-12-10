@@ -1,6 +1,6 @@
 use crate::services::audio::{read_wav_mono_f32, WHISPER_SAMPLE_RATE};
 use crate::services::diarization::{DiarizationService, LiveDiarization};
-use crate::services::streaming_transcription::StreamingTranscription;
+use crate::services::streaming_transcription::{LiveAsrHooks, StreamingTranscription};
 use crate::services::transcription::{
     run_post_capture_with_mic_segments, CaptureAudio, CaptureProfile, PostCaptureInput,
     SpeakerEvidenceInput, TranscriptResult,
@@ -14,7 +14,8 @@ use crate::services::{
 };
 use crate::types::{
     Config, DiarizationRange, HistoryRecord, Note, ProcessingStage, RecoverySessionInfo,
-    ScribeState, ScribeStateEvent, ScribeTranscriptEntry, Segment, SessionManifest,
+    ScribeLiveSegmentsEvent, ScribeState, ScribeStateEvent, ScribeTranscriptEntry, Segment,
+    SessionManifest,
     SessionManifestState, SpeakerBlock, TranscriptAttachment,
 };
 use anyhow::{anyhow, Result};
@@ -181,9 +182,37 @@ impl ScribeController {
         // to start we still have live speaker evidence for the mic track.
         let live_diarization = this.diarization.start_live_session();
         let diar_tap = live_diarization.as_ref().map(|live| live.tap());
+        let app_preview = this.app.clone();
+        let preview_hooks = LiveAsrHooks {
+            on_transcribing: Some(Arc::new({
+                let app = app_preview.clone();
+                move || {
+                    app.emit(
+                        "scribe://live-segments",
+                        ScribeLiveSegmentsEvent {
+                            segments: vec![],
+                            transcribing: true,
+                        },
+                    )
+                    .ok();
+                }
+            })),
+            on_phrase_committed: Some(Arc::new(move |segments| {
+                app_preview
+                    .emit(
+                        "scribe://live-segments",
+                        ScribeLiveSegmentsEvent {
+                            segments,
+                            transcribing: false,
+                        },
+                    )
+                    .ok();
+            })),
+        };
         let live_transcription = StreamingTranscription::start(
             Arc::clone(&this.model),
             this.model.default_model_path(),
+            preview_hooks,
         )
         .map_err(
             |err| tracing::warn!(error = %err, "Record live ASR unavailable; using WAV at Stop"),

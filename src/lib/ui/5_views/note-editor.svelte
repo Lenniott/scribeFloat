@@ -7,6 +7,7 @@
 	import Button from '@components/controls/Button.svelte';
 	import Modal from '@primitives/layout/Modal.svelte';
 	import TranscriptPanel from '@sections/TranscriptPanel.svelte';
+	import LiveTranscriptPreview from '@sections/LiveTranscriptPreview.svelte';
 	import { loadNotes } from '@stores/appActions';
 	import { appState } from '@stores/appState.svelte';
 	import { scribe } from '@stores/scribeController.svelte';
@@ -41,8 +42,10 @@
 	let pendingCancel: (() => void) | null = null;
 
 	const hasTranscript = $derived(segments.length > 0);
-	const hasRightPanel = $derived(showTranscript || showMetadata);
 	const recordingActive = $derived(scribe.isRecordingToNote(id));
+	const showLivePreview = $derived(recordingActive);
+	const transcriptPanelAvailable = $derived(hasTranscript || showLivePreview);
+	const hasRightPanel = $derived(showTranscript || showMetadata);
 
 	const rightPanelOptions: { id: RightPanel; label: string }[] = [
 		{ id: 'transcript', label: 'Transcript' },
@@ -60,7 +63,7 @@
 
 	/** Written is always visible. At most one right panel (Transcript or Metadata). */
 	function toggleRightPanel(panel: RightPanel) {
-		if (panel === 'transcript' && !hasTranscript) return;
+		if (panel === 'transcript' && !transcriptPanelAvailable) return;
 
 		if (panel === 'transcript') {
 			if (showTranscript) {
@@ -81,7 +84,14 @@
 	}
 
 	$effect(() => {
-		if (!hasTranscript) {
+		if (recordingActive) {
+			showTranscript = true;
+			showMetadata = false;
+		}
+	});
+
+	$effect(() => {
+		if (!transcriptPanelAvailable) {
 			showTranscript = false;
 		}
 	});
@@ -203,7 +213,7 @@
 		<span class="sf-label-sm mr-1 text-fg-dim">Written</span>
 		<span class="text-fg-muted" aria-hidden="true">·</span>
 		{#each rightPanelOptions as option (option.id)}
-			{@const available = option.id !== 'transcript' || hasTranscript}
+			{@const available = option.id !== 'transcript' || transcriptPanelAvailable}
 			{@const on = option.id === 'transcript' ? showTranscript : showMetadata}
 			<button
 				type="button"
@@ -231,12 +241,19 @@
 			</div>
 		</div>
 
-		{#if showTranscript && hasTranscript}
+		{#if showTranscript && transcriptPanelAvailable}
 			<div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
 				<div class="min-h-0 flex-1 overflow-hidden">
-					{#key transcriptKey}
-						<TranscriptPanel noteId={id} />
-					{/key}
+					{#if showLivePreview}
+						<LiveTranscriptPreview
+							segments={scribe.liveSegments}
+							transcribing={scribe.liveTranscribing}
+						/>
+					{:else}
+						{#key transcriptKey}
+							<TranscriptPanel noteId={id} />
+						{/key}
+					{/if}
 				</div>
 			</div>
 		{:else if showMetadata}

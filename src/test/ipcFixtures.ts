@@ -127,6 +127,10 @@ export function createCaptureEventEmitters(bus: ReturnType<typeof createEventBus
 		scribeState: (payload: ScribeStatePayload) => bus.emit('scribe://state-changed', payload),
 		scribeAudioLevel: (level: number) => bus.emit('scribe://audio-level', level),
 		scribeSpeakerLevel: (level: number) => bus.emit('scribe://speaker-level', level),
+		scribeLiveSegments: (payload: {
+			segments: { start_ms: number; end_ms: number; text: string }[];
+			transcribing?: boolean;
+		}) => bus.emit('scribe://live-segments', payload),
 		dictateState: (payload: DictateStatePayload) => bus.emit('dictate://state-changed', payload),
 		dictateAudioLevel: (level: number) => bus.emit('dictate://audio-level', level),
 		transcribeState: (payload: TranscribeStatePayload) =>

@@ -32,3 +32,8 @@ loopback enable/disable gaps without adding a second streaming clock. Silent or
 unavailable loopback retains mic diarization. Upload scheduling is unchanged.
 Cancel, WAV-only save, and shutdown cancel mic ASR; the worker never persists a
 partial Note. Model weights and inference remain local.
+
+Record may emit append-only `scribe://live-segments` preview lines while capture
+continues. The UI treats them as non-authoritative until Stop completes and the
+WAV-backed transcript attaches; the worker never writes the Note or advances
+post-stop stages from preview events alone.

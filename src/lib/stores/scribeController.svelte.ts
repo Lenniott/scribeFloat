@@ -8,11 +8,18 @@ import { createCaptureProgress } from './captureProgress.svelte';
 
 export type ScribePhase = 'idle' | 'recording' | 'transcribing';
 
+export type LiveSegment = { start_ms: number; end_ms: number; text: string };
+
 type ScribePayload = {
 	state: string;
 	error?: string;
 	progress?: number;
 	processing_stage?: ProcessingStage;
+};
+
+type LiveSegmentsPayload = {
+	segments: LiveSegment[];
+	transcribing?: boolean;
 };
 
 class ScribeController {
@@ -31,6 +38,9 @@ class ScribeController {
 	display = createCaptureProgress(RECORD_STEPS, { estimateKey: 'scribe-transcribe' });
 	/** Set when a transcript was attached; note editor clears after handling. */
 	transcriptReadyNoteId = $state<string | null>(null);
+	/** Non-authoritative capture preview (ADR-0016); cleared on stop/discard/error/DONE. */
+	liveSegments = $state<LiveSegment[]>([]);
+	liveTranscribing = $state(false);
 
 	private timerInterval: ReturnType<typeof setInterval> | null = null;
 	private awaitingAttach = false;
@@ -59,6 +69,9 @@ class ScribeController {
 			await listen<number>('scribe://speaker-level', (e) => {
 				this.speakerLevel = e.payload;
 			}),
+			await listen<LiveSegmentsPayload>('scribe://live-segments', (e) =>
+				this.handleLiveSegments(e.payload),
+			),
 			await getCurrentWindow().onFocusChanged(({ payload: focused }) => {
 				if (focused) void this.refreshMicOptions();
 			}),
@@ -74,6 +87,11 @@ class ScribeController {
 
 	clearTranscriptReady() {
 		this.transcriptReadyNoteId = null;
+	}
+
+	clearLivePreview() {
+		this.liveSegments = [];
+		this.liveTranscribing = false;
 	}
 
 	isRecordingToNote(noteId: string): boolean {
@@ -153,6 +171,7 @@ class ScribeController {
 	async startRecording(noteId: string) {
 		if (this.phase !== 'idle') return;
 		this.errorMessage = '';
+		this.clearLivePreview();
 		await invoke('scribe_set_attach_note', { noteId });
 		await invoke('scribe_start', {
 			preferredMic: this.selectedMic || null,
@@ -166,6 +185,7 @@ class ScribeController {
 
 	async stopAndSave() {
 		if (this.phase !== 'recording') return;
+		this.clearLivePreview();
 		this.phase = 'transcribing';
 		this.progress = 0;
 		this.processingStage = 'PREPARING_AUDIO';
@@ -192,6 +212,7 @@ class ScribeController {
 	}
 
 	async discard() {
+		this.clearLivePreview();
 		this.stopTimer();
 		this.audioLevel = 0;
 		this.speakerLevel = 0;
@@ -226,8 +247,21 @@ class ScribeController {
 		}
 	}
 
+	private handleLiveSegments(p: LiveSegmentsPayload) {
+		if (this.phase !== 'recording') return;
+		if (p.transcribing) {
+			this.liveTranscribing = true;
+			return;
+		}
+		this.liveTranscribing = false;
+		if (p.segments.length) {
+			this.liveSegments = [...this.liveSegments, ...p.segments];
+		}
+	}
+
 	private async handleDone() {
 		if (!this.awaitingAttach) return;
+		this.clearLivePreview();
 		const noteId = appState.scribeNoteId;
 		this.awaitingAttach = false;
 		appState.scribeAwaitingAttach = false;
@@ -260,6 +294,7 @@ class ScribeController {
 		switch (p.state) {
 			case 'IDLE':
 				if (!this.awaitingAttach) {
+					this.clearLivePreview();
 					this.phase = 'idle';
 					this.progress = 0;
 					this.processingStage = 'LOADING_MODEL';
@@ -276,6 +311,7 @@ class ScribeController {
 				if (!this.timerInterval) this.startTimer();
 				break;
 			case 'TRANSCRIBING':
+				this.clearLivePreview();
 				this.phase = 'transcribing';
 				this.stopTimer();
 				this.audioLevel = 0;
@@ -287,6 +323,7 @@ class ScribeController {
 				void this.handleDone();
 				break;
 			case 'ERROR':
+				this.clearLivePreview();
 				this.awaitingAttach = false;
 				appState.scribeNoteId = null;
 				appState.scribeAwaitingAttach = false;

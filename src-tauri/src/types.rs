@@ -366,6 +366,15 @@ pub struct ScribeStateEvent {
     pub history_record_id: Option<String>,
 }
 
+/// Append-only capture-time transcript preview for Record (ADR-0016). Non-authoritative until Stop/DONE.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ScribeLiveSegmentsEvent {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub segments: Vec<Segment>,
+    #[serde(default)]
+    pub transcribing: bool,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum ProcessingStage {

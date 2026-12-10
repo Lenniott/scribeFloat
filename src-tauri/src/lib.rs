@@ -788,6 +788,7 @@ pub fn run() {
             // hashing the diarization ONNX on the main thread was ~30–40s of
             // 100% CPU before the tray appeared.
             let model_seed_bg = Arc::clone(&model);
+            let diarization_seed_bg = Arc::clone(&diarization);
             tauri::async_runtime::spawn(async move {
                 // Runs on a blocking-pool thread, not a core async-runtime worker: the
                 // loop below does synchronous file I/O (existence checks, hashing, and
@@ -864,6 +865,11 @@ pub fn run() {
                     // capture of a session, not just from the ones after the first.
                     let default_path = model_seed_bg.default_model_path();
                     model_seed_bg.preload_context(&default_path);
+                    // Pin the diarization integrity fingerprint (and heal if needed)
+                    // off the Record-start path — same blocking seed thread as Whisper.
+                    if diarization_seed_bg.model_available() {
+                        let _ = diarization_seed_bg.ensure_model();
+                    }
                 })
                 .await;
             });

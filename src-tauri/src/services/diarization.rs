@@ -233,19 +233,15 @@ impl DiarizationService {
         let _ = std::fs::remove_file(legacy_integrity);
     }
 
-    /// Spawn the live worker for one recording, or `None` when the model is
-    /// missing/untrusted (recording proceeds without speaker labels). Model
-    /// load happens inside the worker thread while early PCM buffers in the
-    /// channel, so capture start is never delayed.
+    /// Spawn the live worker for one recording, or `None` when the model file
+    /// is missing or empty (recording proceeds without speaker labels). Integrity
+    /// restore and ONNX load run inside the worker via [`Self::load_engine`]
+    /// while early PCM buffers in the channel, so Record start never blocks on
+    /// SHA-256 or model IO. If load fails in the worker, [`LiveDiarization::finish`]
+    /// returns `None` and the note saves as a plain transcript.
     pub fn start_live_session(self: &Arc<Self>) -> Option<LiveDiarization> {
-        if !self.ensure_model() {
-            if self.model_available() {
-                tracing::warn!(
-                    "diarization model failed integrity check — recording without speaker labels. Reinstall the app to restore bundled models."
-                );
-            } else {
-                tracing::info!("diarization model missing — recording without speaker labels");
-            }
+        if !self.model_available() {
+            tracing::info!("diarization model missing — recording without speaker labels");
             return None;
         }
         let service = Arc::clone(self);
@@ -603,6 +599,27 @@ mod tests {
     fn start_live_session_none_when_model_missing() {
         let dir = tempfile::tempdir().unwrap();
         assert!(service_in(dir.path()).start_live_session().is_none());
+    }
+
+    #[test]
+    fn start_live_session_none_for_zero_byte_placeholder() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join(DIARIZATION_MODEL_FILENAME), b"").unwrap();
+        assert!(service_in(dir.path()).start_live_session().is_none());
+    }
+
+    /// Caller must not run `ensure_model` (expensive SHA-256). Integrity is
+    /// checked on the worker; a corrupt file still spawns so capture never blocks.
+    #[test]
+    fn start_live_session_spawns_without_caller_integrity_check() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join(DIARIZATION_MODEL_FILENAME), b"onnx").unwrap();
+        let svc = service_in(dir.path());
+        assert!(!svc.ensure_model());
+        let live = svc
+            .start_live_session()
+            .expect("non-empty model file should spawn worker without caller-side ensure_model");
+        assert!(live.finish().is_none());
     }
 
     /// Manual smoke test against the real model. Run with:

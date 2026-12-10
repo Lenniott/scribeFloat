@@ -33,7 +33,7 @@ and an ADR (or an explicit park).
 
 ## Decisions so far
 
-- Exploring session 2026-03-10: concept is viable; preferred shape is
+- Exploring session 2026-12-10: concept is viable; preferred shape is
   **overlap formatter with capture-time ASR phrases**, not a second full-pass
   after Stop. See [research/overview.md](research/overview.md).
 - Prefer a **dictation-cleanup fine-tune** (or a small instruct model + hard

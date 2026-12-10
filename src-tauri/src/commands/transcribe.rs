@@ -1,4 +1,6 @@
-use crate::controllers::transcribe::{TranscribeController, TranscribeStartRequest};
+use crate::controllers::transcribe::{
+    OsOpenHandoff, TranscribeController, TranscribeStartRequest,
+};
 use crate::types::{AppError, TranscribeQueueItem};
 use std::sync::Arc;
 use tauri::{AppHandle, State};
@@ -47,6 +49,21 @@ pub fn transcribe_show_window(app: AppHandle) -> Result<(), AppError> {
     crate::open_transcribe_window(&app)
         .map(|_| ())
         .map_err(|e| AppError::Internal(e.to_string()))
+}
+
+/// Hide the Upload-from-OS progress HUD. Does not cancel an in-flight batch.
+#[tauri::command]
+pub fn upload_hud_dismiss(app: AppHandle) -> Result<(), AppError> {
+    crate::hide_upload_hud_window(&app);
+    Ok(())
+}
+
+/// Claim a pending OS Open With hand-off (queue sync and/or prefill paths).
+#[tauri::command]
+pub fn transcribe_take_os_open_handoff(
+    ctrl: State<'_, Arc<TranscribeController>>,
+) -> Result<Option<OsOpenHandoff>, AppError> {
+    Ok(ctrl.take_os_open_handoff())
 }
 
 fn validate_input_paths(paths: &[String]) -> Result<(), AppError> {

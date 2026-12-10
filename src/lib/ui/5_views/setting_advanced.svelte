@@ -11,6 +11,7 @@
 	import { createToast } from '@stores/toast.svelte';
 
 	let saveTranscriptsAsMarkdown = $state(false);
+	let saveTranscriptBesideSource = $state(false);
 	let keepWav = $state(false);
 	let openWithApp = $state('');
 	let dictateAutoPaste = $state(false);
@@ -21,13 +22,16 @@
 	async function refresh() {
 		loadError = '';
 		try {
-			const [nextMarkdown, nextKeepWav, nextOpenWithApp, nextAutoPaste] = await Promise.all([
-				invoke<boolean>('settings_get_save_transcripts_as_markdown'),
-				invoke<boolean>('settings_get_keep_wav'),
-				invoke<string | null>('settings_get_open_with_app_path'),
-				invoke<boolean>('settings_get_dictate_auto_paste'),
-			]);
+			const [nextMarkdown, nextBeside, nextKeepWav, nextOpenWithApp, nextAutoPaste] =
+				await Promise.all([
+					invoke<boolean>('settings_get_save_transcripts_as_markdown'),
+					invoke<boolean>('settings_get_save_transcript_beside_source'),
+					invoke<boolean>('settings_get_keep_wav'),
+					invoke<string | null>('settings_get_open_with_app_path'),
+					invoke<boolean>('settings_get_dictate_auto_paste'),
+				]);
 			saveTranscriptsAsMarkdown = nextMarkdown;
+			saveTranscriptBesideSource = nextBeside;
 			keepWav = nextKeepWav;
 			openWithApp = nextOpenWithApp ?? '';
 			dictateAutoPaste = nextAutoPaste;
@@ -46,6 +50,19 @@
 		} catch (e) {
 			saveTranscriptsAsMarkdown = previous;
 			actionError = `Could not save markdown setting: ${appErrorMessage(e)}`;
+		}
+	}
+
+	async function setSaveTranscriptBesideSource(enabled: boolean) {
+		const previous = saveTranscriptBesideSource;
+		saveTranscriptBesideSource = enabled;
+		actionError = '';
+		try {
+			await invoke('settings_set_save_transcript_beside_source', { enabled });
+			toast.show('Saved', 'success');
+		} catch (e) {
+			saveTranscriptBesideSource = previous;
+			actionError = `Could not save beside-source setting: ${appErrorMessage(e)}`;
 		}
 	}
 
@@ -129,6 +146,19 @@
 					/>
 				</SettingsRow>
 			{/if}
+
+			<SettingsRow
+				title="Save .txt next to audio"
+				description="Upload writes meeting.txt beside meeting.m4a"
+			>
+				{#snippet control()}
+					<ToggleSwitch
+						checked={saveTranscriptBesideSource}
+						onchange={(next) => void setSaveTranscriptBesideSource(next)}
+						aria-label="Save .txt next to audio"
+					/>
+				{/snippet}
+			</SettingsRow>
 
 			<SettingsRow title="Keep audio after transcription">
 				{#snippet control()}

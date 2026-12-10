@@ -217,7 +217,7 @@ fn collect_audio_files_recursively(dir: &Path, out: &mut Vec<PathBuf>) -> std::i
     Ok(())
 }
 
-fn is_supported_audio_file(path: &Path) -> bool {
+pub(crate) fn is_supported_audio_file(path: &Path) -> bool {
     let Some(ext) = path.extension().and_then(|ext| ext.to_str()) else {
         return false;
     };

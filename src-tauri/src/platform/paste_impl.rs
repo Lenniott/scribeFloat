@@ -41,6 +41,12 @@ pub fn paste_text() -> Result<(), String> {
     Ok(())
 }
 
+/// Compile stub for unit tests / hosts that are not macOS or Windows (product is not Linux).
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+pub fn paste_text() -> Result<(), String> {
+    Err("paste_text is not supported on this platform".into())
+}
+
 /// Simulate pressing Enter in the focused application.
 pub fn send_enter() -> Result<(), String> {
     let mut enigo = Enigo::new(&Settings::default()).map_err(|e| e.to_string())?;

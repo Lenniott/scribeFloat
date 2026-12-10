@@ -19,6 +19,7 @@ mod tests {
         "transcribe_inspect_inputs",
         "transcribe_open_output",
         "settings_set_open_with_app_path",
+        "settings_set_save_transcript_beside_source",
         "note_create_empty",
         "update_check",
     ];
@@ -54,6 +55,7 @@ mod tests {
     fn satellite_capabilities_omit_deny_list_commands() {
         let dictate = allows_in_toml(&read("permissions/sets/dictate-overlay.toml"));
         let onboarding = allows_in_toml(&read("permissions/sets/onboarding.toml"));
+        let upload_hud = allows_in_toml(&read("permissions/sets/upload-hud-overlay.toml"));
         for cmd in SATELLITE_DENY_LIST {
             assert!(
                 !dictate.contains(*cmd),
@@ -63,18 +65,26 @@ mod tests {
                 !onboarding.contains(*cmd),
                 "onboarding set must not allow {cmd}"
             );
+            assert!(
+                !upload_hud.contains(*cmd),
+                "upload-hud-overlay must not allow {cmd}"
+            );
         }
         for cmd in ONBOARDING_ONLY_ALLOW {
             assert!(
                 !dictate.contains(*cmd),
                 "dictate-overlay must not allow {cmd}"
             );
+            assert!(
+                !upload_hud.contains(*cmd),
+                "upload-hud-overlay must not allow {cmd}"
+            );
         }
     }
 
     #[test]
     fn satellite_capabilities_do_not_reference_main_shell_or_plugins() {
-        for name in ["dictate.json", "onboarding.json"] {
+        for name in ["dictate.json", "onboarding.json", "upload-hud.json"] {
             let body = read(&format!("capabilities/{name}"));
             assert!(
                 !body.contains("main-shell"),
@@ -88,9 +98,9 @@ mod tests {
                 !body.contains("clipboard-manager"),
                 "{name} must not include clipboard-manager"
             );
-            // onboarding's save-folder step needs the native folder picker; dictate-overlay
-            // has no such need and stays fully locked down.
-            if name == "dictate.json" {
+            // onboarding's save-folder step needs the native folder picker; HUD overlays
+            // have no such need and stay fully locked down.
+            if name == "dictate.json" || name == "upload-hud.json" {
                 assert!(
                     !body.contains("dialog:default"),
                     "{name} must not include dialog:default"
@@ -104,6 +114,7 @@ mod tests {
         let body = read("capabilities/shell.json");
         assert!(body.contains("\"history\""));
         assert!(!body.contains("\"dictate\""));
+        assert!(!body.contains("\"upload-hud\""));
         assert!(!body.contains("\"onboarding\""));
         assert!(body.contains("main-shell"));
     }

@@ -55,6 +55,12 @@ pub fn open_file(path: &str, app: Option<&str>) -> Result<(), String> {
         .map_err(|e| format!("failed to open file: {e}"))
 }
 
+/// Compile stub for unit tests / hosts that are not macOS or Windows (product is not Linux).
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+pub fn open_file(_path: &str, _app: Option<&str>) -> Result<(), String> {
+    Err("open_file is not supported on this platform".into())
+}
+
 #[cfg(target_os = "macos")]
 use std::path::{Path, PathBuf};
 #[cfg(target_os = "macos")]

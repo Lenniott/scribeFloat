@@ -63,6 +63,8 @@ fn main() {
         "settings_set_keep_wav",
         "settings_get_save_transcripts_as_markdown",
         "settings_set_save_transcripts_as_markdown",
+        "settings_get_save_transcript_beside_source",
+        "settings_set_save_transcript_beside_source",
         "settings_get_user_display_name",
         "settings_set_user_display_name",
         "dictate_cancel",
@@ -94,6 +96,8 @@ fn main() {
         "transcribe_start",
         "transcribe_open_output",
         "transcribe_show_window",
+        "transcribe_take_os_open_handoff",
+        "upload_hud_dismiss",
         "update_check",
     ];
 

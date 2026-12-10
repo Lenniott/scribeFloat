@@ -216,9 +216,13 @@ pub fn settings_set_onboarding_step(
 
 #[tauri::command]
 pub fn settings_complete_onboarding(
+    app: AppHandle,
     ctrl: State<'_, Arc<SettingsController>>,
 ) -> Result<(), AppError> {
-    ctrl.complete_onboarding().map_err(AppError::from)
+    ctrl.complete_onboarding().map_err(AppError::from)?;
+    // Paths opened during setup stay buffered until onboarding is done.
+    crate::drain_pending_os_audio(&app);
+    Ok(())
 }
 
 #[tauri::command]
@@ -282,6 +286,22 @@ pub fn settings_set_save_transcripts_as_markdown(
     enabled: bool,
 ) -> Result<(), AppError> {
     ctrl.set_save_transcripts_as_markdown(enabled)
+        .map_err(AppError::from)
+}
+
+#[tauri::command]
+pub fn settings_get_save_transcript_beside_source(
+    ctrl: State<'_, Arc<SettingsController>>,
+) -> Result<bool, AppError> {
+    Ok(ctrl.get_save_transcript_beside_source())
+}
+
+#[tauri::command]
+pub fn settings_set_save_transcript_beside_source(
+    ctrl: State<'_, Arc<SettingsController>>,
+    enabled: bool,
+) -> Result<(), AppError> {
+    ctrl.set_save_transcript_beside_source(enabled)
         .map_err(AppError::from)
 }
 

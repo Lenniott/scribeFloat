@@ -322,6 +322,16 @@ impl SettingsController {
             .map_err(|e| format!("failed to persist save_transcripts_as_markdown: {e}"))
     }
 
+    pub fn get_save_transcript_beside_source(&self) -> bool {
+        self.config.get().save_transcript_beside_source
+    }
+
+    pub fn set_save_transcript_beside_source(&self, enabled: bool) -> Result<(), String> {
+        self.config
+            .update(|cfg| cfg.save_transcript_beside_source = enabled)
+            .map_err(|e| format!("failed to persist save_transcript_beside_source: {e}"))
+    }
+
     pub fn is_onboarding_complete(&self) -> bool {
         self.config.get().onboarding_complete
     }

@@ -1,0 +1,9 @@
+[[set]]
+identifier = "upload-hud-overlay"
+description = """
+App commands for the Upload-from-OS HUD satellite (Dictate-sized progress pill).
+"""
+permissions = [
+  "allow-upload-hud-dismiss",
+  "allow-settings-get-theme-mode"
+]

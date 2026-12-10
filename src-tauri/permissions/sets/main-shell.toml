@@ -60,6 +60,8 @@ permissions = [
   "allow-settings-set-keep-wav",
   "allow-settings-get-save-transcripts-as-markdown",
   "allow-settings-set-save-transcripts-as-markdown",
+  "allow-settings-get-save-transcript-beside-source",
+  "allow-settings-set-save-transcript-beside-source",
   "allow-settings-get-user-display-name",
   "allow-settings-set-user-display-name",
   "allow-dictate-cancel",
@@ -91,5 +93,7 @@ permissions = [
   "allow-transcribe-start",
   "allow-transcribe-open-output",
   "allow-transcribe-show-window",
+  "allow-transcribe-take-os-open-handoff",
+  "allow-upload-hud-dismiss",
   "allow-update-check"
 ]

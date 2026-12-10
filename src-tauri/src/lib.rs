@@ -33,6 +33,11 @@ impl PendingOsAudioPaths {
         guard.extend(paths);
     }
 
+    fn replace_all(&self, paths: Vec<PathBuf>) {
+        let mut guard = self.0.lock().unwrap_or_else(|p| p.into_inner());
+        *guard = paths;
+    }
+
     fn take(&self) -> Vec<PathBuf> {
         let mut guard = self.0.lock().unwrap_or_else(|p| p.into_inner());
         std::mem::take(&mut *guard)
@@ -166,6 +171,9 @@ const HISTORY_WINDOW_W: f64 = 980.0;
 const HISTORY_WINDOW_H: f64 = 680.0;
 const DICTATE_WINDOW_W: f64 = 240.0;
 const DICTATE_WINDOW_H: f64 = 48.0;
+/// Dock/Open With staging popover (one file + Transcribe).
+const UPLOAD_HUD_WINDOW_W: f64 = 300.0;
+const UPLOAD_HUD_WINDOW_H: f64 = 168.0;
 const ONBOARDING_WINDOW_W: f64 = 680.0;
 const ONBOARDING_WINDOW_H: f64 = 560.0;
 /// Margin from the right and top edge of the primary monitor.
@@ -340,7 +348,7 @@ fn prewarm_upload_hud_window(app: &AppHandle) {
             UPLOAD_HUD_WINDOW_LABEL,
             WebviewUrl::App("?view=upload-hud".into()),
         )
-        .inner_size(DICTATE_WINDOW_W, DICTATE_WINDOW_H)
+        .inner_size(UPLOAD_HUD_WINDOW_W, UPLOAD_HUD_WINDOW_H)
         .decorations(false)
         .resizable(false)
         .always_on_top(true)
@@ -359,8 +367,13 @@ fn prewarm_upload_hud_window(app: &AppHandle) {
 pub(crate) fn open_upload_hud_window(app: &AppHandle) -> tauri::Result<WebviewWindow> {
     if let Some(window) = app.get_webview_window(UPLOAD_HUD_WINDOW_LABEL) {
         let (x, y) = primary_monitor_dictate_position(app);
+        let _ = window.set_size(tauri::LogicalSize::new(
+            UPLOAD_HUD_WINDOW_W,
+            UPLOAD_HUD_WINDOW_H,
+        ));
         let _ = window.set_position(tauri::LogicalPosition::new(x, y));
         window.show()?;
+        platform::window_impl::sync_activation_policy(app);
         return Ok(window);
     }
 
@@ -370,7 +383,7 @@ pub(crate) fn open_upload_hud_window(app: &AppHandle) -> tauri::Result<WebviewWi
         UPLOAD_HUD_WINDOW_LABEL,
         WebviewUrl::App("?view=upload-hud".into()),
     )
-    .inner_size(DICTATE_WINDOW_W, DICTATE_WINDOW_H)
+    .inner_size(UPLOAD_HUD_WINDOW_W, UPLOAD_HUD_WINDOW_H)
     .decorations(false)
     .resizable(false)
     .always_on_top(true)
@@ -379,10 +392,14 @@ pub(crate) fn open_upload_hud_window(app: &AppHandle) -> tauri::Result<WebviewWi
     .position(x, y)
     .visible(true)
     .build()?;
+    platform::window_impl::sync_activation_policy(app);
     Ok(window)
 }
 
 pub(crate) fn hide_upload_hud_window(app: &AppHandle) {
+    if let Some(ctrl) = app.try_state::<Arc<controllers::transcribe::TranscribeController>>() {
+        ctrl.clear_staged_os_path();
+    }
     if let Some(window) = app.get_webview_window(UPLOAD_HUD_WINDOW_LABEL) {
         if let Err(err) = window.hide() {
             tracing::debug!(error = %err, "failed to hide upload HUD");
@@ -391,15 +408,15 @@ pub(crate) fn hide_upload_hud_window(app: &AppHandle) {
     platform::window_impl::sync_activation_policy(app);
 }
 
-/// Filter OS-opened paths to supported audio files / session folders, then start Upload-from-OS.
+/// Filter OS-opened paths to one supported audio file, then stage it in the Dock/Open With popover.
 pub(crate) fn handle_os_opened_audio(app: &AppHandle, paths: Vec<PathBuf>) {
     let audio_paths: Vec<PathBuf> = paths
         .into_iter()
-        .filter(|p| p.is_dir() || services::transcribe_input::is_supported_audio_file(p))
+        .filter(|p| services::transcribe_input::is_supported_audio_file(p))
         .collect();
-    if audio_paths.is_empty() {
+    let Some(first) = audio_paths.first().cloned() else {
         return;
-    }
+    };
 
     // Defer until setup finishes (controllers managed). Also buffer while onboarding is
     // incomplete — save folder / model readiness aren't trustworthy yet.
@@ -409,7 +426,8 @@ pub(crate) fn handle_os_opened_audio(app: &AppHandle, paths: Vec<PathBuf>) {
         .is_some_and(|cfg| cfg.get().onboarding_complete);
     if ctrl.is_none() || !onboarding_done {
         if let Some(pending) = app.try_state::<PendingOsAudioPaths>() {
-            pending.push_all(audio_paths);
+            // One file at a time — keep only the latest drop while buffering.
+            pending.replace_all(vec![first]);
         } else {
             tracing::warn!("OS audio open ignored — app not ready and no pending buffer");
         }
@@ -417,13 +435,9 @@ pub(crate) fn handle_os_opened_audio(app: &AppHandle, paths: Vec<PathBuf>) {
     }
 
     let ctrl = ctrl.expect("checked above");
-    let as_strings: Vec<String> = audio_paths
-        .iter()
-        .map(|p| p.to_string_lossy().into_owned())
-        .collect();
-    controllers::transcribe::TranscribeController::start_from_os_open(
+    controllers::transcribe::TranscribeController::stage_from_os_open(
         Arc::clone(&ctrl),
-        as_strings,
+        first.to_string_lossy().into_owned(),
     );
 }
 
@@ -1076,8 +1090,6 @@ pub fn run() {
             commands::settings::settings_set_keep_wav,
             commands::settings::settings_get_save_transcripts_as_markdown,
             commands::settings::settings_set_save_transcripts_as_markdown,
-            commands::settings::settings_get_save_transcript_beside_source,
-            commands::settings::settings_set_save_transcript_beside_source,
             commands::settings::settings_get_user_display_name,
             commands::settings::settings_set_user_display_name,
             commands::dictate::dictate_cancel,
@@ -1111,6 +1123,9 @@ pub fn run() {
             commands::transcribe::transcribe_show_window,
             commands::transcribe::transcribe_take_os_open_handoff,
             commands::transcribe::upload_hud_dismiss,
+            commands::transcribe::upload_hud_get_staged,
+            commands::transcribe::upload_hud_stage_path,
+            commands::transcribe::upload_hud_start,
             commands::update::update_check,
         ])
         .build(tauri::generate_context!())

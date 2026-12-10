@@ -107,10 +107,10 @@ For Scribe recordings and the Transcribe file-import feature:
 | Stage | Scribe (user records) | Transcribe / Upload (user drops file or Open With) |
 |-------|-----------------------|------------------------------|
 | Audio written to disk | Yes — `mic.wav` (and `speaker.wav` if dual-source) streamed during capture | No — user's source file is read but not copied |
-| Written by | `AudioService` during capture; `OutputService` for merged speaker WAV, transcripts, manifests, cleanup | N/A for audio; optional sibling `.txt` via `OutputService` when **Save .txt next to audio** is on |
-| Deleted after transcription | Yes — session staging folder removed when **Keep audio after transcription** is off and the transcript is non-empty; WAVs kept in `{save_folder}/{timestamp}/` when that setting is on | N/A — user owns source file; sibling `.txt` is left in place |
-| Transcript location | Save folder root (`{title}_{model}.md`, with `_1`, `_2`, … suffixes on collision) | Canonical Note in `{save_folder}/history.jsonl`; optional `.md` in user-chosen output folder; optional `meeting.txt` beside `meeting.m4a` |
-| Location while on disk | Staging WAVs in `{save_folder}/{timestamp}/`; transcripts at save folder root | Source audio untouched; sibling `.txt` only when that setting is on |
+| Written by | `AudioService` during capture; `OutputService` for merged speaker WAV, transcripts, manifests, cleanup | N/A for audio — user's source file is read only |
+| Deleted after transcription | Yes — session staging folder removed when **Keep audio after transcription** is off and the transcript is non-empty; WAVs kept in `{save_folder}/{timestamp}/` when that setting is on | N/A — user owns source file |
+| Transcript location | Save folder root (`{title}_{model}.md`, with `_1`, `_2`, … suffixes on collision) | Canonical Note in `{save_folder}/history.jsonl`; optional `.md` in user-chosen output folder |
+| Location while on disk | Staging WAVs in `{save_folder}/{timestamp}/`; transcripts at save folder root | Source audio untouched |
 
 ---
 

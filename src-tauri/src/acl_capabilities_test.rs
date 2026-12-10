@@ -19,7 +19,6 @@ mod tests {
         "transcribe_inspect_inputs",
         "transcribe_open_output",
         "settings_set_open_with_app_path",
-        "settings_set_save_transcript_beside_source",
         "note_create_empty",
         "update_check",
     ];

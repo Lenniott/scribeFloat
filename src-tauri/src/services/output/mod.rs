@@ -79,21 +79,6 @@ impl OutputService {
         format_dictate_segments(segments)
     }
 
-    /// Write a plain-text transcript (Dictate-style cleanup) to `dest`.
-    /// Overwrites an existing file. Empty transcripts still produce a zero-byte file.
-    pub fn write_plain_transcript(
-        &self,
-        segments: &[Segment],
-        dest: &Path,
-    ) -> Result<PathBuf> {
-        let text = format_dictate_segments(segments);
-        if let Some(parent) = dest.parent() {
-            std::fs::create_dir_all(parent).context("failed to create sidecar parent")?;
-        }
-        std::fs::write(dest, text).context("failed to write plain transcript")?;
-        Ok(dest.to_path_buf())
-    }
-
     /// Render segments as markdown and write. Verifies file is non-empty before returning Ok.
     pub fn write_transcript(
         &self,
@@ -786,22 +771,4 @@ mod tests {
         assert_eq!(result, "hello world again");
     }
 
-    #[test]
-    fn write_plain_transcript_writes_sibling_txt() {
-        let svc = OutputService;
-        let dest = temp_file("meeting.txt");
-        let segments = vec![Segment {
-            start_ms: 0,
-            end_ms: 500,
-            text: "hello from sidecar".to_string(),
-            source: None,
-            speaker: None,
-        }];
-        let written = svc
-            .write_plain_transcript(&segments, &dest)
-            .expect("write plain");
-        assert_eq!(written, dest);
-        let body = std::fs::read_to_string(&dest).expect("read");
-        assert_eq!(body, "hello from sidecar");
-    }
 }

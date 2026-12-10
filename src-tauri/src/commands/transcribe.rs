@@ -1,5 +1,5 @@
 use crate::controllers::transcribe::{
-    OsOpenHandoff, TranscribeController, TranscribeStartRequest,
+    OsOpenHandoff, StagedOsAudio, TranscribeController, TranscribeStartRequest,
 };
 use crate::types::{AppError, TranscribeQueueItem};
 use std::sync::Arc;
@@ -51,11 +51,36 @@ pub fn transcribe_show_window(app: AppHandle) -> Result<(), AppError> {
         .map_err(|e| AppError::Internal(e.to_string()))
 }
 
-/// Hide the Upload-from-OS progress HUD. Does not cancel an in-flight batch.
+/// Hide the Dock/Open With staging popover. Does not cancel an in-flight batch.
 #[tauri::command]
 pub fn upload_hud_dismiss(app: AppHandle) -> Result<(), AppError> {
     crate::hide_upload_hud_window(&app);
     Ok(())
+}
+
+#[tauri::command]
+pub fn upload_hud_get_staged(
+    ctrl: State<'_, Arc<TranscribeController>>,
+) -> Result<Option<StagedOsAudio>, AppError> {
+    Ok(ctrl.get_staged_os_audio())
+}
+
+#[tauri::command]
+pub fn upload_hud_stage_path(
+    ctrl: State<'_, Arc<TranscribeController>>,
+    path: String,
+) -> Result<StagedOsAudio, AppError> {
+    let path = path.trim();
+    if path.is_empty() {
+        return Err(AppError::InvalidInput("path cannot be empty".to_string()));
+    }
+    ctrl.set_staged_os_path(path.to_string())
+        .map_err(AppError::from)
+}
+
+#[tauri::command]
+pub fn upload_hud_start(ctrl: State<'_, Arc<TranscribeController>>) -> Result<(), AppError> {
+    TranscribeController::start_staged_os_open(Arc::clone(&ctrl)).map_err(AppError::from)
 }
 
 /// Claim a pending OS Open With hand-off (queue sync and/or prefill paths).

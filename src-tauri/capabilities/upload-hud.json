@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "upload-hud",
-  "description": "Upload-from-OS HUD satellite — dismiss + theme only",
+  "description": "Dock/Open With Upload staging popover — stage one file, start, dismiss",
   "windows": ["upload-hud"],
   "permissions": [
     "core:default",

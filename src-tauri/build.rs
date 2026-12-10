@@ -96,6 +96,7 @@ fn main() {
         "transcribe_start",
         "transcribe_open_output",
         "transcribe_show_window",
+        "transcribe_take_os_open_handoff",
         "upload_hud_dismiss",
         "update_check",
     ];

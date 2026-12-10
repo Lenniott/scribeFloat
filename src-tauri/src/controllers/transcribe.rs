@@ -12,12 +12,25 @@ use crate::types::{
     Config, HistoryRecord, ProcessingStage, TranscribeItemStatus, TranscribeQueueItem,
     TranscribeState, TranscribeStateEvent,
 };
+use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter};
 
 struct Inner {
     state: TranscribeState,
+    /// Last OS-Open result for Upload to claim on mount (avoids event-before-listener races).
+    os_open_handoff: Option<OsOpenHandoff>,
+}
+
+/// Payload Upload claims after an OS Open With hand-off.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OsOpenHandoff {
+    /// Completed/errored queue from a finished batch (preferred when present).
+    pub queue: Option<Vec<TranscribeQueueItem>>,
+    /// Paths to inspect when the batch never started (e.g. already running / no model).
+    pub prefill_paths: Option<Vec<String>>,
 }
 
 pub struct TranscribeStartRequest {
@@ -59,6 +72,7 @@ impl TranscribeController {
         Arc::new(Self {
             inner: Mutex::new(Inner {
                 state: TranscribeState::Idle,
+                os_open_handoff: None,
             }),
             input,
             model,
@@ -68,6 +82,11 @@ impl TranscribeController {
             diarization,
             app,
         })
+    }
+
+    /// Claim the latest OS-Open hand-off (if any). Clears stored state.
+    pub fn take_os_open_handoff(&self) -> Option<OsOpenHandoff> {
+        self.lock().os_open_handoff.take()
     }
 
     pub fn inspect_inputs(
@@ -116,8 +135,15 @@ impl TranscribeController {
                 None,
                 Some(err),
             );
-            let _ = this.app.emit("upload://prefill-paths", &input_paths);
-            Self::schedule_os_open_hand_off(&this.app, None);
+            this.store_os_open_handoff(OsOpenHandoff {
+                queue: None,
+                prefill_paths: Some(input_paths.clone()),
+            });
+            Self::schedule_os_open_hand_off(
+                Arc::clone(&this),
+                None,
+                Some(input_paths),
+            );
         }
     }
 
@@ -184,8 +210,15 @@ impl TranscribeController {
                         None,
                     );
                     if follow_up == TranscribeFollowUp::OsOpen {
-                        let _ = this.app.emit("upload://queue-sync", &final_queue);
-                        Self::schedule_os_open_hand_off(&this.app, Some(final_queue));
+                        this.store_os_open_handoff(OsOpenHandoff {
+                            queue: Some(final_queue.clone()),
+                            prefill_paths: None,
+                        });
+                        Self::schedule_os_open_hand_off(
+                            Arc::clone(&this),
+                            Some(final_queue),
+                            None,
+                        );
                     }
                 }
                 Ok(Err(err)) => {
@@ -198,7 +231,7 @@ impl TranscribeController {
                         Some(err),
                     );
                     if follow_up == TranscribeFollowUp::OsOpen {
-                        Self::schedule_os_open_hand_off(&this.app, None);
+                        Self::schedule_os_open_hand_off(Arc::clone(&this), None, None);
                     }
                 }
                 Err(err) => {
@@ -211,7 +244,7 @@ impl TranscribeController {
                         Some(format!("transcribe task failed: {err}")),
                     );
                     if follow_up == TranscribeFollowUp::OsOpen {
-                        Self::schedule_os_open_hand_off(&this.app, None);
+                        Self::schedule_os_open_hand_off(Arc::clone(&this), None, None);
                     }
                 }
             }
@@ -220,18 +253,31 @@ impl TranscribeController {
         Ok(())
     }
 
+    fn store_os_open_handoff(&self, handoff: OsOpenHandoff) {
+        self.lock().os_open_handoff = Some(handoff);
+    }
+
     fn schedule_os_open_hand_off(
-        app: &AppHandle,
-        _final_queue: Option<Vec<TranscribeQueueItem>>,
+        this: Arc<Self>,
+        final_queue: Option<Vec<TranscribeQueueItem>>,
+        prefill_paths: Option<Vec<String>>,
     ) {
-        let app = app.clone();
         tauri::async_runtime::spawn(async move {
             // Match Dictate's brief complete-hold so the HUD can flash Done/Error.
             tokio::time::sleep(std::time::Duration::from_millis(450)).await;
-            if let Err(err) = crate::open_transcribe_window(&app) {
+            if let Err(err) = crate::open_transcribe_window(&this.app) {
                 tracing::warn!(error = %err, "failed to open Upload after OS open");
             }
-            crate::hide_upload_hud_window(&app);
+            // Upload may have just mounted — re-emit after a short beat so listeners exist.
+            // Persistent hand-off via `take_os_open_handoff` covers slower mounts.
+            tokio::time::sleep(std::time::Duration::from_millis(200)).await;
+            if let Some(queue) = final_queue.as_ref() {
+                let _ = this.app.emit("upload://queue-sync", queue);
+            }
+            if let Some(paths) = prefill_paths.as_ref() {
+                let _ = this.app.emit("upload://prefill-paths", paths);
+            }
+            crate::hide_upload_hud_window(&this.app);
         });
     }
 

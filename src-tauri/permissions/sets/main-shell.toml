@@ -93,6 +93,7 @@ permissions = [
   "allow-transcribe-start",
   "allow-transcribe-open-output",
   "allow-transcribe-show-window",
+  "allow-transcribe-take-os-open-handoff",
   "allow-upload-hud-dismiss",
   "allow-update-check"
 ]

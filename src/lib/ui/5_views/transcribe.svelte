@@ -258,6 +258,34 @@
     queue = [];
   }
 
+  function applyQueueSync(items: TranscribeQueueItemView[]) {
+    queue = items;
+    const anyError = items.some((item) => item.status === "ERROR");
+    const allDone =
+      items.length > 0 &&
+      items.every((item) => item.status === "DONE" || item.status === "ERROR");
+    if (allDone) {
+      phase = anyError ? "error" : "done";
+      rawProgress = 1;
+      capture.complete();
+      if (anyError) {
+        errorMessage = items
+          .map((item) => item.error)
+          .filter(Boolean)
+          .join("; ");
+      }
+      return;
+    }
+    if (items.some((item) => item.status === "PROCESSING")) {
+      phase = "processing";
+    }
+  }
+
+  type OsOpenHandoff = {
+    queue?: TranscribeQueueItemView[] | null;
+    prefillPaths?: string[] | null;
+  };
+
   onMount(async () => {
     outputFolder = await invoke<string>("settings_get_output_path").catch(
       () => "",
@@ -280,29 +308,19 @@
     const ulQueueSync = await listen<TranscribeQueueItemView[]>(
       "upload://queue-sync",
       (event) => {
-        const items = event.payload ?? [];
-        queue = items;
-        const anyError = items.some((item) => item.status === "ERROR");
-        const allDone =
-          items.length > 0 &&
-          items.every(
-            (item) => item.status === "DONE" || item.status === "ERROR",
-          );
-        if (allDone) {
-          phase = anyError ? "error" : "done";
-          rawProgress = 1;
-          capture.complete();
-          if (anyError) {
-            errorMessage = items
-              .map((item) => item.error)
-              .filter(Boolean)
-              .join("; ");
-          }
-        } else if (items.some((item) => item.status === "PROCESSING")) {
-          phase = "processing";
-        }
+        applyQueueSync(event.payload ?? []);
       },
     );
+
+    // Claim any OS Open With hand-off that fired before this view mounted.
+    const handoff = await invoke<OsOpenHandoff | null>(
+      "transcribe_take_os_open_handoff",
+    ).catch(() => null);
+    if (handoff?.queue?.length) {
+      applyQueueSync(handoff.queue);
+    } else if (handoff?.prefillPaths?.length) {
+      void queuePaths(handoff.prefillPaths);
+    }
     const ulNativeDrop = embedded
       ? null
       : await getCurrentWindow().onDragDropEvent((event) => {

@@ -1109,6 +1109,7 @@ pub fn run() {
             commands::transcribe::transcribe_start,
             commands::transcribe::transcribe_open_output,
             commands::transcribe::transcribe_show_window,
+            commands::transcribe::transcribe_take_os_open_handoff,
             commands::transcribe::upload_hud_dismiss,
             commands::update::update_check,
         ])

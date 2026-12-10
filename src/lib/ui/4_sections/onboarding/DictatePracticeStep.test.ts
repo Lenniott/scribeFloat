@@ -31,7 +31,7 @@ describe('DictatePracticeStep', () => {
 		mockedInvoke.mockResolvedValue(false);
 		mockedListen.mockImplementation(async (_event, callback) => {
 			stateChanged = callback as EventCallback;
-			return vi.fn();
+			return vi.fn<() => void>();
 		});
 	});
 

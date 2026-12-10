@@ -9,7 +9,9 @@ Exploring only. Map + research notes landed; no product code, no ADR yet.
 - Pipeline today: Whisper → `cleanup_text` + dedup → Dictate paste. No LLM.
 - Capture-time ASR phrases (ADR-0016) are the right chunk boundary to overlap
   formatting with later transcription.
-- Draft system prompt + manual sample polish are under `research/`.
+- Draft system prompt + samples under `research/`. Gold bar is discourse repair:
+  `sample-discourse-repair.md` (fixture `scripts/test_cleanup_audio.wav` not in
+  tree yet). Content-`like` must survive.
 - Recommended direction: small local cleanup FT (~0.3–0.6B GGUF), prompt/prefix
   cache, hard ≤-words validator, fail open to current cleanup; keep Whisper
   `segments` raw (ADR-0015).

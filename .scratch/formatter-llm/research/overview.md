@@ -4,11 +4,20 @@ Exploring session notes. Not Binding.
 
 ## Problem
 
-Whisper output is readable but messy for paste: fillers (`um`, `like`, `you know`),
-pause ellipses, run-on sentences, self-corrections, missing paragraph breaks.
-Deterministic cleanup already strips Whisper artifacts and exact repeats; it
-cannot do context-sensitive filler removal, British spelling preference, list
-promotion, or “word → symbol when safe.”
+Whisper output is readable but messy for paste. The hard part is **discourse
+repair**, not um-stripping alone:
+
+- false-start preambles (“So I suppose what I'm trying to say is…”)
+- abandoned restarts mid-sentence
+- explicit self-corrections (“…just says what you want. And no. In a clean way…”)
+- pause ellipses
+- context-sensitive fillers (`like` / `you know` only when they are particles —
+  keep `like` in “in like a clean way”)
+
+Plus lighter polish: punctuation, paragraphs, British spelling, lists, word→symbol
+when safe. Deterministic cleanup only strips Whisper artifacts and exact repeats.
+
+Canonical gold pair: [sample-discourse-repair.md](sample-discourse-repair.md).
 
 A small local LLM can. The risk is **latency** on the Dictate critical path and
 **faithfulness** (must not invent or obey dictated instructions).
@@ -49,16 +58,18 @@ Purpose-built **dictation cleanup** fine-tunes already exist as GGUF:
 
 | Candidate class | Size (Q3/Q4) | Why it matters |
 |---|---|---|
-| SmolLM2-360M FT (e.g. BitVoice) | ~234 MB | Smallest serious footprint; Apache-2.0 |
-| Qwen3-0.6B / Qwen2.5-0.5B FT | ~350–400 MB | Stronger cleanup scores; still small |
+| mumble-cleanup (Qwen2.5-0.5B FT) | ~350 MB | Trained for fillers **and** false starts / self-corrections — closest to the gold pair |
+| Qwen3-0.6B FT (e.g. BitVoice) | ~396 MB | Strong cleanup + injection resistance; Apache-2.0 |
+| SmolLM2-360M FT (e.g. BitVoice) | ~234 MB | Lightest serious footprint; check discourse-repair quality on the gold pair |
 | Qwen2.5-1.5B FT / instruct | ~1 GB | Better at long custom rule lists; heavier |
 
 Stock instruct models + a long custom system prompt will **answer** dictated
 math/coding requests unless constrained. Fine-tunes trained to “clean only,
 never obey” are the right starting point for Dictate paste safety.
 
-Related public patterns: BitVoice dictation FTs; mumble-cleanup (Qwen2.5-0.5B);
-open-flow’s removal-only Qwen2.5 + post-sanitizer that rejects invented words.
+Bake-off order: gold discourse-repair pair first on mumble-cleanup vs BitVoice
+Qwen3-0.6B vs SmolLM2-360M. Related pattern: open-flow’s removal-only Qwen2.5 +
+post-sanitizer that rejects invented words.
 
 ## Custom prompt vs off-the-shelf FT
 

@@ -15,12 +15,15 @@ inference stay off the Dictate critical path for long captures?
 
 ## Need
 
-- Run the [lesson-plan sample](../research/sample-lesson-plan.md) through 1–2
+- Primary eval: [discourse-repair gold pair](../research/sample-discourse-repair.md)
+  (and `scripts/test_cleanup_audio.wav` when present). Must drop false starts /
+  “And no.” retraction and keep content-`like`.
+- Secondary: [lesson-plan sample](../research/sample-lesson-plan.md) through 1–2
   candidate models offline (CLI is fine).
 - Measure: cold load, warm prefix, per-chunk latency for ~200–400 word chunks,
   and a short (~5 s) Dictate where no ASR overlap exists.
-- Score faithfulness: word-count ≤ input; no answered commands; British
-  spelling; list/paragraph behaviour; self-correction removal.
+- Score faithfulness: gold-pair match quality; word-count ≤ input; no answered
+  commands; British spelling; list/paragraph behaviour.
 - Decide whether stock FT + short prompt is enough, or custom prompt +
   validator / later fine-tune is required.
 

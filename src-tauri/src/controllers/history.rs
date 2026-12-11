@@ -99,6 +99,17 @@ impl HistoryController {
             .map_err(|e| e.to_string())
     }
 
+    pub fn import_status(&self) -> Option<crate::services::history::ImportStatus> {
+        self.history.import_status()
+    }
+
+    pub fn retry_import(&self) -> Result<(), String> {
+        let save_folder = self.config.get().save_folder;
+        self.history
+            .retry_import(&save_folder)
+            .map_err(|e| e.to_string())
+    }
+
     pub fn update_tags(&self, id: &str, tags: Vec<String>) -> Result<(), String> {
         let save_folder = self.config.get().save_folder;
         self.history

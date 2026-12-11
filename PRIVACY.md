@@ -163,6 +163,8 @@ OS app-data directories:
 - **macOS**: `~/Library/Application Support/com.benjamin.scribefloat-v8/`
 - **Windows**: `%APPDATA%\com.benjamin.scribefloat-v8\`
 
+**Encryption at rest:** the app does not encrypt `notes.sqlite`, audio or exports itself. Protection at rest comes from the operating system: turn on FileVault (macOS) or BitLocker (Windows) full-disk encryption. Anyone who can read your user account's files on an unlocked machine can read your notes.
+
 ### 4.2 Config file contents
 
 `config.json` stores only user preferences and paths. It never contains audio data, transcript content, or credentials. Fields include:

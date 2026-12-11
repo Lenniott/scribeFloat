@@ -7,7 +7,7 @@ Date: 2026-09-21
 
 ## Need
 
-Every completed transcript must be written into a local database and indexed so a researcher can search across transcripts quickly, open a result in its original conversation, and collect exact source-linked evidence for Regroup. Search must work without Float or a generative model.
+Every completed transcript must be written into a local database and indexed so a researcher can search across transcripts quickly, open a result in its original conversation, and collect exact source-linked evidence for Regroup. Search must work without Float or a generative model. The same effort adds manual tagging and organised export (one Note, the current filtered view, or everything).
 
 This is the foundational capability underneath Find → Collect → Group → Tag → Reflect. Search retrieves passages; it does not create research groups or interpretations.
 
@@ -20,7 +20,7 @@ When I remember a phrase, topic, or observation from an interview, I want to fin
 - ScribeFloat's Note is the primary entity and Transcript is a Source type (CONTEXT.md).
 - Binding ADR-0015 defines the Whisper Segment as the transcript atom, with optional speaker, timing and stable array-index pointers after freeze. It describes retrieval chunks as references to Note segments, not copied authoritative transcripts. The line-first migration was still in progress when that ADR was written.
 - ADR-0005's markdown storage decision concerns future Knowledge **Artifacts**, not transcript search. Do not use it as an argument against a local transcript search database.
-- **Proposed resolution:** persist completed transcript segments into a local queryable database and FTS index as a rebuildable search projection of Note/Source data. The existing Note remains the authoritative source until an explicit ADR changes that contract. If the desired outcome is for the database itself to become the canonical transcript store, resolve that separately before implementation; do not accidentally create two competing sources of truth.
+- **Resolved (ADR-0018):** the database itself is the canonical Note store, in the app data folder. The FTS index lives in the same database and stores only word positions and pointers to Note lines, so there is one source of truth and no copied transcript text.
 
 ## Functional requirements
 
@@ -39,6 +39,31 @@ When I remember a phrase, topic, or observation from an interview, I want to fin
 5. Selecting a result hydrates the original Segment text plus surrounding context from the authoritative Note/Source, with the match visible.
 6. A result must be usable for selecting multiple separate evidence ranges; do not force a whole result/chunk into one card.
 7. Search and result opening must work entirely offline and without any LLM.
+
+### General search (Notes view)
+1. A single search box in the Notes view searches all indexed Notes — transcripts, dictations, written notes and titles — as you type.
+2. Search composes with the existing capture-type tabs and tag filter; the combined result is the **current filtered view** used by export.
+3. Matched terms are highlighted in the result snippet; empty query falls back to the normal Notes list.
+
+### Tags
+1. A place on the Note (replacing the "Tags and keywords — not wired yet" metadata placeholder in the note editor) to add and remove tags, with autocomplete from the existing tag vocabulary.
+2. Tags persist via the existing `note_set_tags` / `note_sidecar::write_tags` path; no new tag store.
+3. Tags are indexed with the Note so a search can match a tag, and tag changes update the index without a full rebuild.
+4. Supersedes the parked `docs/ideas/notes-metadata-tags.md`; that idea is unparked by this effort.
+
+### Export
+1. Export is available at three scopes: **one Note**, **the current filtered view** (search + tabs + tags), and **all Notes**.
+2. Every Note kind exports, including Dictate and Written (today `export_markdown` refuses them).
+3. Output is an organised folder rather than a single dump: one Markdown file per Note with front matter (title, kind, created date, duration, tags, speakers) and an `index.md` listing every exported Note with links. Proposed layout:
+   ```
+   ScribeFloat export <date>/
+     index.md
+     2026-12/
+       2026-12-03 Interview with Sam.md
+       2026-12-04 Standup dictation.md
+   ```
+4. Export reads from the authoritative Notes, never from the search index, so an export is correct even if indexing is behind.
+5. Export works offline and writes only to a location the user chooses.
 
 ### Data integrity and privacy
 - Exact quotations come from stored source segments, not generated paraphrases or an embedding payload.
@@ -76,13 +101,31 @@ Context windows can be assembled from neighbouring indexed segments or existing 
 7. Search functions offline, with Float disabled, and meets measured latency targets on the agreed representative corpus.
 8. An indexing failure is visible and recoverable without corrupting the authoritative Note.
 
+9. Add a tag to a Note, then find that Note by searching for the tag.
+10. Export one Note, the current filtered view, and all Notes; each produces the organised folder with an `index.md`, and Dictate/Written Notes are included.
+
+## Build order
+
+1. Notes move to SQLite in the app data folder (ADR-0018). Done in the SQLite note store PR.
+2. Contentless FTS5 index in the same database (pointers to lines, no text copy), kept in step with every Note write.
+3. Search box in the Notes view wired to the index, composed with tabs and tag filter.
+4. Tag editor in the Note metadata panel.
+5. Export service (one / filtered / all) and the export actions in the UI.
+
+Export (5) does not depend on search (2–3) and can be built in parallel.
+
+## Decisions
+
+- Storage: Notes are the SQLite database in the app data folder; the search index is a contentless FTS5 table in it that stores no text (ADR-0018). This resolves the projection-versus-canonical question below.
+- Export format: an organised folder of Markdown files with `index.md`. No zip or single combined file.
+- Export content: text only, no audio.
+- Export grouping: folders by month.
+
 ## Later / separate decisions
 
 - Semantic/vector search, Laya relevance gating, and Float passage suggestions are optional layers **after** fast lexical search works. They must not gate the manual workflow.
 - Whether a user query should retrieve a single matching Segment, a speaker-homogeneous context chunk, or both is a relevance/UI decision to validate.
 - Decide FTS tokeniser and support for misspellings, stemming, multilingual transcripts and very short terms from observed research queries.
-- Resolve DB-as-projection versus DB-as-canonical-transcript in an ADR before changing persistence ownership.
-
 ## Out of scope
 
-Automatic tagging, grouping, reflection, report writing, cloud search, a knowledge graph, or a new Knowledge Artifact store.
+Automatic (AI) tagging, grouping, reflection, report writing, cloud search, a knowledge graph, or a new Knowledge Artifact store.

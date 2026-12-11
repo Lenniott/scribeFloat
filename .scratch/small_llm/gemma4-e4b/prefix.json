@@ -1,0 +1,1018 @@
+{
+  "model": "gemma4:e4b",
+  "word_targets": [
+    48
+  ],
+  "cases": {
+    "record_discourse": [
+      {
+        "name": "no_op",
+        "calls": [],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [],
+        "fallbacks": 0,
+        "wall_ms": 0
+      },
+      {
+        "name": "whole",
+        "calls": [
+          {
+            "owned": [
+              0,
+              11
+            ],
+            "context": [
+              0,
+              11
+            ],
+            "wall_ms": 10424.2,
+            "model_load_ms": 18.270458,
+            "prompt_tokens": 563,
+            "generated_tokens": 189,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 1,\n      \"value\": \"Aside from the goofy name, I thought that, and of course we can't talk about any\"\n    },\n    {\n      \"id\": 4,\n      \"value\": \"Um, and so I think we just need to get better at this as a company.\"\n    },\n    {\n      \"id\": 5,\n      \"value\": \"I think this exercise is an opportunity that, I think we do a little bit of\"\n    },\n    {\n      \"id\": 6,\n      \"value\": \"that, but this is doing it more.\"\n    },\n    {\n      \"id\": 7,\n      \"value\": \"So, Sami, you have some questions here.\"\n    }\n  ]\n}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [
+          1,
+          5,
+          7
+        ],
+        "fallbacks": 0,
+        "wall_ms": 10424.2
+      },
+      {
+        "name": "48_words_context_0",
+        "calls": [
+          {
+            "owned": [
+              0,
+              3
+            ],
+            "context": [
+              0,
+              3
+            ],
+            "wall_ms": 4182.5,
+            "model_load_ms": 25.54275,
+            "prompt_tokens": 268,
+            "generated_tokens": 54,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 1,\n      \"value\": \"Aside from the goofy name, I thought that, and of course we can't talk about any\"\n    }\n  ]\n}"
+          },
+          {
+            "owned": [
+              3,
+              6
+            ],
+            "context": [
+              3,
+              6
+            ],
+            "wall_ms": 5266.3,
+            "model_load_ms": 13.647083,
+            "prompt_tokens": 258,
+            "generated_tokens": 87,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 4,\n      \"value\": \"and so I think we just need to get better at this as a company.\"\n    },\n    {\n      \"id\": 5,\n      \"value\": \"I think this exercise is an opportunity that, I think we do a little bit of\"\n    }\n  ]\n}"
+          },
+          {
+            "owned": [
+              6,
+              11
+            ],
+            "context": [
+              6,
+              11
+            ],
+            "wall_ms": 5647.1,
+            "model_load_ms": 2.788833,
+            "prompt_tokens": 309,
+            "generated_tokens": 43,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 7,\n      \"value\": \"So, Sami, you have some questions here.\"\n    }\n  ]\n}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [
+          1,
+          4,
+          5,
+          7
+        ],
+        "fallbacks": 0,
+        "wall_ms": 15095.9
+      },
+      {
+        "name": "48_words_context_2",
+        "calls": [
+          {
+            "owned": [
+              0,
+              3
+            ],
+            "context": [
+              0,
+              5
+            ],
+            "wall_ms": 4584.6,
+            "model_load_ms": 16.925791,
+            "prompt_tokens": 347,
+            "generated_tokens": 54,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 1,\n      \"value\": \"Aside from the goofy name, I thought that, and of course we can't talk about any\"\n    }\n  ]\n}"
+          },
+          {
+            "owned": [
+              3,
+              6
+            ],
+            "context": [
+              1,
+              8
+            ],
+            "wall_ms": 7886.6,
+            "model_load_ms": 11.862334,
+            "prompt_tokens": 417,
+            "generated_tokens": 85,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 4,\n      \"value\": \"I think we just need to get better at this as a company.\"\n    },\n    {\n      \"id\": 5,\n      \"value\": \"I think this exercise is an opportunity that, I think we do a little bit of\"\n    }\n  ]\n}"
+          },
+          {
+            "owned": [
+              6,
+              11
+            ],
+            "context": [
+              4,
+              11
+            ],
+            "wall_ms": 5902.5,
+            "model_load_ms": 54.348792,
+            "prompt_tokens": 393,
+            "generated_tokens": 51,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 5,\n      \"value\": \"I think this exercise is an opportunity that, I think we do a little bit of\"\n    }\n  ]\n}",
+            "fallback": "unowned or repeated line 5"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [
+          1,
+          4,
+          5
+        ],
+        "fallbacks": 1,
+        "wall_ms": 18373.7
+      }
+    ],
+    "record_speaker": [
+      {
+        "name": "no_op",
+        "calls": [],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [],
+        "fallbacks": 0,
+        "wall_ms": 0
+      },
+      {
+        "name": "whole",
+        "calls": [
+          {
+            "owned": [
+              0,
+              11
+            ],
+            "context": [
+              0,
+              11
+            ],
+            "wall_ms": 6796.3,
+            "model_load_ms": 15.832,
+            "prompt_tokens": 546,
+            "generated_tokens": 6,
+            "response": "{\"edits\": []}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [],
+        "fallbacks": 0,
+        "wall_ms": 6796.3
+      },
+      {
+        "name": "48_words_context_0",
+        "calls": [
+          {
+            "owned": [
+              0,
+              3
+            ],
+            "context": [
+              0,
+              3
+            ],
+            "wall_ms": 2555.7,
+            "model_load_ms": 123.814125,
+            "prompt_tokens": 251,
+            "generated_tokens": 6,
+            "response": "{\"edits\": []}"
+          },
+          {
+            "owned": [
+              3,
+              6
+            ],
+            "context": [
+              3,
+              6
+            ],
+            "wall_ms": 2274.4,
+            "model_load_ms": 8.438333,
+            "prompt_tokens": 241,
+            "generated_tokens": 6,
+            "response": "{\"edits\": []}"
+          },
+          {
+            "owned": [
+              6,
+              11
+            ],
+            "context": [
+              6,
+              11
+            ],
+            "wall_ms": 2067.5,
+            "model_load_ms": 0.9255,
+            "prompt_tokens": 292,
+            "generated_tokens": 6,
+            "response": "{\"edits\": []}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [],
+        "fallbacks": 0,
+        "wall_ms": 6897.6
+      },
+      {
+        "name": "48_words_context_2",
+        "calls": [
+          {
+            "owned": [
+              0,
+              3
+            ],
+            "context": [
+              0,
+              5
+            ],
+            "wall_ms": 3898.7,
+            "model_load_ms": 2.083875,
+            "prompt_tokens": 330,
+            "generated_tokens": 6,
+            "response": "{\"edits\": []}"
+          },
+          {
+            "owned": [
+              3,
+              6
+            ],
+            "context": [
+              1,
+              8
+            ],
+            "wall_ms": 4206.0,
+            "model_load_ms": 1.915417,
+            "prompt_tokens": 400,
+            "generated_tokens": 6,
+            "response": "{\"edits\": []}"
+          },
+          {
+            "owned": [
+              6,
+              11
+            ],
+            "context": [
+              4,
+              11
+            ],
+            "wall_ms": 3883.3,
+            "model_load_ms": 6.614958,
+            "prompt_tokens": 376,
+            "generated_tokens": 6,
+            "response": "{\"edits\": []}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Speaker 2",
+            "text": "For Alita?",
+            "start_ms": 30208,
+            "end_ms": 32208
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "Yes.",
+            "start_ms": 32208,
+            "end_ms": 34208
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "So, in the competitive sheet, I was, I mean, I've already identified the features for CD, Configure, as well as Monitor.",
+            "start_ms": 34208,
+            "end_ms": 44208
+          }
+        ],
+        "changed_line_ids": [],
+        "fallbacks": 0,
+        "wall_ms": 11988.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "model": "gemma4:e4b",
+  "cases": [
+    [
+      "repeat",
+      "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "cleaned and just, you know, sit on them and it'll be great."
+    ],
+    [
+      "question",
+      "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here.",
+      "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here."
+    ],
+    [
+      "emphasis",
+      "Yeah, for sure, for sure. Yeah.",
+      "Yeah, for sure, for sure. Yeah."
+    ],
+    [
+      "restart",
+      "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
+      "I thought we were going to be using those competitors to compare against. So I just wanted your input because I saw uh"
+    ],
+    [
+      "correction",
+      "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "We need the slides on Thursday. Can you send the draft to Maya first? She'll check the figures before we share it."
+    ]
+  ],
+  "rows": [
+    {
+      "trial": 0,
+      "method": "repeat rule",
+      "case": "repeat",
+      "seconds": 0.0017096670344471931,
+      "output": "cleaned and just, you know, sit on them and it'll be great.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "repeat rule",
+      "case": "question",
+      "seconds": 0.00028362497687339783,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "repeat rule",
+      "case": "emphasis",
+      "seconds": 3.058300353586674e-05,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "repeat rule",
+      "case": "restart",
+      "seconds": 0.00033133296528831124,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "repeat rule",
+      "case": "correction",
+      "seconds": 0.0003238750505261123,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "direct cleanup",
+      "case": "repeat",
+      "seconds": 2.022419249988161,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "direct cleanup",
+      "case": "question",
+      "seconds": 1.142838749976363,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "direct cleanup",
+      "case": "emphasis",
+      "seconds": 0.8122556250309572,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "direct cleanup",
+      "case": "restart",
+      "seconds": 4.357726082962472,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "direct cleanup",
+      "case": "correction",
+      "seconds": 3.7983742079813965,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "example-led cleanup",
+      "case": "repeat",
+      "seconds": 1.6257483329973184,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "example-led cleanup",
+      "case": "question",
+      "seconds": 1.5288508330122568,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "example-led cleanup",
+      "case": "emphasis",
+      "seconds": 0.6374237499549054,
+      "output": "Yeah, for sure.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "example-led cleanup",
+      "case": "restart",
+      "seconds": 1.2801819170126691,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "example-led cleanup",
+      "case": "correction",
+      "seconds": 1.4740985000389628,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "quote one deletion",
+      "case": "repeat",
+      "seconds": 1.1368023329996504,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "quote one deletion",
+      "case": "question",
+      "seconds": 0.9683239999576472,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because think that's missing over here.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "quote one deletion",
+      "case": "emphasis",
+      "seconds": 0.8705383749911562,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "quote one deletion",
+      "case": "restart",
+      "seconds": 1.198921416013036,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "quote one deletion",
+      "case": "correction",
+      "seconds": 1.1902593749691732,
+      "output": "We need the slides on Tuesday, Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "choose rule edit",
+      "case": "repeat",
+      "seconds": 1.002383666986134,
+      "output": "cleaned and just, you know, sit on them and it'll be great.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "choose rule edit",
+      "case": "question",
+      "seconds": 1.0184978329925798,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "choose rule edit",
+      "case": "emphasis",
+      "seconds": 0.00013162504183128476,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 0,
+      "method": "choose rule edit",
+      "case": "restart",
+      "seconds": 1.1610707090003416,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 0,
+      "method": "choose rule edit",
+      "case": "correction",
+      "seconds": 0.0002689589746296406,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "direct cleanup",
+      "case": "repeat",
+      "seconds": 1.055413874972146,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "direct cleanup",
+      "case": "question",
+      "seconds": 0.977407000027597,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "direct cleanup",
+      "case": "emphasis",
+      "seconds": 0.6211422919877805,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "direct cleanup",
+      "case": "restart",
+      "seconds": 1.4965991250355728,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "direct cleanup",
+      "case": "correction",
+      "seconds": 1.6841301249805838,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "example-led cleanup",
+      "case": "repeat",
+      "seconds": 2.3603336670203134,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "example-led cleanup",
+      "case": "question",
+      "seconds": 2.4900778339942917,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "example-led cleanup",
+      "case": "emphasis",
+      "seconds": 0.6951769169536419,
+      "output": "Yeah, for sure.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "example-led cleanup",
+      "case": "restart",
+      "seconds": 1.3853481669793837,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "example-led cleanup",
+      "case": "correction",
+      "seconds": 1.171699250000529,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "quote one deletion",
+      "case": "repeat",
+      "seconds": 0.8249663339811377,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "quote one deletion",
+      "case": "question",
+      "seconds": 0.87386095803231,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because think that's missing over here.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "quote one deletion",
+      "case": "emphasis",
+      "seconds": 0.7428987080347724,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "quote one deletion",
+      "case": "restart",
+      "seconds": 1.0527995000011288,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "quote one deletion",
+      "case": "correction",
+      "seconds": 1.0403940830146894,
+      "output": "We need the slides on Tuesday, Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "choose rule edit",
+      "case": "repeat",
+      "seconds": 1.0358576669823378,
+      "output": "cleaned and just, you know, sit on them and it'll be great.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "choose rule edit",
+      "case": "question",
+      "seconds": 1.0377659579971805,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "choose rule edit",
+      "case": "emphasis",
+      "seconds": 0.00037295802030712366,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "choose rule edit",
+      "case": "restart",
+      "seconds": 0.9728334579849616,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "choose rule edit",
+      "case": "correction",
+      "seconds": 0.0007516670157201588,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "repeat rule",
+      "case": "repeat",
+      "seconds": 0.0002774999593384564,
+      "output": "cleaned and just, you know, sit on them and it'll be great.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "repeat rule",
+      "case": "question",
+      "seconds": 0.0004956669872626662,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "repeat rule",
+      "case": "emphasis",
+      "seconds": 4.199997056275606e-05,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 1,
+      "method": "repeat rule",
+      "case": "restart",
+      "seconds": 0.001165499968919903,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 1,
+      "method": "repeat rule",
+      "case": "correction",
+      "seconds": 0.0007615829817950726,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "example-led cleanup",
+      "case": "repeat",
+      "seconds": 1.1817514160065912,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "example-led cleanup",
+      "case": "question",
+      "seconds": 1.1879023329820484,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "example-led cleanup",
+      "case": "emphasis",
+      "seconds": 0.5586040419875644,
+      "output": "Yeah, for sure.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "example-led cleanup",
+      "case": "restart",
+      "seconds": 1.0941445410135202,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "example-led cleanup",
+      "case": "correction",
+      "seconds": 1.21128933300497,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "quote one deletion",
+      "case": "repeat",
+      "seconds": 0.7412190830218606,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "quote one deletion",
+      "case": "question",
+      "seconds": 0.9053495000116527,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because think that's missing over here.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "quote one deletion",
+      "case": "emphasis",
+      "seconds": 0.7010951249976642,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "quote one deletion",
+      "case": "restart",
+      "seconds": 1.0938027080264874,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "quote one deletion",
+      "case": "correction",
+      "seconds": 1.0098690839949995,
+      "output": "We need the slides on Tuesday, Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "choose rule edit",
+      "case": "repeat",
+      "seconds": 1.0592391669633798,
+      "output": "cleaned and just, you know, sit on them and it'll be great.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "choose rule edit",
+      "case": "question",
+      "seconds": 1.0997203749720939,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "choose rule edit",
+      "case": "emphasis",
+      "seconds": 8.483295096084476e-05,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "choose rule edit",
+      "case": "restart",
+      "seconds": 0.9822240000357851,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "choose rule edit",
+      "case": "correction",
+      "seconds": 0.0007844999781809747,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "repeat rule",
+      "case": "repeat",
+      "seconds": 0.000327959016431123,
+      "output": "cleaned and just, you know, sit on them and it'll be great.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "repeat rule",
+      "case": "question",
+      "seconds": 0.0005155829712748528,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "repeat rule",
+      "case": "emphasis",
+      "seconds": 5.566701292991638e-05,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "repeat rule",
+      "case": "restart",
+      "seconds": 0.0006029169890098274,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "repeat rule",
+      "case": "correction",
+      "seconds": 0.0005884580314159393,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "direct cleanup",
+      "case": "repeat",
+      "seconds": 1.0885037499829195,
+      "output": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "direct cleanup",
+      "case": "question",
+      "seconds": 1.007114082982298,
+      "output": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "direct cleanup",
+      "case": "emphasis",
+      "seconds": 0.5153011660440825,
+      "output": "Yeah, for sure, for sure. Yeah.",
+      "exact": true
+    },
+    {
+      "trial": 2,
+      "method": "direct cleanup",
+      "case": "restart",
+      "seconds": 1.2184117920114659,
+      "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+      "exact": false
+    },
+    {
+      "trial": 2,
+      "method": "direct cleanup",
+      "case": "correction",
+      "seconds": 1.1101843329961412,
+      "output": "We need the slides on Tuesday, sorry, Thursday. Can you send the draft to Maya first? She'll check the figures before we share it.",
+      "exact": false
+    }
+  ]
+}

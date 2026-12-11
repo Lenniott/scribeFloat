@@ -72,6 +72,8 @@ fn main() {
         "dictate_get_state",
         "history_list",
         "notes_search",
+        "notes_import_status",
+        "notes_retry_import",
         "history_get_detail",
         "history_render_markdown",
         "history_export_markdown",

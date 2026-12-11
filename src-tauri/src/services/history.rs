@@ -3,47 +3,76 @@ use crate::services::note_search::{self, NoteSearchHit};
 use crate::types::{HistoryListItem, HistoryRecord};
 use anyhow::{anyhow, bail, Context, Result};
 use rusqlite::{params, Connection, OptionalExtension};
+use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, OnceLock, RwLock};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, OnceLock, RwLock, Weak};
+use std::thread::JoinHandle;
 
 pub const NOTES_DB_FILE: &str = "notes.sqlite";
 /// Must match `identifier` in `tauri.conf.json`: the CLI resolves the app data folder without Tauri.
 const APP_IDENTIFIER: &str = "com.benjamin.scribefloat-v8";
 const SCHEMA_VERSION: i64 = 2;
+/// Notes per import transaction; the store lock is released between batches.
+const IMPORT_BATCH: usize = 100;
 
-/// Published after every committed Note write. The only "a Note changed" signal: anything
-/// that reacts to Note writes subscribes here instead of being called from write sites.
+/// Published by the store. The only "a Note changed" signal: anything that reacts to Note
+/// writes or the legacy import subscribes here instead of being called from write sites.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum NoteChange {
+pub enum StoreEvent {
     Created(String),
     Updated(String),
     Deleted(String),
+    Import(ImportStatus),
 }
 
-type NoteChangeListener = Box<dyn Fn(&NoteChange) + Send + Sync>;
+/// Progress of the one-time import of a save folder's pre-SQLite notes.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "state", rename_all = "lowercase")]
+pub enum ImportStatus {
+    Running {
+        folder: String,
+        done: usize,
+        total: usize,
+    },
+    Done {
+        folder: String,
+        imported: usize,
+    },
+    Failed {
+        folder: String,
+        error: String,
+    },
+}
+
+type StoreListener = Box<dyn Fn(&StoreEvent) + Send + Sync>;
 
 /// Owns the canonical Note store: `notes.sqlite` in the app data folder (ADR-0018).
 ///
 /// Every write lands in SQLite first, then in an in-memory cache that serves reads.
-/// `save_folder` arguments name the folder whose pre-SQLite `history.jsonl` is imported
-/// (once) before the call; Notes themselves do not belong to a save folder.
+/// `save_folder` arguments name the folder whose pre-SQLite `history.jsonl` is imported once,
+/// on a background thread; Notes themselves do not belong to a save folder.
 pub struct HistoryService {
+    self_ref: Weak<HistoryService>,
     db_path: OnceLock<PathBuf>,
     inner: Mutex<HistoryInner>,
-    listeners: RwLock<Vec<NoteChangeListener>>,
+    listeners: RwLock<Vec<StoreListener>>,
+    legacy_import: AtomicBool,
+    import_status: Mutex<Option<ImportStatus>>,
+    import_threads: Mutex<Vec<JoinHandle<()>>>,
 }
 
 #[derive(Default)]
 struct HistoryInner {
     conn: Option<Connection>,
     records: HashMap<String, HistoryRecord>,
-    /// Save folders whose legacy import was attempted in this process.
+    /// Save folders whose legacy import was started in this process.
     checked_folders: HashSet<String>,
 }
 
-/// `{OS app data}/{identifier}/notes.sqlite`, the same folder Tauri's `app_data_dir` resolves.
-pub fn default_database_path() -> Option<PathBuf> {
+/// `{OS app data}/{identifier}`, the folder Tauri's `app_data_dir` resolves.
+pub fn default_app_data_dir() -> Option<PathBuf> {
     let home = || std::env::var_os("HOME").map(PathBuf::from);
     let base = if cfg!(target_os = "macos") {
         home()?.join("Library").join("Application Support")
@@ -54,29 +83,67 @@ pub fn default_database_path() -> Option<PathBuf> {
             .map(PathBuf::from)
             .or_else(|| home().map(|h| h.join(".local").join("share")))?
     };
-    Some(base.join(APP_IDENTIFIER).join(NOTES_DB_FILE))
+    Some(base.join(APP_IDENTIFIER))
+}
+
+pub fn default_database_path() -> Option<PathBuf> {
+    default_app_data_dir().map(|dir| dir.join(NOTES_DB_FILE))
 }
 
 impl HistoryService {
     /// A store with no database yet; call [`set_database_path`](Self::set_database_path)
     /// before first use.
     pub fn new() -> Arc<Self> {
-        Arc::new(Self {
+        Arc::new_cyclic(|self_ref| Self {
+            self_ref: self_ref.clone(),
             db_path: OnceLock::new(),
             inner: Mutex::new(HistoryInner::default()),
             listeners: RwLock::new(Vec::new()),
+            legacy_import: AtomicBool::new(true),
+            import_status: Mutex::new(None),
+            import_threads: Mutex::new(Vec::new()),
         })
     }
 
-    pub fn subscribe(&self, listener: impl Fn(&NoteChange) + Send + Sync + 'static) {
+    pub fn subscribe(&self, listener: impl Fn(&StoreEvent) + Send + Sync + 'static) {
         self.listeners.write().unwrap().push(Box::new(listener));
     }
 
     /// Call with the store lock released, so listeners may read the store.
-    fn publish(&self, change: NoteChange) {
+    fn publish(&self, event: StoreEvent) {
         for listener in self.listeners.read().unwrap().iter() {
-            listener(&change);
+            listener(&event);
         }
+    }
+
+    /// Never import legacy files (the CLI reads the store; only the app migrates).
+    pub fn disable_legacy_import(&self) {
+        self.legacy_import.store(false, Ordering::SeqCst);
+    }
+
+    /// The latest import status in this process, if an import has run.
+    pub fn import_status(&self) -> Option<ImportStatus> {
+        self.import_status.lock().unwrap().clone()
+    }
+
+    /// Start the legacy import for `save_folder` again after a failure.
+    pub fn retry_import(&self, save_folder: &str) -> Result<()> {
+        let mut inner = self.inner.lock().unwrap();
+        inner.checked_folders.remove(save_folder);
+        self.ensure_loaded(&mut inner, save_folder)
+    }
+
+    /// Block until every import started so far has finished.
+    pub fn wait_for_imports(&self) {
+        let handles: Vec<_> = self.import_threads.lock().unwrap().drain(..).collect();
+        for handle in handles {
+            let _ = handle.join();
+        }
+    }
+
+    fn set_import_status(&self, status: ImportStatus) {
+        *self.import_status.lock().unwrap() = Some(status.clone());
+        self.publish(StoreEvent::Import(status));
     }
 
     pub fn with_database(path: impl Into<PathBuf>) -> Arc<Self> {
@@ -106,13 +173,91 @@ impl HistoryService {
             inner.records = load_all(&conn)?;
             inner.conn = Some(conn);
         }
-        if !save_folder.is_empty() && inner.checked_folders.insert(save_folder.to_string()) {
-            // Not recorded as imported on failure, so the next launch retries.
-            if let Err(e) = import_legacy_folder(inner, save_folder) {
-                tracing::warn!(save_folder, error = %e, "legacy note import failed");
-            }
+        if !save_folder.is_empty()
+            && self.legacy_import.load(Ordering::SeqCst)
+            && inner.checked_folders.insert(save_folder.to_string())
+        {
+            let Some(svc) = self.self_ref.upgrade() else {
+                return Ok(());
+            };
+            let folder = save_folder.to_string();
+            let handle = std::thread::Builder::new()
+                .name("legacy-note-import".into())
+                .spawn(move || svc.run_import(&folder))
+                .context("start legacy note import")?;
+            self.import_threads.lock().unwrap().push(handle);
         }
         Ok(())
+    }
+
+    fn run_import(&self, save_folder: &str) {
+        match self.import_folder(save_folder) {
+            Ok(None) => {}
+            Ok(Some(imported)) => self.set_import_status(ImportStatus::Done {
+                folder: save_folder.to_string(),
+                imported,
+            }),
+            // Not recorded as imported, so the next launch (or a retry) tries again.
+            Err(e) => {
+                tracing::warn!(save_folder, error = %e, "legacy note import failed");
+                self.set_import_status(ImportStatus::Failed {
+                    folder: save_folder.to_string(),
+                    error: format!("{e:#}"),
+                });
+            }
+        }
+    }
+
+    /// One-way import of a folder's `history.jsonl` + sidecars, in batches so reads and
+    /// writes keep flowing. Notes already in the store win. `None` when there was nothing to do.
+    fn import_folder(&self, save_folder: &str) -> Result<Option<usize>> {
+        {
+            let inner = self.inner.lock().unwrap();
+            if folder_imported(connection(&inner)?, save_folder)? {
+                return Ok(None);
+            }
+        }
+        let Some(records) = legacy_notes::read_records(save_folder)? else {
+            return Ok(None);
+        };
+        let total = records.len();
+        let running = |done| ImportStatus::Running {
+            folder: save_folder.to_string(),
+            done,
+            total,
+        };
+        self.set_import_status(running(0));
+        let mut imported = 0;
+        let mut done = 0;
+        for batch in records.chunks(IMPORT_BATCH) {
+            {
+                let mut inner = self.inner.lock().unwrap();
+                let conn = connection(&inner)?;
+                let tx = conn.unchecked_transaction()?;
+                let mut added = Vec::new();
+                for record in batch {
+                    if write_note(&tx, record, false)? {
+                        added.push(record.clone());
+                    }
+                }
+                tx.commit().context("commit legacy note import batch")?;
+                imported += added.len();
+                for record in added {
+                    inner.records.insert(record.id.clone(), record);
+                }
+            }
+            done += batch.len();
+            self.set_import_status(running(done));
+        }
+        {
+            let inner = self.inner.lock().unwrap();
+            connection(&inner)?.execute(
+                "INSERT INTO legacy_imports (save_folder, imported_at, note_count) VALUES (?1, ?2, ?3)",
+                params![save_folder, chrono::Utc::now().to_rfc3339(), imported as i64],
+            )?;
+        }
+        tracing::info!(save_folder, count = imported, "imported legacy notes");
+        Ok(Some(imported))
     }
 
     /// Apply `edit` to one Note and persist it. `Ok(None)` when the id is unknown.
@@ -134,7 +279,7 @@ impl HistoryService {
             inner.records.insert(updated.id.clone(), updated.clone());
             updated
         };
-        self.publish(NoteChange::Updated(updated.id.clone()));
+        self.publish(StoreEvent::Updated(updated.id.clone()));
         Ok(Some(updated))
     }
 
@@ -147,7 +292,7 @@ impl HistoryService {
             put(connection(&inner)?, &record)?;
             inner.records.insert(id.clone(), record);
         }
-        self.publish(NoteChange::Created(id.clone()));
+        self.publish(StoreEvent::Created(id.clone()));
         Ok(id)
     }
 
@@ -283,7 +428,7 @@ impl HistoryService {
             }
             inner.records.remove(id)
         };
-        self.publish(NoteChange::Deleted(id.to_string()));
+        self.publish(StoreEvent::Deleted(id.to_string()));
         Ok(removed)
     }
 
@@ -461,47 +606,15 @@ fn imported_folders(conn: &Connection) -> Result<Vec<String>> {
     Ok(folders)
 }
 
-/// One-way import of a folder's `history.jsonl` + sidecars. Notes already in the store win.
-fn import_legacy_folder(inner: &mut HistoryInner, save_folder: &str) -> Result<()> {
-    let conn = inner
-        .conn
-        .as_mut()
-        .ok_or_else(|| anyhow!("note store is not open"))?;
-    let already: Option<i64> = conn
+fn folder_imported(conn: &Connection, save_folder: &str) -> Result<bool> {
+    Ok(conn
         .query_row(
-            "SELECT note_count FROM legacy_imports WHERE save_folder = ?1",
+            "SELECT 1 FROM legacy_imports WHERE save_folder = ?1",
             [save_folder],
-            |row| row.get(0),
+            |_| Ok(()),
         )
-        .optional()?;
-    if already.is_some() {
-        return Ok(());
-    }
-    let Some(records) = legacy_notes::read_records(save_folder)? else {
-        return Ok(());
-    };
-    let tx = conn.transaction()?;
-    let mut imported = Vec::new();
-    for mut record in records {
-        record.deleted = false;
-        if write_note(&tx, &record, false)? {
-            imported.push(record);
-        }
-    }
-    tx.execute(
-        "INSERT INTO legacy_imports (save_folder, imported_at, note_count) VALUES (?1, ?2, ?3)",
-        params![
-            save_folder,
-            chrono::Utc::now().to_rfc3339(),
-            imported.len() as i64
-        ],
-    )?;
-    tx.commit().context("commit legacy note import")?;
-    tracing::info!(save_folder, count = imported.len(), "imported legacy notes");
-    for record in imported {
-        inner.records.insert(record.id.clone(), record);
-    }
-    Ok(())
+        .optional()?
+        .is_some())
 }
 
 /// Rename a speaker across one note: every `speaker_blocks` entry labeled
@@ -574,6 +687,14 @@ mod tests {
             speaker: None,
         }];
         HistoryRecord::from_dictate(&segs, text, "tiny".to_string())
+    }
+
+    /// A store over `db_folder` whose import of `save_folder` has finished.
+    fn imported_store(db_folder: &str, save_folder: &str) -> Arc<HistoryService> {
+        let svc = test_store(db_folder);
+        svc.list(save_folder).unwrap();
+        svc.wait_for_imports();
+        svc
     }
 
     fn write_legacy_log(folder: &str, records: &[&HistoryRecord]) {
@@ -1122,7 +1243,7 @@ mod tests {
         std::fs::write(dir.join("written.md"), "body text").unwrap();
         std::fs::write(dir.join("meta.json"), r#"{"title":"New","tags":["work"]}"#).unwrap();
 
-        let svc = test_store(&folder);
+        let svc = imported_store(&folder, &folder);
         let list = svc.list(&folder).unwrap();
         assert_eq!(list.len(), 2);
         let got = svc.get(&folder, &written.id).unwrap().unwrap();
@@ -1137,7 +1258,8 @@ mod tests {
 
         // Later edits win over the legacy copy; a new process does not re-import.
         svc.update_title(&folder, &written.id, "Edited").unwrap();
-        let fresh = test_store(&folder);
+        let fresh = imported_store(&folder, &folder);
+        assert_eq!(fresh.import_status(), None, "nothing left to import");
         assert_eq!(fresh.list(&folder).unwrap().len(), 2);
         assert_eq!(
             fresh.get(&folder, &written.id).unwrap().unwrap().title,
@@ -1156,8 +1278,90 @@ mod tests {
         let svc = test_store(&db_dir);
         svc.append(&folder_a, record("in a")).unwrap();
         assert_eq!(svc.list(&folder_a).unwrap().len(), 1);
+        svc.list(&folder_b).unwrap();
+        svc.wait_for_imports();
         assert_eq!(svc.list(&folder_b).unwrap().len(), 2);
         assert_eq!(svc.list(&folder_a).unwrap().len(), 2);
+    }
+
+    #[test]
+    fn import_reports_progress_in_batches_then_done() {
+        let folder = temp_folder();
+        let records: Vec<HistoryRecord> = (0..IMPORT_BATCH + 5)
+            .map(|i| record(&format!("legacy {i}")))
+            .collect();
+        write_legacy_log(&folder, &records.iter().collect::<Vec<_>>());
+
+        let svc = test_store(&folder);
+        let seen = Arc::new(Mutex::new(Vec::new()));
+        let sink = Arc::clone(&seen);
+        svc.subscribe(move |event| {
+            if let StoreEvent::Import(status) = event {
+                sink.lock().unwrap().push(status.clone());
+            }
+        });
+        // Reads do not wait for the import.
+        svc.list(&folder).unwrap();
+        svc.wait_for_imports();
+
+        let total = IMPORT_BATCH + 5;
+        let running = |done| ImportStatus::Running {
+            folder: folder.clone(),
+            done,
+            total,
+        };
+        let done = ImportStatus::Done {
+            folder: folder.clone(),
+            imported: total,
+        };
+        assert_eq!(
+            *seen.lock().unwrap(),
+            vec![
+                running(0),
+                running(IMPORT_BATCH),
+                running(total),
+                done.clone()
+            ]
+        );
+        assert_eq!(svc.import_status(), Some(done));
+        assert_eq!(svc.list(&folder).unwrap().len(), total);
+    }
+
+    #[test]
+    fn failed_import_is_reported_and_can_be_retried() {
+        let folder = temp_folder();
+        // A directory where the log should be makes reading it fail.
+        std::fs::create_dir_all(legacy_notes::history_path(&folder)).unwrap();
+        let svc = imported_store(&folder, &folder);
+        assert!(matches!(
+            svc.import_status(),
+            Some(ImportStatus::Failed { folder: f, .. }) if f == folder
+        ));
+
+        std::fs::remove_dir(legacy_notes::history_path(&folder)).unwrap();
+        write_legacy_log(&folder, &[&record("recovered")]);
+        svc.retry_import(&folder).unwrap();
+        svc.wait_for_imports();
+        assert_eq!(
+            svc.import_status(),
+            Some(ImportStatus::Done {
+                folder: folder.clone(),
+                imported: 1
+            })
+        );
+        assert_eq!(svc.list(&folder).unwrap().len(), 1);
+    }
+
+    #[test]
+    fn disabled_import_never_touches_legacy_files() {
+        let folder = temp_folder();
+        write_legacy_log(&folder, &[&record("legacy")]);
+        let svc = test_store(&folder);
+        svc.disable_legacy_import();
+        assert!(svc.list(&folder).unwrap().is_empty());
+        svc.wait_for_imports();
+        assert!(svc.list(&folder).unwrap().is_empty());
+        assert_eq!(svc.import_status(), None);
     }
 
     #[test]
@@ -1170,7 +1374,7 @@ mod tests {
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("written.md"), "secret").unwrap();
 
-        let svc = test_store(&folder);
+        let svc = imported_store(&folder, &folder);
         svc.delete(&folder, &gone.id).unwrap().expect("deleted");
 
         let log = std::fs::read_to_string(legacy_notes::history_path(&folder)).unwrap();
@@ -1270,7 +1474,10 @@ mod tests {
     fn imported_notes_are_searchable() {
         let folder = temp_folder();
         write_legacy_log(&folder, &[&record("imported zebra crossing")]);
-        assert_eq!(hit_ids(&test_store(&folder), &folder, "zebra ").len(), 1);
+        assert_eq!(
+            hit_ids(&imported_store(&folder, &folder), &folder, "zebra ").len(),
+            1
+        );
     }
 
     #[test]
@@ -1335,9 +1542,10 @@ mod tests {
         svc.subscribe(move |change| {
             // Listeners run with the store unlocked and see the committed state.
             let present = match change {
-                NoteChange::Created(id) | NoteChange::Updated(id) | NoteChange::Deleted(id) => {
+                StoreEvent::Created(id) | StoreEvent::Updated(id) | StoreEvent::Deleted(id) => {
                     reader.get(&reader_folder, id).unwrap().is_some()
                 }
+                StoreEvent::Import(_) => return,
             };
             sink.lock().unwrap().push((change.clone(), present));
         });
@@ -1353,9 +1561,9 @@ mod tests {
         assert_eq!(
             *seen.lock().unwrap(),
             vec![
-                (NoteChange::Created(id.clone()), true),
-                (NoteChange::Updated(id.clone()), true),
-                (NoteChange::Deleted(id.clone()), false),
+                (StoreEvent::Created(id.clone()), true),
+                (StoreEvent::Updated(id.clone()), true),
+                (StoreEvent::Deleted(id.clone()), false),
             ]
         );
     }

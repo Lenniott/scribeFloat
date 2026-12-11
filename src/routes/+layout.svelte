@@ -180,6 +180,10 @@
 		const unlistenNoteUpdatedP = listen<{ id: string }>('note://item-updated', () => {
 			debouncedLoadNotes();
 		});
+		// Each import batch adds notes; refresh as they land.
+		const unlistenImportP = listen('note://import-status', () => {
+			debouncedLoadNotes();
+		});
 		const unlistenNavP = listen<AppNavigateEvent>('app://navigate', (event) => {
 			const next = event.payload.route;
 			if (next === 'settings' && event.payload.settingsTab) {
@@ -196,6 +200,7 @@
 			debouncedLoadNotes.cancel();
 			await (await unlistenNoteP)();
 			await (await unlistenNoteUpdatedP)();
+			await (await unlistenImportP)();
 			await (await unlistenNavP)();
 		};
 	});

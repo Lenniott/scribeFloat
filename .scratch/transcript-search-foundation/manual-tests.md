@@ -17,7 +17,8 @@ Paths used below:
 
 ### 1.1 Existing library imports once
 
-- [ ] Start the new build. The Notes list shows the same number of notes as before.
+- [ ] Start the new build. The window stays responsive while notes import; with a large library, Notes shows "Importing your existing notes… N of M" with a progress bar and the list fills in as batches land.
+- [ ] When the import finishes, the notice disappears and the Notes list shows the same number of notes as before.
 - [ ] The three notes you wrote down have the same title, body, transcript and speaker names.
 - [ ] `notes.sqlite` now exists in the app data folder.
 - [ ] `history.jsonl` and `.notes/` are still in the save folder and unchanged (compare file size and modified time with your backup).
@@ -47,17 +48,24 @@ Paths used below:
 ### 1.5 Fresh install
 
 - [ ] Move the app data folder aside and use an empty save folder. Complete onboarding. The Notes list is empty and recording a note works.
+- [ ] Move the app data folder aside again, but this time pick your real save folder during onboarding. The window does not freeze after onboarding; the import notice appears in Notes and your old notes fill in.
 - [ ] Restore the app data folder afterwards.
 
 ### 1.6 Failure cases
 
 - [ ] With the app quit, make `notes.sqlite` read-only (`chmod 444`). Start the app: it shows an error rather than an empty list that looks like data loss. Restore permissions (`chmod 644`).
 - [ ] Add a corrupt line (`{ not json`) to the middle of a backed-up `history.jsonl` in a fresh save folder and start against it: the other notes still import.
+- [ ] Import failure is visible: with the app quit, use a fresh app data folder and replace the save folder's `history.jsonl` with a folder of the same name. Start the app: Notes shows "Couldn't import your existing notes" with the reason and a **Retry** button. Put the real file back and press **Retry**: the notes import and the notice goes away.
 
 ### 1.7 CLI
 
-- [ ] `scribefloat-cli index build` runs and reports the same notes as the app.
-- [ ] `scribefloat-cli --db /path/to/copy/notes.sqlite index build` uses the copy.
+- [ ] `scribefloat-cli find onboarding` prints matching notes as `date  title  id  snippet`, with the matched words in bold in a terminal.
+- [ ] `scribefloat-cli find '"next quarter"'` matches the phrase only; `find cafe` matches "café".
+- [ ] With your save folder set to a non-default location in the app, `scribefloat-cli index build` uses that folder (not `~/Documents/transcripts_scribefloat/`).
+- [ ] The CLI never imports: put a `history.jsonl` with a made-up note in the configured save folder, run `find` and `index build`, and confirm that note does not appear in the app afterwards.
+- [ ] With no `notes.sqlite` yet (fresh app data folder), `scribefloat-cli find x` says to open ScribeFloat once, and does not create the file.
+- [ ] `scribefloat-cli --db /path/to/copy/notes.sqlite find x` uses the copy.
+- [ ] Run `find` while the app is open and recording: both keep working.
 
 ## 2. Search (note search PR)
 

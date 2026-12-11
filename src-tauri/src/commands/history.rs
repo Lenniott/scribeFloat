@@ -1,6 +1,6 @@
 use crate::controllers::history::HistoryController;
 use crate::controllers::scribe::ScribeController;
-use crate::services::history::{HistoryService, NoteChange};
+use crate::services::history::{HistoryService, ImportStatus, StoreEvent};
 use crate::services::note_search::NoteSearchHit;
 use crate::types::{
     AppError, DashboardStats, HistoryListItem, HistoryRecord, RelabelScope, TagVocabularyEntry,
@@ -10,6 +10,7 @@ use tauri::{AppHandle, Emitter, State};
 
 pub(crate) const NOTE_ITEM_ADDED_EVENT: &str = "note://item-added";
 pub(crate) const NOTE_ITEM_UPDATED_EVENT: &str = "note://item-updated";
+pub(crate) const NOTE_IMPORT_STATUS_EVENT: &str = "note://import-status";
 const NOTE_SEARCH_DEFAULT_LIMIT: usize = 200;
 
 #[derive(serde::Serialize, Clone, Debug, PartialEq, Eq)]
@@ -17,21 +18,35 @@ pub(crate) struct NoteItemUpdatedPayload {
     pub id: String,
 }
 
-/// The only place Note writes become frontend events: every write site publishes through
-/// `HistoryService`, and this bridge forwards. Deletes are not forwarded; the deleting view
-/// refreshes itself.
-pub(crate) fn forward_note_changes(app: AppHandle, history: &HistoryService) {
-    history.subscribe(move |change| {
-        match change {
-            NoteChange::Created(_) => app.emit(NOTE_ITEM_ADDED_EVENT, ()),
-            NoteChange::Updated(id) => app.emit(
+/// The only place store events become frontend events: every write site and the legacy import
+/// publish through `HistoryService`, and this bridge forwards. Deletes are not forwarded; the
+/// deleting view refreshes itself.
+pub(crate) fn forward_store_events(app: AppHandle, history: &HistoryService) {
+    history.subscribe(move |event| {
+        match event {
+            StoreEvent::Created(_) => app.emit(NOTE_ITEM_ADDED_EVENT, ()),
+            StoreEvent::Updated(id) => app.emit(
                 NOTE_ITEM_UPDATED_EVENT,
                 NoteItemUpdatedPayload { id: id.clone() },
             ),
-            NoteChange::Deleted(_) => Ok(()),
+            StoreEvent::Deleted(_) => Ok(()),
+            StoreEvent::Import(status) => app.emit(NOTE_IMPORT_STATUS_EVENT, status),
         }
         .ok();
     });
+}
+
+/// Run a store read on a worker thread. The first read may open and migrate the database,
+/// which must not stall the window.
+async fn off_main_thread<T: Send + 'static>(
+    ctrl: &Arc<HistoryController>,
+    read: impl FnOnce(&HistoryController) -> Result<T, String> + Send + 'static,
+) -> Result<T, AppError> {
+    let ctrl = Arc::clone(ctrl);
+    tauri::async_runtime::spawn_blocking(move || read(&ctrl))
+        .await
+        .map_err(|e| AppError::from(e.to_string()))?
+        .map_err(AppError::from)
 }
 
 fn validate_id(id: &str) -> Result<(), AppError> {
@@ -82,20 +97,30 @@ mod tests {
 }
 
 #[tauri::command]
-pub fn history_list(
+pub async fn history_list(
     ctrl: State<'_, Arc<HistoryController>>,
 ) -> Result<Vec<HistoryListItem>, AppError> {
-    ctrl.list().map_err(AppError::from)
+    off_main_thread(&ctrl, |ctrl| ctrl.list()).await
 }
 
 #[tauri::command]
-pub fn notes_search(
+pub async fn notes_search(
     ctrl: State<'_, Arc<HistoryController>>,
     query: String,
     limit: Option<usize>,
 ) -> Result<Vec<NoteSearchHit>, AppError> {
-    ctrl.search(&query, limit.unwrap_or(NOTE_SEARCH_DEFAULT_LIMIT))
-        .map_err(AppError::from)
+    let limit = limit.unwrap_or(NOTE_SEARCH_DEFAULT_LIMIT);
+    off_main_thread(&ctrl, move |ctrl| ctrl.search(&query, limit)).await
+}
+
+#[tauri::command]
+pub fn notes_import_status(ctrl: State<'_, Arc<HistoryController>>) -> Option<ImportStatus> {
+    ctrl.import_status()
+}
+
+#[tauri::command]
+pub async fn notes_retry_import(ctrl: State<'_, Arc<HistoryController>>) -> Result<(), AppError> {
+    off_main_thread(&ctrl, |ctrl| ctrl.retry_import()).await
 }
 
 #[tauri::command]
@@ -143,17 +168,17 @@ pub fn history_read_legacy(
 }
 
 #[tauri::command]
-pub fn get_dashboard_stats(
+pub async fn get_dashboard_stats(
     ctrl: State<'_, Arc<HistoryController>>,
 ) -> Result<DashboardStats, AppError> {
-    ctrl.dashboard_stats().map_err(AppError::from)
+    off_main_thread(&ctrl, |ctrl| ctrl.dashboard_stats()).await
 }
 
 #[tauri::command]
-pub fn history_tag_vocabulary(
+pub async fn history_tag_vocabulary(
     ctrl: State<'_, Arc<HistoryController>>,
 ) -> Result<Vec<TagVocabularyEntry>, AppError> {
-    ctrl.tag_vocabulary().map_err(AppError::from)
+    off_main_thread(&ctrl, |ctrl| ctrl.tag_vocabulary()).await
 }
 
 #[tauri::command]

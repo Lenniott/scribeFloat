@@ -35,11 +35,12 @@
 	);
 
 	onMount(() => {
-		void fetchDashboardStats().then((s) => (stats = s));
-		const unlistenP = listen('note://item-added', () => {
-			void fetchDashboardStats().then((s) => (stats = s));
-		});
-		return async () => (await unlistenP)();
+		const refresh = () => void fetchDashboardStats().then((s) => (stats = s));
+		refresh();
+		const unlisteners = [listen('note://item-added', refresh), listen('note://item-updated', refresh)];
+		return async () => {
+			for (const unlisten of await Promise.all(unlisteners)) unlisten();
+		};
 	});
 </script>
 

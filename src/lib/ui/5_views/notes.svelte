@@ -7,8 +7,15 @@
 	import ScrollablePanel from '@primitives/layout/ScrollBody.svelte';
 	import IconButton from '@components/controls/IconButton.svelte';
 	import Button from '@components/controls/Button.svelte';
-	import type { HistoryListItem } from '@services/historyActions';
-	import { fetchTagVocabulary, type TagVocabularyEntry } from '@services/historyActions';
+	import SearchField from '@components/controls/SearchField.svelte';
+	import type { HistoryListItem, NoteSearchHit } from '@services/historyActions';
+	import {
+		fetchTagVocabulary,
+		searchNotes,
+		type TagVocabularyEntry,
+	} from '@services/historyActions';
+
+	const SEARCH_DEBOUNCE_MS = 120;
 
 	type CaptureFilter = 'all' | 'scribe' | 'dictate' | 'upload' | 'written';
 
@@ -61,17 +68,60 @@
 	let filterOpen = $state(false);
 	let vocabulary = $state<TagVocabularyEntry[]>([]);
 	let selectedTags = $state<Set<string>>(new Set());
+	let query = $state('');
+	/** `null` while the search box is empty: the list is not narrowed by search. */
+	let searchHits = $state<NoteSearchHit[] | null>(null);
+	let searchError = $state<string | null>(null);
+	let searchSeq = 0;
+
+	$effect(() => {
+		// Re-run when notes change so results track edits and deletes.
+		void allItems;
+		const raw = query;
+		const seq = ++searchSeq;
+		if (!raw.trim()) {
+			searchHits = null;
+			searchError = null;
+			return;
+		}
+		const timer = setTimeout(() => {
+			searchNotes(raw)
+				.then((hits) => {
+					if (seq !== searchSeq) return;
+					searchHits = hits;
+					searchError = null;
+				})
+				.catch((e) => {
+					if (seq !== searchSeq) return;
+					searchHits = [];
+					searchError = String(e);
+				});
+		}, SEARCH_DEBOUNCE_MS);
+		return () => clearTimeout(timer);
+	});
+
+	const hitById = $derived(
+		searchHits ? new Map(searchHits.map((hit, order) => [hit.id, { hit, order }])) : null,
+	);
+
+	const searchFiltered = $derived(
+		hitById
+			? allItems
+					.filter((item) => hitById.has(item.id))
+					.sort((a, b) => hitById.get(a.id)!.order - hitById.get(b.id)!.order)
+			: allItems,
+	);
 
 	const sourceFiltered = $derived(
 		activeTab === 'all'
-			? allItems
+			? searchFiltered
 			: activeTab === 'scribe'
-				? allItems.filter((item) => item.kind === 'scribe')
+				? searchFiltered.filter((item) => item.kind === 'scribe')
 				: activeTab === 'dictate'
-					? allItems.filter((item) => item.kind === 'dictate')
+					? searchFiltered.filter((item) => item.kind === 'dictate')
 					: activeTab === 'written'
-						? allItems.filter((item) => item.kind === 'written')
-						: allItems.filter((item) => item.kind === 'transcribe'),
+						? searchFiltered.filter((item) => item.kind === 'written')
+						: searchFiltered.filter((item) => item.kind === 'transcribe'),
 	);
 
 	const filteredItems = $derived(
@@ -104,6 +154,7 @@
 	});
 
 	function emptyMessage(filter: CaptureFilter): string {
+		if (hitById) return `No notes match “${query.trim()}”.`;
 		if (filter === 'scribe') return 'No Scribe notes yet.';
 		if (filter === 'dictate') return 'No dictations yet.';
 		if (filter === 'upload') return 'No uploads yet.';
@@ -198,6 +249,10 @@
 					</Button>
 				</div>
 
+				<div class="mb-3">
+					<SearchField label="Search notes" placeholder="Search notes" bind:value={query} />
+				</div>
+
 				<div
 					class="mb-4 flex gap-1 overflow-x-auto border-b border-card/60"
 					role="tablist"
@@ -222,6 +277,8 @@
 			<ScrollablePanel class="px-6 pb-6">
 				{#if loading}
 					<p class="sf-body-md text-fg-muted">Loading…</p>
+				{:else if searchError}
+					<p class="sf-body-md text-destructive" role="alert">Search failed: {searchError}</p>
 				{:else if filteredItems.length === 0}
 					<p class="sf-body-md text-fg-muted">{emptyMessage(activeTab)}</p>
 				{:else}
@@ -231,6 +288,7 @@
 								<NoteListCard
 									{item}
 									chip={chipForKind(item.kind)}
+									snippet={hitById?.get(item.id)?.hit.snippet}
 									disabled={deleting}
 									onselect={() => openNote(item)}
 									oncopy={() => oncopy(item)}

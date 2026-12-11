@@ -8,6 +8,7 @@ export default defineConfig({
 		conditions: ['browser'],
 		alias: {
 			$lib: path.resolve('./src/lib'),
+			'$app/navigation': path.resolve('./src/test/stubs/appNavigation.ts'),
 			'@lib': path.resolve('./src/lib'),
 			'@ui': path.resolve('./src/lib/ui'),
 			'@primitives': path.resolve('./src/lib/ui/1_primitives'),

@@ -3,9 +3,12 @@ use scribefloat_lib::services::context_search::{
     build_index, default_model_cache_dir, export_context_pack, search_index, FastEmbedProvider,
     SearchOptions,
 };
-use scribefloat_lib::services::history::{default_database_path, HistoryService};
+use scribefloat_lib::services::history::{default_app_data_dir, HistoryService, NOTES_DB_FILE};
+use scribefloat_lib::services::note_search::NoteSearchHit;
 use scribefloat_lib::types::Config;
-use std::path::PathBuf;
+use std::io::IsTerminal;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 fn main() {
     if let Err(err) = run() {
@@ -21,26 +24,93 @@ fn run() -> Result<()> {
         return Ok(());
     }
 
+    let app_data = default_app_data_dir();
     let save_folder = take_option_value(&mut args, "--save-folder")
+        .or_else(|| app_data.as_deref().and_then(configured_save_folder))
         .unwrap_or_else(|| Config::default().save_folder);
     let db = take_option_value(&mut args, "--db")
         .map(PathBuf::from)
-        .or_else(default_database_path);
+        .or_else(|| app_data.map(|dir| dir.join(NOTES_DB_FILE)));
 
     match args.first().map(String::as_str) {
         Some("index") => run_index(&args[1..], &save_folder, db),
         Some("search") => run_search(&args[1..], &save_folder),
         Some("context") => run_context(&args[1..], &save_folder),
+        Some("find") => run_find(&args[1..], &save_folder, db),
         Some(other) => Err(anyhow!("unknown command `{other}`")),
         None => Err(anyhow!("missing command")),
     }
 }
 
+/// The save folder the app is using, read from its `config.json` without modifying it.
+fn configured_save_folder(app_data: &Path) -> Option<String> {
+    let raw = std::fs::read_to_string(app_data.join("config.json")).ok()?;
+    let config: Config = serde_json::from_str(&raw).ok()?;
+    Some(config.save_folder)
+}
+
+/// Open the app's note store read-side: the CLI never imports legacy files and never creates
+/// a store the app has not made yet.
+fn open_notes(db: Option<PathBuf>) -> Result<Arc<HistoryService>> {
+    let db = db.ok_or_else(|| anyhow!("cannot locate notes.sqlite; pass --db <path>"))?;
+    if !db.exists() {
+        return Err(anyhow!(
+            "no note store at {}; open ScribeFloat once so it can set up your notes, or pass --db <path>",
+            db.display()
+        ));
+    }
+    let history = HistoryService::with_database(db);
+    history.disable_legacy_import();
+    Ok(history)
+}
+
+fn run_find(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result<()> {
+    let mut args = args.to_vec();
+    let limit = match take_option_value(&mut args, "--limit") {
+        Some(limit) => limit
+            .parse::<usize>()
+            .with_context(|| format!("invalid --limit `{limit}`"))?,
+        None => 20,
+    };
+    if args.is_empty() {
+        return Err(anyhow!("find requires a query"));
+    }
+    // A finished word on the command line is not still being typed: no prefix match.
+    let query = format!("{} ", args.join(" "));
+    let history = open_notes(db)?;
+    let highlight = std::io::stdout().is_terminal();
+    for hit in history.search(save_folder, &query, limit)? {
+        let Some(record) = history.get(save_folder, &hit.id)? else {
+            continue;
+        };
+        let date = record.created_at.get(..10).unwrap_or(&record.created_at);
+        println!(
+            "{date}\t{}\t{}\t{}",
+            record.title,
+            record.id,
+            render_snippet(&hit, highlight)
+        );
+    }
+    Ok(())
+}
+
+fn render_snippet(hit: &NoteSearchHit, highlight: bool) -> String {
+    hit.snippet
+        .iter()
+        .map(|piece| {
+            if piece.hit && highlight {
+                format!("\x1b[1m{}\x1b[0m", piece.text)
+            } else {
+                piece.text.clone()
+            }
+        })
+        .collect()
+}
+
 fn run_index(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result<()> {
     match args.first().map(String::as_str) {
         Some("build") => {
-            let db = db.ok_or_else(|| anyhow!("cannot locate notes.sqlite; pass --db <path>"))?;
-            let history = HistoryService::with_database(db);
+            let history = open_notes(db)?;
             let mut provider = provider(save_folder)?;
             let manifest = build_index(&history, save_folder, &mut provider)?;
             println!(
@@ -154,10 +224,16 @@ fn format_ms(ms: i64) -> String {
 
 fn print_help() {
     println!(
-        "scribefloat-cli local context search\n\n\
+        "scribefloat-cli local note search\n\n\
 Usage:\n  \
+scribefloat-cli [--db <notes.sqlite>] find <words> [--limit 20]\n  \
 scribefloat-cli [--save-folder <path>] [--db <notes.sqlite>] index build\n  \
 scribefloat-cli [--save-folder <path>] search <query> [--limit 20] [--since 90d] [--tag tag]\n  \
-scribefloat-cli [--save-folder <path>] context --query <query> --out <path> [--limit 12] [--since 90d] [--tag tag]\n"
+scribefloat-cli [--save-folder <path>] context --query <query> --out <path> [--limit 12] [--since 90d] [--tag tag]\n\n\
+find      Fast keyword search over the app's notes (no AI). Every word must match;\n          \
+quote a phrase for the shell, e.g. find '\"next quarter\"'. Prints date, title, id, snippet.\n\
+index/search/context  AI context search (BGE embeddings) over a separate vector index.\n\n\
+Defaults come from the app: notes.sqlite and the save folder in config.json, both in the\n\
+app data folder. The CLI only reads notes; open the app once to set them up.\n"
     );
 }

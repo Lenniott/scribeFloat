@@ -1,24 +1,37 @@
 use crate::controllers::history::HistoryController;
 use crate::controllers::scribe::ScribeController;
+use crate::services::history::{HistoryService, NoteChange};
+use crate::services::note_search::NoteSearchHit;
 use crate::types::{
     AppError, DashboardStats, HistoryListItem, HistoryRecord, RelabelScope, TagVocabularyEntry,
 };
 use std::sync::Arc;
 use tauri::{AppHandle, Emitter, State};
 
+pub(crate) const NOTE_ITEM_ADDED_EVENT: &str = "note://item-added";
 pub(crate) const NOTE_ITEM_UPDATED_EVENT: &str = "note://item-updated";
+const NOTE_SEARCH_DEFAULT_LIMIT: usize = 200;
 
 #[derive(serde::Serialize, Clone, Debug, PartialEq, Eq)]
 pub(crate) struct NoteItemUpdatedPayload {
     pub id: String,
 }
 
-fn emit_note_item_updated(app: &AppHandle, id: &str) {
-    app.emit(
-        NOTE_ITEM_UPDATED_EVENT,
-        NoteItemUpdatedPayload { id: id.to_string() },
-    )
-    .ok();
+/// The only place Note writes become frontend events: every write site publishes through
+/// `HistoryService`, and this bridge forwards. Deletes are not forwarded; the deleting view
+/// refreshes itself.
+pub(crate) fn forward_note_changes(app: AppHandle, history: &HistoryService) {
+    history.subscribe(move |change| {
+        match change {
+            NoteChange::Created(_) => app.emit(NOTE_ITEM_ADDED_EVENT, ()),
+            NoteChange::Updated(id) => app.emit(
+                NOTE_ITEM_UPDATED_EVENT,
+                NoteItemUpdatedPayload { id: id.clone() },
+            ),
+            NoteChange::Deleted(_) => Ok(()),
+        }
+        .ok();
+    });
 }
 
 fn validate_id(id: &str) -> Result<(), AppError> {
@@ -73,6 +86,16 @@ pub fn history_list(
     ctrl: State<'_, Arc<HistoryController>>,
 ) -> Result<Vec<HistoryListItem>, AppError> {
     ctrl.list().map_err(AppError::from)
+}
+
+#[tauri::command]
+pub fn notes_search(
+    ctrl: State<'_, Arc<HistoryController>>,
+    query: String,
+    limit: Option<usize>,
+) -> Result<Vec<NoteSearchHit>, AppError> {
+    ctrl.search(&query, limit.unwrap_or(NOTE_SEARCH_DEFAULT_LIMIT))
+        .map_err(AppError::from)
 }
 
 #[tauri::command]
@@ -134,40 +157,29 @@ pub fn history_tag_vocabulary(
 }
 
 #[tauri::command]
-pub fn note_create_empty(
-    ctrl: State<'_, Arc<HistoryController>>,
-    app: AppHandle,
-) -> Result<String, AppError> {
-    let id = ctrl.create_written_note().map_err(AppError::from)?;
-    app.emit("note://item-added", ()).ok();
-    Ok(id)
+pub fn note_create_empty(ctrl: State<'_, Arc<HistoryController>>) -> Result<String, AppError> {
+    ctrl.create_written_note().map_err(AppError::from)
 }
 
 #[tauri::command]
 pub fn note_save_written_content(
     ctrl: State<'_, Arc<HistoryController>>,
-    app: AppHandle,
     id: String,
     content: String,
 ) -> Result<(), AppError> {
     validate_id(&id)?;
     ctrl.save_written_content(&id, &content)
-        .map_err(AppError::from)?;
-    emit_note_item_updated(&app, &id);
-    Ok(())
+        .map_err(AppError::from)
 }
 
 #[tauri::command]
 pub fn note_save_title(
     ctrl: State<'_, Arc<HistoryController>>,
-    app: AppHandle,
     id: String,
     title: String,
 ) -> Result<(), AppError> {
     validate_id(&id)?;
-    ctrl.save_title(&id, &title).map_err(AppError::from)?;
-    emit_note_item_updated(&app, &id);
-    Ok(())
+    ctrl.save_title(&id, &title).map_err(AppError::from)
 }
 
 #[tauri::command]
@@ -191,14 +203,11 @@ pub fn note_has_metadata(
 #[tauri::command]
 pub fn note_set_tags(
     ctrl: State<'_, Arc<HistoryController>>,
-    app: AppHandle,
     id: String,
     tags: Vec<String>,
 ) -> Result<(), AppError> {
     validate_id(&id)?;
-    ctrl.update_tags(&id, tags).map_err(AppError::from)?;
-    emit_note_item_updated(&app, &id);
-    Ok(())
+    ctrl.update_tags(&id, tags).map_err(AppError::from)
 }
 
 /// `scope: "all"` renames every turn labeled `from_label` (required for that scope);
@@ -206,7 +215,6 @@ pub fn note_set_tags(
 #[tauri::command]
 pub fn note_relabel_speaker(
     ctrl: State<'_, Arc<HistoryController>>,
-    app: AppHandle,
     id: String,
     to_label: String,
     scope: RelabelScope,
@@ -214,18 +222,14 @@ pub fn note_relabel_speaker(
     block_index: Option<usize>,
 ) -> Result<HistoryRecord, AppError> {
     validate_id(&id)?;
-    let updated = ctrl
-        .relabel_speaker(&id, &to_label, scope, from_label.as_deref(), block_index)
-        .map_err(AppError::from)?;
-    emit_note_item_updated(&app, &id);
-    Ok(updated)
+    ctrl.relabel_speaker(&id, &to_label, scope, from_label.as_deref(), block_index)
+        .map_err(AppError::from)
 }
 
 #[tauri::command]
 pub fn note_attach_transcript(
     history: State<'_, Arc<HistoryController>>,
     scribe: State<'_, Arc<ScribeController>>,
-    app: AppHandle,
     id: String,
 ) -> Result<(), AppError> {
     validate_id(&id)?;
@@ -234,9 +238,7 @@ pub fn note_attach_transcript(
         .ok_or_else(|| AppError::InvalidInput("no transcript ready to attach".to_string()))?;
     history
         .attach_transcript(&id, pending)
-        .map_err(AppError::from)?;
-    app.emit("note://item-added", ()).ok();
-    Ok(())
+        .map_err(AppError::from)
 }
 
 #[tauri::command]

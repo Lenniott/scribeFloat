@@ -1127,7 +1127,6 @@ impl ScribeController {
                 .history
                 .append(&config.save_folder, record)
                 .map_err(|e| anyhow!("failed to persist scribe session: {e}"))?;
-            self.app.emit("note://item-added", ()).ok();
             Some(id)
         };
 

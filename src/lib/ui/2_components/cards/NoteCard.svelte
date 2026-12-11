@@ -3,7 +3,7 @@
 	import IconButton from '../controls/IconButton.svelte';
 	import Chip from '@primitives/display/Chip.svelte';
 	import SourceKindIcon from '@primitives/display/SourceIcon.svelte';
-	import type { HistoryListItem } from '@services/historyActions';
+	import type { HistoryListItem, SnippetPiece } from '@services/historyActions';
 	import {
 		formatDurationFromSecs,
 		formatShortDate,
@@ -13,6 +13,7 @@
 	let {
 		item,
 		chip,
+		snippet,
 		disabled = false,
 		onselect,
 		oncopy,
@@ -21,6 +22,8 @@
 	}: {
 		item: HistoryListItem;
 		chip: { label: string; variant: 'brand' | 'focus' | 'muted' };
+		/** Search match context; replaces the excerpt when present. */
+		snippet?: SnippetPiece[];
 		disabled?: boolean;
 		onselect?: () => void;
 		oncopy?: () => void;
@@ -114,7 +117,13 @@
 					{/if}
 				</div>
 			</div>
-			{#if item.excerpt}
+			{#if snippet && snippet.length > 0}
+				<p class="mt-0.5 line-clamp-2 sf-body-md text-fg-dim" data-testid="search-snippet">
+					{#each snippet as piece, i (i)}{#if piece.hit}<mark
+								class="rounded-sm bg-active/25 text-fg">{piece.text}</mark
+							>{:else}{piece.text}{/if}{/each}
+				</p>
+			{:else if item.excerpt}
 				<p class="mt-0.5 truncate sf-body-md text-fg-dim">{item.excerpt}</p>
 			{/if}
 			<div class="mt-1.5 flex flex-wrap items-center gap-2">

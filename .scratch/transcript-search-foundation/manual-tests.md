@@ -59,16 +59,33 @@ Paths used below:
 - [ ] `scribefloat-cli index build` runs and reports the same notes as the app.
 - [ ] `scribefloat-cli --db /path/to/copy/notes.sqlite index build` uses the copy.
 
-## 2. Search (not built yet)
+## 2. Search (note search PR)
 
+Search box at the top of **Notes**.
+
+- [ ] First launch after upgrading: existing notes are searchable straight away (the index is built during the upgrade).
 - [ ] Typing a word from a transcript finds that note within about 200 ms of stopping typing.
-- [ ] An exact phrase in quotes matches only notes containing that phrase.
-- [ ] A partial last word matches (for example `onboa` finds "onboarding").
-- [ ] Search combines with the type tabs and tag filter.
-- [ ] The snippet highlights the match. Opening the result shows the note.
-- [ ] Edit a note, then search for the new text: it is found straight away. Search for the old text: it is gone.
+- [ ] A word from a note's title, a tag, or a written note's body finds it. Title matches are listed first.
+- [ ] A partial last word matches (for example `onboa` finds "onboarding"). Accents are ignored (`cafe` finds "café").
+- [ ] `"next quarter"` in quotes matches only notes with those words together, in that order.
+- [ ] The snippet under each result shows the matching line with the matched words highlighted.
+- [ ] Search combines with the type tabs and the tag filter.
+- [ ] A query with no matches says `No notes match "…"`. `Esc` clears the box and the full list returns.
+- [ ] Edit a note's text or title, go back to Notes and search: the new text is found and the old text is not.
+- [ ] Known limit: speaker names are not searchable yet.
 - [ ] Delete a note: it no longer appears in results.
+- [ ] Record a new note while a search is active: once saved it appears if it matches.
 - [ ] Works with Wi-Fi off.
+- [ ] Known limit: legacy read-only items (old `.md` transcripts not in the note store, old dictation log entries) do not appear in search results.
+
+### 2.1 Change events still refresh the app
+
+The window-refresh notices now come from one place, so check each write still updates the screen:
+
+- [ ] Dictate a sentence with the Notes list open: it appears without a manual refresh.
+- [ ] Finish a Scribe recording and an Upload: each appears in Notes, and the Home stats update.
+- [ ] Record into an existing note (attach transcript): the note and the Home stats update.
+- [ ] Rename a note and edit its body in the editor: the Notes list shows the new title and excerpt.
 
 ## 3. Tags (not built yet)
 

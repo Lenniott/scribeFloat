@@ -714,6 +714,7 @@ pub fn run() {
         .setup(move |app| {
             let data_dir = app.path().app_data_dir()?;
             history.set_database_path(data_dir.join(services::history::NOTES_DB_FILE))?;
+            commands::history::forward_note_changes(app.handle().clone(), &history);
             #[cfg(target_os = "macos")]
             if let Some(helper) = platform::resolve_set_default_output_helper() {
                 platform::init_set_default_output_helper(helper);
@@ -1112,6 +1113,7 @@ pub fn run() {
             commands::history::history_read_legacy,
             commands::history::get_dashboard_stats,
             commands::history::history_tag_vocabulary,
+            commands::history::notes_search,
             commands::history::note_create_empty,
             commands::history::note_save_written_content,
             commands::history::note_save_title,

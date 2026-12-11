@@ -19,7 +19,8 @@ The default save folder is `~/Documents/transcripts_scribefloat/`, which on many
 - Deletes remove the row. There are no tombstones and no compaction.
 - Tags are a field on the Note, not a sidecar.
 - The save folder keeps only files a person might open directly: kept audio, failure salvage and exports.
-- **Search indexes live in the same database and copy no text.** A full-text index stores word positions and pointers (`note`, line index) back to the Note, per ADR-0015. Snippets and exports read the Note.
+- **Search indexes live in the same database and copy no text.** A full-text index stores word positions and pointers (`note`, line index) back to the Note, per ADR-0015. It is written in the same transaction as the Note, so the two cannot disagree. Snippets and exports read the Note.
+- **One change signal.** `HistoryService` publishes a `NoteChange` (created, updated, deleted) after every committed write. Anything that reacts to Note writes (today: the bridge to the `note://` window events) subscribes there; write sites do not notify anyone themselves.
 - **Import is one-way and once per folder.** The first time a save folder is used, its `history.jsonl` and `.notes/` sidecars are imported. Notes already in the database are skipped and the original files stay in place as a backup. The app never adds to `history.jsonl` again; the one exception is deleting a Note, which also removes its lines and sidecar folder from every imported folder so deleted text does not linger.
 
 ## Consequences

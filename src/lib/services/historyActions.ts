@@ -31,6 +31,23 @@ export type TagVocabularyEntry = {
 	count: number;
 };
 
+export type SnippetPiece = {
+	text: string;
+	hit: boolean;
+};
+
+export type NoteSearchHit = {
+	id: string;
+	/** bm25 rank; lower is better. Hits arrive already sorted. */
+	rank: number;
+	part: { kind: 'title' } | { kind: 'line' | 'written'; index: number };
+	snippet: SnippetPiece[];
+};
+
+export async function searchNotes(query: string): Promise<NoteSearchHit[]> {
+	return invoke<NoteSearchHit[]>('notes_search', { query });
+}
+
 export async function fetchDashboardStats(): Promise<DashboardStats> {
 	return invoke<DashboardStats>('get_dashboard_stats');
 }

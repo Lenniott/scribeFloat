@@ -45,6 +45,25 @@ describe('NoteCard', () => {
 		expect(screen.queryByRole('button', { name: 'Delete note' })).not.toBeInTheDocument();
 	});
 
+	it('shows a search snippet with highlighted matches instead of the excerpt', () => {
+		render(NoteCard, {
+			props: {
+				item,
+				chip: { label: 'Scribe', variant: 'brand' },
+				snippet: [
+					{ text: 'We talked about ', hit: false },
+					{ text: 'onboarding', hit: true },
+					{ text: ' today.', hit: false },
+				],
+			},
+		});
+
+		const snippet = screen.getByTestId('search-snippet');
+		expect(snippet).toHaveTextContent('We talked about onboarding today.');
+		expect(snippet.querySelector('mark')).toHaveTextContent('onboarding');
+		expect(screen.queryByText(item.excerpt!)).not.toBeInTheDocument();
+	});
+
 	it('hides delete for legacy items', () => {
 		const legacy = historyFixtures.legacyDictate();
 		render(NoteCard, {

@@ -7,7 +7,7 @@ Date: 2026-09-21
 
 ## Need
 
-Every completed transcript must be written into a local database and indexed so a researcher can search across transcripts quickly, open a result in its original conversation, and collect exact source-linked evidence for Regroup. Search must work without Float or a generative model.
+Every completed transcript must be written into a local database and indexed so a researcher can search across transcripts quickly, open a result in its original conversation, and collect exact source-linked evidence for Regroup. Search must work without Float or a generative model. The same effort adds manual tagging and organised export (one Note, the current filtered view, or everything).
 
 This is the foundational capability underneath Find → Collect → Group → Tag → Reflect. Search retrieves passages; it does not create research groups or interpretations.
 
@@ -39,6 +39,31 @@ When I remember a phrase, topic, or observation from an interview, I want to fin
 5. Selecting a result hydrates the original Segment text plus surrounding context from the authoritative Note/Source, with the match visible.
 6. A result must be usable for selecting multiple separate evidence ranges; do not force a whole result/chunk into one card.
 7. Search and result opening must work entirely offline and without any LLM.
+
+### General search (Notes view)
+1. A single search box in the Notes view searches all indexed Notes — transcripts, dictations, written notes and titles — as you type.
+2. Search composes with the existing capture-type tabs and tag filter; the combined result is the **current filtered view** used by export.
+3. Matched terms are highlighted in the result snippet; empty query falls back to the normal Notes list.
+
+### Tags
+1. A place on the Note (replacing the "Tags and keywords — not wired yet" metadata placeholder in the note editor) to add and remove tags, with autocomplete from the existing tag vocabulary.
+2. Tags persist via the existing `note_set_tags` / `note_sidecar::write_tags` path; no new tag store.
+3. Tags are indexed with the Note so a search can match a tag, and tag changes update the index without a full rebuild.
+4. Supersedes the parked `docs/ideas/notes-metadata-tags.md`; that idea is unparked by this effort.
+
+### Export
+1. Export is available at three scopes: **one Note**, **the current filtered view** (search + tabs + tags), and **all Notes**.
+2. Every Note kind exports, including Dictate and Written (today `export_markdown` refuses them).
+3. Output is an organised folder rather than a single dump: one Markdown file per Note with front matter (title, kind, created date, duration, tags, speakers) and an `index.md` listing every exported Note with links. Proposed layout:
+   ```
+   ScribeFloat export <date>/
+     index.md
+     2026-12/
+       2026-12-03 Interview with Sam.md
+       2026-12-04 Standup dictation.md
+   ```
+4. Export reads from the authoritative Notes, never from the search index, so an export is correct even if indexing is behind.
+5. Export works offline and writes only to a location the user chooses.
 
 ### Data integrity and privacy
 - Exact quotations come from stored source segments, not generated paraphrases or an embedding payload.
@@ -76,6 +101,24 @@ Context windows can be assembled from neighbouring indexed segments or existing 
 7. Search functions offline, with Float disabled, and meets measured latency targets on the agreed representative corpus.
 8. An indexing failure is visible and recoverable without corrupting the authoritative Note.
 
+9. Add a tag to a Note, then find that Note by searching for the tag.
+10. Export one Note, the current filtered view, and all Notes; each produces the organised folder with an `index.md`, and Dictate/Written Notes are included.
+
+## Proposed build order
+
+1. FTS5 index + backfill + keep-in-sync on create/edit/delete (backend only, with tests).
+2. Search box in the Notes view wired to the index, composed with tabs and tag filter.
+3. Tag editor in the Note metadata panel.
+4. Export service (one / filtered / all) and the export actions in the UI.
+
+Export (4) does not depend on search (1–2) and can be built in parallel.
+
+## Open questions
+
+- Export format: Markdown folder only, or also a single `.zip`, and/or a combined single-file Markdown/PDF?
+- Include audio files in exports, or text only?
+- Group export by month (proposed), by kind, or by tag?
+
 ## Later / separate decisions
 
 - Semantic/vector search, Laya relevance gating, and Float passage suggestions are optional layers **after** fast lexical search works. They must not gate the manual workflow.
@@ -85,4 +128,4 @@ Context windows can be assembled from neighbouring indexed segments or existing 
 
 ## Out of scope
 
-Automatic tagging, grouping, reflection, report writing, cloud search, a knowledge graph, or a new Knowledge Artifact store.
+Automatic (AI) tagging, grouping, reflection, report writing, cloud search, a knowledge graph, or a new Knowledge Artifact store.

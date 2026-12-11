@@ -71,6 +71,7 @@ fn main() {
         "dictate_trigger",
         "dictate_get_state",
         "history_list",
+        "notes_search",
         "history_get_detail",
         "history_render_markdown",
         "history_export_markdown",

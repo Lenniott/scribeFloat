@@ -1,15 +1,27 @@
 use crate::services::legacy_notes;
+use crate::services::note_search::{self, NoteSearchHit};
 use crate::types::{HistoryListItem, HistoryRecord};
 use anyhow::{anyhow, bail, Context, Result};
 use rusqlite::{params, Connection, OptionalExtension};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock, RwLock};
 
 pub const NOTES_DB_FILE: &str = "notes.sqlite";
 /// Must match `identifier` in `tauri.conf.json`: the CLI resolves the app data folder without Tauri.
 const APP_IDENTIFIER: &str = "com.benjamin.scribefloat-v8";
-const SCHEMA_VERSION: i64 = 1;
+const SCHEMA_VERSION: i64 = 2;
+
+/// Published after every committed Note write. The only "a Note changed" signal: anything
+/// that reacts to Note writes subscribes here instead of being called from write sites.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum NoteChange {
+    Created(String),
+    Updated(String),
+    Deleted(String),
+}
+
+type NoteChangeListener = Box<dyn Fn(&NoteChange) + Send + Sync>;
 
 /// Owns the canonical Note store: `notes.sqlite` in the app data folder (ADR-0018).
 ///
@@ -19,6 +31,7 @@ const SCHEMA_VERSION: i64 = 1;
 pub struct HistoryService {
     db_path: OnceLock<PathBuf>,
     inner: Mutex<HistoryInner>,
+    listeners: RwLock<Vec<NoteChangeListener>>,
 }
 
 #[derive(Default)]
@@ -51,7 +64,19 @@ impl HistoryService {
         Arc::new(Self {
             db_path: OnceLock::new(),
             inner: Mutex::new(HistoryInner::default()),
+            listeners: RwLock::new(Vec::new()),
         })
+    }
+
+    pub fn subscribe(&self, listener: impl Fn(&NoteChange) + Send + Sync + 'static) {
+        self.listeners.write().unwrap().push(Box::new(listener));
+    }
+
+    /// Call with the store lock released, so listeners may read the store.
+    fn publish(&self, change: NoteChange) {
+        for listener in self.listeners.read().unwrap().iter() {
+            listener(&change);
+        }
     }
 
     pub fn with_database(path: impl Into<PathBuf>) -> Arc<Self> {
@@ -97,26 +122,45 @@ impl HistoryService {
         id: &str,
         edit: impl FnOnce(&mut HistoryRecord) -> Result<()>,
     ) -> Result<Option<HistoryRecord>> {
-        let mut inner = self.inner.lock().unwrap();
-        self.ensure_loaded(&mut inner, save_folder)?;
-        let Some(current) = inner.records.get(id) else {
-            return Ok(None);
+        let updated = {
+            let mut inner = self.inner.lock().unwrap();
+            self.ensure_loaded(&mut inner, save_folder)?;
+            let Some(current) = inner.records.get(id) else {
+                return Ok(None);
+            };
+            let mut updated = current.clone();
+            edit(&mut updated)?;
+            put(connection(&inner)?, &updated)?;
+            inner.records.insert(updated.id.clone(), updated.clone());
+            updated
         };
-        let mut updated = current.clone();
-        edit(&mut updated)?;
-        put(connection(&inner)?, &updated)?;
-        inner.records.insert(updated.id.clone(), updated.clone());
+        self.publish(NoteChange::Updated(updated.id.clone()));
         Ok(Some(updated))
     }
 
     /// Store a new Note. Returns its id.
     pub fn append(&self, save_folder: &str, record: HistoryRecord) -> Result<String> {
+        let id = record.id.clone();
+        {
+            let mut inner = self.inner.lock().unwrap();
+            self.ensure_loaded(&mut inner, save_folder)?;
+            put(connection(&inner)?, &record)?;
+            inner.records.insert(id.clone(), record);
+        }
+        self.publish(NoteChange::Created(id.clone()));
+        Ok(id)
+    }
+
+    /// Notes matching `query` (words, `"phrases"`, trailing prefix), best first.
+    pub fn search(
+        &self,
+        save_folder: &str,
+        query: &str,
+        limit: usize,
+    ) -> Result<Vec<NoteSearchHit>> {
         let mut inner = self.inner.lock().unwrap();
         self.ensure_loaded(&mut inner, save_folder)?;
-        put(connection(&inner)?, &record)?;
-        let id = record.id.clone();
-        inner.records.insert(id.clone(), record);
-        Ok(id)
+        note_search::search(connection(&inner)?, &inner.records, query, limit)
     }
 
     pub fn set_markdown_path(&self, save_folder: &str, id: &str, md_path: &str) -> Result<()> {
@@ -213,20 +257,34 @@ impl HistoryService {
     /// Delete a Note and scrub it from any imported legacy files. Returns the Note as it was
     /// (so the caller can remove its audio and exports), or `None` if the id is unknown.
     pub fn delete(&self, save_folder: &str, id: &str) -> Result<Option<HistoryRecord>> {
-        let mut inner = self.inner.lock().unwrap();
-        self.ensure_loaded(&mut inner, save_folder)?;
-        if !inner.records.contains_key(id) {
-            return Ok(None);
-        }
-        let conn = connection(&inner)?;
-        conn.execute("DELETE FROM notes WHERE id = ?1", [id])
-            .context("delete note")?;
-        for folder in imported_folders(conn)? {
-            if let Err(e) = legacy_notes::scrub_note(&folder, id) {
-                tracing::warn!(folder, error = %e, "failed to scrub deleted note from legacy files");
+        let removed = {
+            let mut inner = self.inner.lock().unwrap();
+            self.ensure_loaded(&mut inner, save_folder)?;
+            if !inner.records.contains_key(id) {
+                return Ok(None);
             }
-        }
-        Ok(inner.records.remove(id))
+            let conn = connection(&inner)?;
+            let tx = conn.unchecked_transaction()?;
+            let key: Option<i64> = tx
+                .query_row("SELECT key FROM notes WHERE id = ?1", [id], |row| {
+                    row.get(0)
+                })
+                .optional()?;
+            if let Some(key) = key {
+                note_search::unindex_note(&tx, key)?;
+            }
+            tx.execute("DELETE FROM notes WHERE id = ?1", [id])
+                .context("delete note")?;
+            tx.commit().context("commit note delete")?;
+            for folder in imported_folders(conn)? {
+                if let Err(e) = legacy_notes::scrub_note(&folder, id) {
+                    tracing::warn!(folder, error = %e, "failed to scrub deleted note from legacy files");
+                }
+            }
+            inner.records.remove(id)
+        };
+        self.publish(NoteChange::Deleted(id.to_string()));
+        Ok(removed)
     }
 
     /// All Notes, newest-first by `created_at`.
@@ -276,8 +334,8 @@ fn open_database(path: &Path) -> Result<Connection> {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent).context("create note store directory")?;
     }
-    let conn = Connection::open(path)
-        .with_context(|| format!("open note store {}", path.display()))?;
+    let conn =
+        Connection::open(path).with_context(|| format!("open note store {}", path.display()))?;
     conn.busy_timeout(std::time::Duration::from_secs(5))?;
     conn.query_row("PRAGMA journal_mode = WAL", [], |_| Ok(()))?;
     conn.pragma_update(None, "synchronous", "NORMAL")?;
@@ -310,6 +368,41 @@ fn migrate(conn: &Connection) -> Result<()> {
         )
         .context("create note store schema")?;
     }
+    if version < 2 {
+        // An INTEGER PRIMARY KEY gives each Note a stable integer key (plain rowids may be
+        // renumbered by VACUUM); search index rowids are derived from it.
+        let tx = conn.unchecked_transaction()?;
+        tx.execute_batch(&format!(
+            "CREATE TABLE notes_v2 (
+                 key INTEGER PRIMARY KEY,
+                 id TEXT NOT NULL UNIQUE,
+                 record TEXT NOT NULL CHECK (json_valid(record)),
+                 kind TEXT GENERATED ALWAYS AS (json_extract(record, '$.kind')) VIRTUAL,
+                 created_at TEXT GENERATED ALWAYS AS (json_extract(record, '$.created_at')) VIRTUAL
+             );
+             INSERT INTO notes_v2 (id, record) SELECT id, record FROM notes;
+             DROP TABLE notes;
+             ALTER TABLE notes_v2 RENAME TO notes;
+             CREATE INDEX notes_created_at ON notes (created_at);
+             {};",
+            note_search::CREATE_TABLE_SQL
+        ))
+        .context("add search index to note store")?;
+        {
+            let mut stmt = tx.prepare("SELECT key, record FROM notes")?;
+            let rows = stmt.query_map([], |row| {
+                Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?))
+            })?;
+            for row in rows {
+                let (key, json) = row?;
+                if let Ok(record) = serde_json::from_str::<HistoryRecord>(&json) {
+                    note_search::reindex_note(&tx, key, &record)?;
+                }
+            }
+        }
+        tx.pragma_update(None, "user_version", 2)?;
+        tx.commit().context("commit search index migration")?;
+    }
     Ok(())
 }
 
@@ -331,14 +424,32 @@ fn load_all(conn: &Connection) -> Result<HashMap<String, HistoryRecord>> {
     Ok(records)
 }
 
-fn put(conn: &Connection, record: &HistoryRecord) -> Result<()> {
+/// Write a Note and its search rows. With `overwrite = false` an existing Note is kept and
+/// `Ok(false)` returned. Callers own the transaction.
+fn write_note(conn: &Connection, record: &HistoryRecord, overwrite: bool) -> Result<bool> {
     let json = serde_json::to_string(record).context("serialize note")?;
-    conn.execute(
+    let sql = if overwrite {
         "INSERT INTO notes (id, record) VALUES (?1, ?2)
-         ON CONFLICT (id) DO UPDATE SET record = excluded.record",
-        params![record.id, json],
-    )
-    .context("write note")?;
+         ON CONFLICT (id) DO UPDATE SET record = excluded.record RETURNING key"
+    } else {
+        "INSERT INTO notes (id, record) VALUES (?1, ?2)
+         ON CONFLICT (id) DO NOTHING RETURNING key"
+    };
+    let key: Option<i64> = conn
+        .query_row(sql, params![record.id, json], |row| row.get(0))
+        .optional()
+        .context("write note")?;
+    let Some(key) = key else {
+        return Ok(false);
+    };
+    note_search::reindex_note(conn, key, record)?;
+    Ok(true)
+}
+
+fn put(conn: &Connection, record: &HistoryRecord) -> Result<()> {
+    let tx = conn.unchecked_transaction()?;
+    write_note(&tx, record, true)?;
+    tx.commit().context("commit note write")?;
     Ok(())
 }
 
@@ -373,12 +484,7 @@ fn import_legacy_folder(inner: &mut HistoryInner, save_folder: &str) -> Result<(
     let mut imported = Vec::new();
     for mut record in records {
         record.deleted = false;
-        let json = serde_json::to_string(&record).context("serialize imported note")?;
-        let inserted = tx.execute(
-            "INSERT INTO notes (id, record) VALUES (?1, ?2) ON CONFLICT (id) DO NOTHING",
-            params![record.id, json],
-        )?;
-        if inserted == 1 {
+        if write_note(&tx, &record, false)? {
             imported.push(record);
         }
     }
@@ -533,7 +639,9 @@ mod tests {
     #[test]
     fn append_does_not_write_history_jsonl() {
         let folder = temp_folder();
-        test_store(&folder).append(&folder, record("hello")).unwrap();
+        test_store(&folder)
+            .append(&folder, record("hello"))
+            .unwrap();
         assert!(!legacy_notes::history_path(&folder).exists());
     }
 
@@ -556,9 +664,13 @@ mod tests {
         let folder = temp_folder();
         let svc = test_store(&folder);
         let id = svc.append(&folder, record("note")).unwrap();
-        svc.set_markdown_path(&folder, &id, "/save/note.md").unwrap();
+        svc.set_markdown_path(&folder, &id, "/save/note.md")
+            .unwrap();
 
-        let got = test_store(&folder).get(&folder, &id).unwrap().expect("present");
+        let got = test_store(&folder)
+            .get(&folder, &id)
+            .unwrap()
+            .expect("present");
         assert_eq!(got.markdown_path.as_deref(), Some("/save/note.md"));
     }
 
@@ -713,7 +825,10 @@ mod tests {
             .expect("relabel");
         assert_eq!(updated.speaker_blocks[0].label, "Ben");
 
-        let got = test_store(&folder).get(&folder, &id).unwrap().expect("present");
+        let got = test_store(&folder)
+            .get(&folder, &id)
+            .unwrap()
+            .expect("present");
         assert_eq!(got.speaker_blocks[0].label, "Ben");
         assert_eq!(got.speaker_blocks[1].label, "Speaker 2");
     }
@@ -753,7 +868,10 @@ mod tests {
         assert_eq!(updated.speaker_blocks[0].label, "Speaker 1");
         assert_eq!(updated.speaker_blocks[1].label, "Ben");
 
-        let got = test_store(&folder).get(&folder, &id).unwrap().expect("present");
+        let got = test_store(&folder)
+            .get(&folder, &id)
+            .unwrap()
+            .expect("present");
         assert_eq!(got.speaker_blocks[0].label, "Speaker 1");
         assert_eq!(got.speaker_blocks[1].label, "Ben");
     }
@@ -794,7 +912,10 @@ mod tests {
         svc.update_written_content(&folder, &id, "# Hello\n\nWorld content here")
             .expect("update");
 
-        let got = test_store(&folder).get(&folder, &id).unwrap().expect("present");
+        let got = test_store(&folder)
+            .get(&folder, &id)
+            .unwrap()
+            .expect("present");
         assert_eq!(
             got.written_content.as_deref(),
             Some("# Hello\n\nWorld content here")
@@ -809,9 +930,13 @@ mod tests {
         let rec = HistoryRecord::from_written("Old Title".into());
         let id = svc.append(&folder, rec).expect("append");
 
-        svc.update_title(&folder, &id, "new title").expect("update title");
+        svc.update_title(&folder, &id, "new title")
+            .expect("update title");
 
-        let got = test_store(&folder).get(&folder, &id).unwrap().expect("present");
+        let got = test_store(&folder)
+            .get(&folder, &id)
+            .unwrap()
+            .expect("present");
         assert_eq!(got.title, "new title");
     }
 
@@ -841,7 +966,9 @@ mod tests {
         assert_eq!(got.tags, vec!["work", "meeting"]);
         let summaries = svc.list_summaries(&folder).unwrap();
         assert_eq!(summaries[0].tags, vec!["work", "meeting"]);
-        assert!(svc.update_tags(&folder, "missing", vec!["x".into()]).is_err());
+        assert!(svc
+            .update_tags(&folder, "missing", vec!["x".into()])
+            .is_err());
     }
 
     #[test]
@@ -894,7 +1021,10 @@ mod tests {
         )
         .expect("attach transcript");
 
-        let got = test_store(&folder).get(&folder, &id).unwrap().expect("present");
+        let got = test_store(&folder)
+            .get(&folder, &id)
+            .unwrap()
+            .expect("present");
         assert_eq!(got.segments.len(), 2);
         assert_eq!(got.segments[0].speaker.as_deref(), Some("Speaker 1"));
         assert_eq!(got.segments[1].speaker.as_deref(), Some("Speaker 2"));
@@ -1009,7 +1139,10 @@ mod tests {
         svc.update_title(&folder, &written.id, "Edited").unwrap();
         let fresh = test_store(&folder);
         assert_eq!(fresh.list(&folder).unwrap().len(), 2);
-        assert_eq!(fresh.get(&folder, &written.id).unwrap().unwrap().title, "Edited");
+        assert_eq!(
+            fresh.get(&folder, &written.id).unwrap().unwrap().title,
+            "Edited"
+        );
     }
 
     #[test]
@@ -1044,6 +1177,187 @@ mod tests {
         assert!(!log.contains(&gone.id));
         assert!(log.contains(&kept.id));
         assert!(!dir.exists());
+    }
+
+    fn hit_ids(svc: &HistoryService, folder: &str, query: &str) -> Vec<String> {
+        svc.search(folder, query, 50)
+            .unwrap()
+            .into_iter()
+            .map(|h| h.id)
+            .collect()
+    }
+
+    #[test]
+    fn search_finds_lines_titles_tags_and_prefixes() {
+        let folder = temp_folder();
+        let svc = test_store(&folder);
+        let mut scribe = HistoryRecord::from_scribe(
+            "Interview".into(),
+            "small".into(),
+            vec![
+                Segment::new(0, 1_000, "We talked about onboarding."),
+                Segment::new(1_000, 2_000, "Rollout is next quarter."),
+            ],
+            Vec::new(),
+            false,
+            false,
+            None,
+            None,
+            None,
+        );
+        scribe.tags = vec!["research".into()];
+        let scribe_id = svc.append(&folder, scribe).unwrap();
+        let written_id = svc
+            .append(&folder, HistoryRecord::from_written("Rollout plan".into()))
+            .unwrap();
+        svc.update_written_content(&folder, &written_id, "Intro.\n\nBudget for café")
+            .unwrap();
+
+        assert_eq!(
+            hit_ids(&svc, &folder, "onboarding"),
+            vec![scribe_id.clone()]
+        );
+        assert_eq!(hit_ids(&svc, &folder, "onboa"), vec![scribe_id.clone()]);
+        assert_eq!(hit_ids(&svc, &folder, "research "), vec![scribe_id.clone()]);
+        assert_eq!(hit_ids(&svc, &folder, "cafe"), vec![written_id.clone()]);
+        assert_eq!(
+            hit_ids(&svc, &folder, "\"next quarter\""),
+            vec![scribe_id.clone()]
+        );
+        assert!(hit_ids(&svc, &folder, "\"quarter next\"").is_empty());
+        // Title matches outrank body matches.
+        assert_eq!(
+            hit_ids(&svc, &folder, "rollout"),
+            vec![written_id.clone(), scribe_id.clone()]
+        );
+
+        let hit = &svc.search(&folder, "onboarding", 5).unwrap()[0];
+        assert_eq!(hit.part, note_search::PartRef::Line(0));
+        let highlighted: Vec<&str> = hit
+            .snippet
+            .iter()
+            .filter(|p| p.hit)
+            .map(|p| p.text.as_str())
+            .collect();
+        assert_eq!(highlighted, vec!["onboarding"]);
+        assert!(svc.search(&folder, "  ", 5).unwrap().is_empty());
+    }
+
+    #[test]
+    fn search_follows_edits_and_deletes() {
+        let folder = temp_folder();
+        let svc = test_store(&folder);
+        let id = svc
+            .append(&folder, HistoryRecord::from_written("Draft".into()))
+            .unwrap();
+        svc.update_written_content(&folder, &id, "alpha").unwrap();
+        assert_eq!(hit_ids(&svc, &folder, "alpha "), vec![id.clone()]);
+
+        svc.update_written_content(&folder, &id, "beta").unwrap();
+        assert!(hit_ids(&svc, &folder, "alpha ").is_empty());
+        assert_eq!(hit_ids(&svc, &folder, "beta "), vec![id.clone()]);
+
+        svc.update_tags(&folder, &id, vec!["gamma".into()]).unwrap();
+        assert_eq!(hit_ids(&svc, &folder, "gamma "), vec![id.clone()]);
+
+        svc.delete(&folder, &id).unwrap();
+        assert!(hit_ids(&svc, &folder, "beta ").is_empty());
+        assert!(hit_ids(&svc, &folder, "gamma ").is_empty());
+        assert!(hit_ids(&test_store(&folder), &folder, "beta ").is_empty());
+    }
+
+    #[test]
+    fn imported_notes_are_searchable() {
+        let folder = temp_folder();
+        write_legacy_log(&folder, &[&record("imported zebra crossing")]);
+        assert_eq!(hit_ids(&test_store(&folder), &folder, "zebra ").len(), 1);
+    }
+
+    #[test]
+    fn version_one_store_upgrades_and_backfills_the_index() {
+        let folder = temp_folder();
+        let db = PathBuf::from(&folder).join(NOTES_DB_FILE);
+        let rec = record("legacy giraffe line");
+        {
+            let conn = Connection::open(&db).unwrap();
+            conn.execute_batch(
+                "CREATE TABLE notes (
+                     id TEXT PRIMARY KEY NOT NULL,
+                     record TEXT NOT NULL CHECK (json_valid(record)),
+                     kind TEXT GENERATED ALWAYS AS (json_extract(record, '$.kind')) VIRTUAL,
+                     created_at TEXT GENERATED ALWAYS AS (json_extract(record, '$.created_at')) VIRTUAL
+                 );
+                 CREATE INDEX notes_created_at ON notes (created_at);
+                 CREATE TABLE legacy_imports (
+                     save_folder TEXT PRIMARY KEY NOT NULL,
+                     imported_at TEXT NOT NULL,
+                     note_count INTEGER NOT NULL
+                 );
+                 PRAGMA user_version = 1;",
+            )
+            .unwrap();
+            conn.execute(
+                "INSERT INTO notes (id, record) VALUES (?1, ?2)",
+                params![rec.id, serde_json::to_string(&rec).unwrap()],
+            )
+            .unwrap();
+        }
+
+        let svc = test_store(&folder);
+        assert_eq!(svc.list(&folder).unwrap().len(), 1);
+        assert_eq!(hit_ids(&svc, &folder, "giraffe "), vec![rec.id.clone()]);
+        let conn = Connection::open(&db).unwrap();
+        let version: i64 = conn
+            .query_row("PRAGMA user_version", [], |row| row.get(0))
+            .unwrap();
+        assert_eq!(version, SCHEMA_VERSION);
+    }
+
+    #[test]
+    fn newer_schema_is_refused() {
+        let folder = temp_folder();
+        let db = PathBuf::from(&folder).join(NOTES_DB_FILE);
+        Connection::open(&db)
+            .unwrap()
+            .pragma_update(None, "user_version", SCHEMA_VERSION + 1)
+            .unwrap();
+        assert!(test_store(&folder).list(&folder).is_err());
+    }
+
+    #[test]
+    fn every_write_publishes_one_change_after_commit() {
+        let folder = temp_folder();
+        let svc = test_store(&folder);
+        let seen = Arc::new(Mutex::new(Vec::new()));
+        let sink = Arc::clone(&seen);
+        let reader = Arc::clone(&svc);
+        let reader_folder = folder.clone();
+        svc.subscribe(move |change| {
+            // Listeners run with the store unlocked and see the committed state.
+            let present = match change {
+                NoteChange::Created(id) | NoteChange::Updated(id) | NoteChange::Deleted(id) => {
+                    reader.get(&reader_folder, id).unwrap().is_some()
+                }
+            };
+            sink.lock().unwrap().push((change.clone(), present));
+        });
+
+        let id = svc
+            .append(&folder, HistoryRecord::from_written("Draft".into()))
+            .unwrap();
+        svc.update_title(&folder, &id, "Renamed").unwrap();
+        svc.update_title(&folder, "missing", "ignored").unwrap();
+        svc.delete(&folder, &id).unwrap();
+        svc.delete(&folder, &id).unwrap();
+
+        assert_eq!(
+            *seen.lock().unwrap(),
+            vec![
+                (NoteChange::Created(id.clone()), true),
+                (NoteChange::Updated(id.clone()), true),
+                (NoteChange::Deleted(id.clone()), false),
+            ]
+        );
     }
 
     #[test]

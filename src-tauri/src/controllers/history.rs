@@ -88,6 +88,17 @@ impl HistoryController {
         Ok(!record.tags.is_empty())
     }
 
+    pub fn search(
+        &self,
+        query: &str,
+        limit: usize,
+    ) -> Result<Vec<crate::services::note_search::NoteSearchHit>, String> {
+        let save_folder = self.config.get().save_folder;
+        self.history
+            .search(&save_folder, query, limit)
+            .map_err(|e| e.to_string())
+    }
+
     pub fn update_tags(&self, id: &str, tags: Vec<String>) -> Result<(), String> {
         let save_folder = self.config.get().save_folder;
         self.history

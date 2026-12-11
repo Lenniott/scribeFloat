@@ -75,6 +75,7 @@ permissions = [
   "allow-history-read-legacy",
   "allow-get-dashboard-stats",
   "allow-history-tag-vocabulary",
+  "allow-notes-search",
   "allow-note-create-empty",
   "allow-note-save-written-content",
   "allow-note-save-title",

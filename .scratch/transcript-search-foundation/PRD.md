@@ -20,7 +20,7 @@ When I remember a phrase, topic, or observation from an interview, I want to fin
 - ScribeFloat's Note is the primary entity and Transcript is a Source type (CONTEXT.md).
 - Binding ADR-0015 defines the Whisper Segment as the transcript atom, with optional speaker, timing and stable array-index pointers after freeze. It describes retrieval chunks as references to Note segments, not copied authoritative transcripts. The line-first migration was still in progress when that ADR was written.
 - ADR-0005's markdown storage decision concerns future Knowledge **Artifacts**, not transcript search. Do not use it as an argument against a local transcript search database.
-- **Proposed resolution:** persist completed transcript segments into a local queryable database and FTS index as a rebuildable search projection of Note/Source data. The existing Note remains the authoritative source until an explicit ADR changes that contract. If the desired outcome is for the database itself to become the canonical transcript store, resolve that separately before implementation; do not accidentally create two competing sources of truth.
+- **Resolved (ADR-0018):** the database itself is the canonical Note store, in the app data folder. The FTS index lives in the same database and stores only word positions and pointers to Note lines, so there is one source of truth and no copied transcript text.
 
 ## Functional requirements
 
@@ -104,28 +104,28 @@ Context windows can be assembled from neighbouring indexed segments or existing 
 9. Add a tag to a Note, then find that Note by searching for the tag.
 10. Export one Note, the current filtered view, and all Notes; each produces the organised folder with an `index.md`, and Dictate/Written Notes are included.
 
-## Proposed build order
+## Build order
 
-1. FTS5 index + backfill + keep-in-sync on create/edit/delete (backend only, with tests).
-2. Search box in the Notes view wired to the index, composed with tabs and tag filter.
-3. Tag editor in the Note metadata panel.
-4. Export service (one / filtered / all) and the export actions in the UI.
+1. Notes move to SQLite in the app data folder (ADR-0018). Done in the SQLite note store PR.
+2. Contentless FTS5 index in the same database (pointers to lines, no text copy), kept in step with every Note write.
+3. Search box in the Notes view wired to the index, composed with tabs and tag filter.
+4. Tag editor in the Note metadata panel.
+5. Export service (one / filtered / all) and the export actions in the UI.
 
-Export (4) does not depend on search (1–2) and can be built in parallel.
+Export (5) does not depend on search (2–3) and can be built in parallel.
 
-## Open questions
+## Decisions
 
-- Export format: Markdown folder only, or also a single `.zip`, and/or a combined single-file Markdown/PDF?
-- Include audio files in exports, or text only?
-- Group export by month (proposed), by kind, or by tag?
+- Storage: Notes are the SQLite database in the app data folder; the search index is a contentless FTS5 table in it that stores no text (ADR-0018). This resolves the projection-versus-canonical question below.
+- Export format: an organised folder of Markdown files with `index.md`. No zip or single combined file.
+- Export content: text only, no audio.
+- Export grouping: folders by month.
 
 ## Later / separate decisions
 
 - Semantic/vector search, Laya relevance gating, and Float passage suggestions are optional layers **after** fast lexical search works. They must not gate the manual workflow.
 - Whether a user query should retrieve a single matching Segment, a speaker-homogeneous context chunk, or both is a relevance/UI decision to validate.
 - Decide FTS tokeniser and support for misspellings, stemming, multilingual transcripts and very short terms from observed research queries.
-- Resolve DB-as-projection versus DB-as-canonical-transcript in an ADR before changing persistence ownership.
-
 ## Out of scope
 
 Automatic (AI) tagging, grouping, reflection, report writing, cloud search, a knowledge graph, or a new Knowledge Artifact store.

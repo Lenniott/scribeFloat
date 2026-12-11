@@ -1,85 +1,39 @@
-//! Editor-owned note fields on disk — overwritten in place, not appended to `history.jsonl`.
+//! Pre-SQLite editor sidecars: `{save_folder}/.notes/{id}/written.md` + `meta.json`.
 //!
-//! Layout: `{save_folder}/.notes/{id}/written.md` + `meta.json` (title; tags/keywords in 0047).
-//! Interim until story 0050 per-note folders replace `.notes/` with ADR-0007 folder names.
+//! Read-only. The legacy import overlays them onto records from `history.jsonl` once;
+//! after that the Note in `notes.sqlite` is authoritative (ADR-0018).
 
 use crate::types::HistoryRecord;
-use anyhow::{Context, Result};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use std::path::PathBuf;
 
-/// Sidecar metadata for editor-driven fields (title now; tags/keywords in 0047).
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[derive(Debug, Clone, Deserialize, Default)]
 pub struct NoteSidecarMeta {
-    #[serde(skip_serializing_if = "Option::is_none")]
+    #[serde(default)]
     pub title: Option<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[serde(default)]
     pub tags: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub keywords: Vec<String>,
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub layer_item_ids: Vec<String>,
 }
 
 pub fn note_dir(save_folder: &str, id: &str) -> PathBuf {
     PathBuf::from(save_folder).join(".notes").join(id)
 }
 
-pub fn written_path(save_folder: &str, id: &str) -> PathBuf {
+fn written_path(save_folder: &str, id: &str) -> PathBuf {
     note_dir(save_folder, id).join("written.md")
 }
 
-pub fn meta_path(save_folder: &str, id: &str) -> PathBuf {
+fn meta_path(save_folder: &str, id: &str) -> PathBuf {
     note_dir(save_folder, id).join("meta.json")
 }
 
-fn ensure_dir(save_folder: &str, id: &str) -> Result<()> {
-    std::fs::create_dir_all(note_dir(save_folder, id))
-        .with_context(|| format!("create note sidecar directory for {id}"))?;
-    Ok(())
-}
-
-pub fn read_written(save_folder: &str, id: &str) -> Option<String> {
+fn read_written(save_folder: &str, id: &str) -> Option<String> {
     std::fs::read_to_string(written_path(save_folder, id)).ok()
 }
 
-pub fn write_written(save_folder: &str, id: &str, content: &str) -> Result<()> {
-    ensure_dir(save_folder, id)?;
-    std::fs::write(written_path(save_folder, id), content.as_bytes())
-        .context("write written.md sidecar")?;
-    Ok(())
-}
-
-pub fn read_meta(save_folder: &str, id: &str) -> Option<NoteSidecarMeta> {
+fn read_meta(save_folder: &str, id: &str) -> Option<NoteSidecarMeta> {
     let raw = std::fs::read_to_string(meta_path(save_folder, id)).ok()?;
     serde_json::from_str(&raw).ok()
-}
-
-pub fn write_meta_title(save_folder: &str, id: &str, title: &str) -> Result<()> {
-    ensure_dir(save_folder, id)?;
-    let mut meta = read_meta(save_folder, id).unwrap_or_default();
-    meta.title = Some(title.to_string());
-    write_meta(save_folder, id, &meta)
-}
-
-fn write_meta(save_folder: &str, id: &str, meta: &NoteSidecarMeta) -> Result<()> {
-    let json = serde_json::to_string(meta).context("serialize note meta sidecar")?;
-    std::fs::write(meta_path(save_folder, id), json.as_bytes())
-        .context("write meta.json sidecar")?;
-    Ok(())
-}
-
-/// Persist tags (and any existing meta fields) without touching jsonl.
-#[allow(dead_code)]
-pub fn write_tags(save_folder: &str, id: &str, tags: Vec<String>) -> Result<()> {
-    ensure_dir(save_folder, id)?;
-    let mut meta = read_meta(save_folder, id).unwrap_or_default();
-    meta.tags = tags;
-    write_meta(save_folder, id, &meta)
-}
-
-pub fn meta_has_editor_metadata(meta: &NoteSidecarMeta) -> bool {
-    !meta.tags.is_empty() || !meta.keywords.is_empty() || !meta.layer_item_ids.is_empty()
 }
 
 /// True when title still matches the default generated at note creation time.
@@ -104,15 +58,18 @@ pub fn record_is_empty(record: &HistoryRecord) -> bool {
     !has_written && record.segments.is_empty() && is_default_title(record)
 }
 
-/// Overlay sidecar files onto a record loaded from `history.jsonl`.
+/// Overlay sidecar files onto a record read from `history.jsonl`.
 pub fn hydrate_record(save_folder: &str, record: &mut HistoryRecord) {
     if let Some(content) = read_written(save_folder, &record.id) {
-        record.written_content = Some(content.clone());
         record.word_count = content.split_whitespace().count();
+        record.written_content = Some(content);
     }
     if let Some(meta) = read_meta(save_folder, &record.id) {
         if let Some(title) = meta.title.filter(|t| !t.is_empty()) {
             record.title = title;
+        }
+        if record.tags.is_empty() {
+            record.tags = meta.tags;
         }
     }
 }
@@ -133,34 +90,32 @@ mod tests {
     }
 
     #[test]
-    fn write_meta_merges_existing_fields() {
+    fn hydrate_overlays_written_title_and_tags() {
         let folder = temp_folder();
-        let id = "abc";
-        write_meta_title(&folder, id, "first").unwrap();
-        let mut meta = read_meta(&folder, id).unwrap();
-        meta.title = Some("second".to_string());
+        let mut rec = HistoryRecord::from_written("Original".into());
+        std::fs::create_dir_all(note_dir(&folder, &rec.id)).unwrap();
+        std::fs::write(written_path(&folder, &rec.id), "two words").unwrap();
         std::fs::write(
-            meta_path(&folder, id),
-            serde_json::to_string(&meta).unwrap(),
+            meta_path(&folder, &rec.id),
+            r#"{"title":"Renamed","tags":["work"],"keywords":["ignored"]}"#,
         )
         .unwrap();
-        write_meta_title(&folder, id, "third").unwrap();
-        assert_eq!(
-            read_meta(&folder, id).unwrap().title.as_deref(),
-            Some("third")
-        );
+
+        hydrate_record(&folder, &mut rec);
+
+        assert_eq!(rec.written_content.as_deref(), Some("two words"));
+        assert_eq!(rec.word_count, 2);
+        assert_eq!(rec.title, "Renamed");
+        assert_eq!(rec.tags, vec!["work"]);
     }
 
     #[test]
-    fn write_tags_preserves_title() {
+    fn hydrate_without_sidecar_leaves_record_alone() {
         let folder = temp_folder();
-        let id = "tagged";
-        write_meta_title(&folder, id, "My title").unwrap();
-        write_tags(&folder, id, vec!["tag1".into()]).unwrap();
-        let meta = read_meta(&folder, id).unwrap();
-        assert_eq!(meta.title.as_deref(), Some("My title"));
-        assert_eq!(meta.tags, vec!["tag1"]);
-        assert!(meta_has_editor_metadata(&meta));
+        let mut rec = HistoryRecord::from_written("Original".into());
+        hydrate_record(&folder, &mut rec);
+        assert_eq!(rec.title, "Original");
+        assert!(rec.written_content.is_none());
     }
 
     #[test]

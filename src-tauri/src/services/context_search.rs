@@ -1,5 +1,4 @@
 use crate::services::history::HistoryService;
-use crate::services::note_sidecar;
 use crate::types::{HistoryKind, HistoryRecord, Segment};
 use anyhow::{anyhow, Context, Result};
 use serde::{Deserialize, Serialize};
@@ -186,7 +185,7 @@ pub fn build_index(
     provider: &mut dyn EmbeddingProvider,
 ) -> Result<ContextIndexManifest> {
     let records = history.list(save_folder)?;
-    let chunks = chunk_records(save_folder, &records);
+    let chunks = chunk_records(&records);
     let documents: Vec<String> = chunks.iter().map(|chunk| chunk.text.clone()).collect();
     let vectors = if documents.is_empty() {
         Vec::new()
@@ -356,16 +355,14 @@ pub fn render_context_pack(options: &SearchOptions, results: &[ContextSearchResu
     out
 }
 
-pub fn chunk_records(save_folder: &str, records: &[HistoryRecord]) -> Vec<ContextChunk> {
+pub fn chunk_records(records: &[HistoryRecord]) -> Vec<ContextChunk> {
     let mut chunks = Vec::new();
-    for record in records.iter().filter(|record| !record.deleted) {
-        let tags = note_sidecar::read_meta(save_folder, &record.id)
-            .map(|meta| meta.tags)
-            .unwrap_or_default();
+    for record in records {
+        let tags = &record.tags;
         let mut note_chunks = match record.kind {
-            HistoryKind::Written => chunk_written(record, &tags),
-            HistoryKind::Dictate => chunk_dictate(record, &tags),
-            HistoryKind::Scribe | HistoryKind::Transcribe => chunk_transcript(record, &tags),
+            HistoryKind::Written => chunk_written(record, tags),
+            HistoryKind::Dictate => chunk_dictate(record, tags),
+            HistoryKind::Scribe | HistoryKind::Transcribe => chunk_transcript(record, tags),
         };
         chunks.append(&mut note_chunks);
     }
@@ -987,7 +984,7 @@ mod tests {
             None,
         );
         rec.id = "note-1".into();
-        let chunks = chunk_records("", &[rec]);
+        let chunks = chunk_records(&[rec]);
         assert_eq!(chunks.len(), 1);
         assert_eq!(chunks[0].start_ms, Some(0));
         assert_eq!(chunks[0].end_ms, Some(2_000));
@@ -999,7 +996,7 @@ mod tests {
         let mut rec = HistoryRecord::from_written("Plan".into());
         rec.id = "written-1".into();
         rec.written_content = Some("# Alpha\nFirst paragraph.\n\n# Beta\nSecond paragraph.".into());
-        let chunks = chunk_records("", &[rec]);
+        let chunks = chunk_records(&[rec]);
         assert_eq!(chunks.len(), 2);
         assert!(chunks[0].text.contains("# Alpha"));
         assert!(chunks[1].text.contains("# Beta"));
@@ -1011,7 +1008,7 @@ mod tests {
         let mut rec =
             HistoryRecord::from_dictate(&[seg], "remember the onboarding decision", "tiny".into());
         rec.id = "dictate-1".into();
-        let chunks = chunk_records("", &[rec]);
+        let chunks = chunk_records(&[rec]);
         assert_eq!(chunks.len(), 1);
         assert_eq!(chunks[0].start_ms, Some(0));
     }
@@ -1056,7 +1053,7 @@ mod tests {
     #[test]
     fn build_search_and_export_roundtrip() {
         let folder = temp_folder();
-        let history = HistoryService::new();
+        let history = crate::services::history::test_store(&folder);
         let rec = HistoryRecord::from_dictate(
             &[Segment::new(0, 1_000, "Project alpha onboarding decision")],
             "Project alpha onboarding decision",

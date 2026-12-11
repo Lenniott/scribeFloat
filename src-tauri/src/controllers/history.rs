@@ -77,28 +77,22 @@ impl HistoryController {
         Ok(crate::services::note_sidecar::record_is_empty(&record))
     }
 
-    /// True when tags, keywords, or layer_item_ids are set in the note sidecar.
+    /// True when the note carries editor metadata (tags).
     pub fn has_metadata(&self, id: &str) -> Result<bool, String> {
         let save_folder = self.config.get().save_folder;
-        self.history
+        let record = self
+            .history
             .get(&save_folder, id)
             .map_err(|e| e.to_string())?
             .ok_or_else(|| format!("note not found: {id}"))?;
-        let meta = crate::services::note_sidecar::read_meta(&save_folder, id).unwrap_or_default();
-        Ok(crate::services::note_sidecar::meta_has_editor_metadata(
-            &meta,
-        ))
+        Ok(!record.tags.is_empty())
     }
 
-    /// Persist tags to the note sidecar (used by metadata UI and tests).
-    #[allow(dead_code)]
     pub fn update_tags(&self, id: &str, tags: Vec<String>) -> Result<(), String> {
         let save_folder = self.config.get().save_folder;
         self.history
-            .get(&save_folder, id)
-            .map_err(|e| e.to_string())?
-            .ok_or_else(|| format!("note not found: {id}"))?;
-        crate::services::note_sidecar::write_tags(&save_folder, id, tags).map_err(|e| e.to_string())
+            .update_tags(&save_folder, id, tags)
+            .map_err(|e| e.to_string())
     }
 
     /// Rename a speaker in one note and remember the new name globally (unless
@@ -594,7 +588,7 @@ mod tests {
         let sf = save_folder.clone();
         config.update(|c| c.save_folder = sf).unwrap();
 
-        let history = HistoryService::new();
+        let history = crate::services::history::test_store(&save_folder);
         let output = OutputService::new();
         let speaker_names = SpeakerNameService::load(root.join("speaker_names.json"));
         let ctrl = HistoryController::new(

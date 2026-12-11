@@ -713,6 +713,7 @@ pub fn run() {
         .manage(PendingOsAudioPaths::new())
         .setup(move |app| {
             let data_dir = app.path().app_data_dir()?;
+            history.set_database_path(data_dir.join(services::history::NOTES_DB_FILE))?;
             #[cfg(target_os = "macos")]
             if let Some(helper) = platform::resolve_set_default_output_helper() {
                 platform::init_set_default_output_helper(helper);
@@ -969,8 +970,8 @@ pub fn run() {
                     .state::<Arc<services::config::ConfigService>>()
                     .get()
                     .save_folder;
-                // Run compaction and recovery scans in the background so they never block
-                // the Tauri event loop at startup (large histories can take 100-500ms).
+                // Open the note store (and run any one-time legacy import) and the recovery
+                // scans in the background so they never block the Tauri event loop at startup.
                 let history_bg = Arc::clone(&history);
                 let output_bg = Arc::clone(&output);
                 let save_folder_bg = save_folder.clone();
@@ -980,8 +981,8 @@ pub fn run() {
                     .ok()
                     .map(|d| d.join("dictate_temp"));
                 tauri::async_runtime::spawn(async move {
-                    if let Err(e) = history_bg.compact(&save_folder_bg) {
-                        tracing::warn!(error = %e, "startup history compaction skipped");
+                    if let Err(e) = history_bg.list_summaries(&save_folder_bg) {
+                        tracing::warn!(error = %e, "startup note store load failed");
                     }
                     match output_bg.scan_incomplete_scribe_sessions(&save_folder_bg) {
                         Ok(sessions) => {

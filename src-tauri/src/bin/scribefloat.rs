@@ -3,7 +3,7 @@ use scribefloat_lib::services::context_search::{
     build_index, default_model_cache_dir, export_context_pack, search_index, FastEmbedProvider,
     SearchOptions,
 };
-use scribefloat_lib::services::history::HistoryService;
+use scribefloat_lib::services::history::{default_database_path, HistoryService};
 use scribefloat_lib::types::Config;
 use std::path::PathBuf;
 
@@ -23,9 +23,12 @@ fn run() -> Result<()> {
 
     let save_folder = take_option_value(&mut args, "--save-folder")
         .unwrap_or_else(|| Config::default().save_folder);
+    let db = take_option_value(&mut args, "--db")
+        .map(PathBuf::from)
+        .or_else(default_database_path);
 
     match args.first().map(String::as_str) {
-        Some("index") => run_index(&args[1..], &save_folder),
+        Some("index") => run_index(&args[1..], &save_folder, db),
         Some("search") => run_search(&args[1..], &save_folder),
         Some("context") => run_context(&args[1..], &save_folder),
         Some(other) => Err(anyhow!("unknown command `{other}`")),
@@ -33,10 +36,11 @@ fn run() -> Result<()> {
     }
 }
 
-fn run_index(args: &[String], save_folder: &str) -> Result<()> {
+fn run_index(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result<()> {
     match args.first().map(String::as_str) {
         Some("build") => {
-            let history = HistoryService::new();
+            let db = db.ok_or_else(|| anyhow!("cannot locate notes.sqlite; pass --db <path>"))?;
+            let history = HistoryService::with_database(db);
             let mut provider = provider(save_folder)?;
             let manifest = build_index(&history, save_folder, &mut provider)?;
             println!(
@@ -152,7 +156,7 @@ fn print_help() {
     println!(
         "scribefloat-cli local context search\n\n\
 Usage:\n  \
-scribefloat-cli [--save-folder <path>] index build\n  \
+scribefloat-cli [--save-folder <path>] [--db <notes.sqlite>] index build\n  \
 scribefloat-cli [--save-folder <path>] search <query> [--limit 20] [--since 90d] [--tag tag]\n  \
 scribefloat-cli [--save-folder <path>] context --query <query> --out <path> [--limit 12] [--since 90d] [--tag tag]\n"
     );

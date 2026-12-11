@@ -59,6 +59,8 @@ sha2 = "0.10"
 parakeet-rs = { version = "=0.3.8", features = ["sortformer"] }
 ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "download-binaries"] }
 fastembed = "5.17"
+# Bundled SQLite: same version on every platform, FTS5 and JSON functions compiled in.
+rusqlite = { version = "0.37", features = ["bundled"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 # Used directly for sysctlbyname in lib::log_system_info; pinned loose to match the

@@ -109,7 +109,7 @@ For Scribe recordings and the Transcribe file-import feature:
 | Audio written to disk | Yes — `mic.wav` (and `speaker.wav` if dual-source) streamed during capture | No — user's source file is read but not copied |
 | Written by | `AudioService` during capture; `OutputService` for merged speaker WAV, transcripts, manifests, cleanup | N/A for audio — user's source file is read only |
 | Deleted after transcription | Yes — session staging folder removed when **Keep audio after transcription** is off and the transcript is non-empty; WAVs kept in `{save_folder}/{timestamp}/` when that setting is on | N/A — user owns source file |
-| Transcript location | Save folder root (`{title}_{model}.md`, with `_1`, `_2`, … suffixes on collision) | Canonical Note in `{save_folder}/history.jsonl`; optional `.md` in user-chosen output folder |
+| Transcript location | Canonical Note in the app data folder (`notes.sqlite`); optional exported `.md` in the save folder | Canonical Note in the app data folder (`notes.sqlite`); optional `.md` in user-chosen output folder |
 | Location while on disk | Staging WAVs in `{save_folder}/{timestamp}/`; transcripts at save folder root | Source audio untouched |
 
 ---
@@ -151,7 +151,9 @@ Revoking a permission does not delete any existing data. The affected feature de
 | App configuration | OS app-data dir (`config.json`) | JSON |
 | Whisper model files | OS app-data dir (`models/`) | Binary (ggml) |
 | Nemotron-3 diarization model | OS app-data dir (`models/`) | Binary (ONNX) |
-| Transcripts | User save folder root (default: `~/Documents/transcripts_scribefloat/`) | Markdown (`.md`) |
+| Notes (transcripts, written notes, titles, tags) | OS app-data dir (`notes.sqlite`) | SQLite |
+| Exported transcripts | User save folder root (default: `~/Documents/transcripts_scribefloat/`) | Markdown (`.md`) |
+| Pre-SQLite note store | User save folder (`history.jsonl`, `.notes/`); imported once into `notes.sqlite` and kept as a backup. Deleting a Note also removes it from these files | JSONL / JSON / Markdown |
 | Audio recordings | User save folder, inside per-session subfolders (when retained) | WAV |
 | Dictate history log | User save folder (`dictate.jsonl`) | JSONL |
 | Dictate temp capture | App local data dir (`dictate_temp/`, deleted on success) | WAV |
@@ -160,6 +162,8 @@ Revoking a permission does not delete any existing data. The affected feature de
 OS app-data directories:
 - **macOS**: `~/Library/Application Support/com.benjamin.scribefloat-v8/`
 - **Windows**: `%APPDATA%\com.benjamin.scribefloat-v8\`
+
+**Encryption at rest:** the app does not encrypt `notes.sqlite`, audio or exports itself. Protection at rest comes from the operating system: turn on FileVault (macOS) or BitLocker (Windows) full-disk encryption. Anyone who can read your user account's files on an unlocked machine can read your notes.
 
 ### 4.2 Config file contents
 
@@ -215,6 +219,7 @@ All libraries run in-process with no network communication of their own.
 | [tokio](https://tokio.rs) | 1 | Async runtime | None |
 | [chrono](https://github.com/chronotope/chrono) | 0.4 | Timestamp formatting | None |
 | [uuid](https://github.com/uuid-rs/uuid) | 1 | Session ID generation | None |
+| [rusqlite](https://github.com/rusqlite/rusqlite) (bundled SQLite) | 0.37 | Local note store (`notes.sqlite`) | None |
 
 No analytics SDKs, advertising SDKs, or crash reporting libraries are included.
 

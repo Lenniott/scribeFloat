@@ -594,8 +594,8 @@ pub enum HistoryKind {
     Written,
 }
 
-/// The canonical, source-of-truth record persisted to `{save_folder}/history.jsonl`.
-/// One compact JSON object per line. Markdown is a derived, optional output.
+/// The canonical, source-of-truth Note, stored as one JSON row in `notes.sqlite` (ADR-0018).
+/// Markdown is a derived, optional output.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HistoryRecord {
     pub format_version: u8,
@@ -641,7 +641,9 @@ pub struct HistoryRecord {
     /// Markdown text for the `written` Source. None for non-Written records.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub written_content: Option<String>,
-    /// Tombstone: a later line with `deleted = true` removes the record from the live view.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tags: Vec<String>,
+    /// Tombstone in the pre-SQLite `history.jsonl` log; read only by the legacy import.
     #[serde(default)]
     pub deleted: bool,
 }
@@ -745,6 +747,7 @@ impl HistoryRecord {
             session_dir: None,
             audio_path: None,
             written_content: None,
+            tags: Vec::new(),
             deleted: false,
         }
     }
@@ -920,7 +923,7 @@ impl HistoryRecord {
             duration_ms: self.duration_ms,
             duration_secs: self.duration_ms / 1000,
             excerpt,
-            tags: Vec::new(),
+            tags: self.tags.clone(),
             has_markdown: self.markdown_path.is_some(),
             markdown_path: self.markdown_path.clone(),
             source: HistoryItemSource::Store,

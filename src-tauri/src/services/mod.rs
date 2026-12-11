@@ -6,6 +6,7 @@ pub mod context_search;
 pub mod diarization;
 pub mod history;
 pub mod hotkeys;
+pub mod legacy_notes;
 pub mod model;
 pub mod note_sidecar;
 pub mod output;

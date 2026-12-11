@@ -8,9 +8,14 @@
 	import IconButton from '@components/controls/IconButton.svelte';
 	import Button from '@components/controls/Button.svelte';
 	import SearchField from '@components/controls/SearchField.svelte';
-	import type { HistoryListItem, NoteSearchHit } from '@services/historyActions';
+	import ImportStatusNotice from '@components/indicators/ImportStatusNotice.svelte';
+	import { listen } from '@tauri-apps/api/event';
+	import type { HistoryListItem, ImportStatus, NoteSearchHit } from '@services/historyActions';
 	import {
+		IMPORT_STATUS_EVENT,
+		fetchImportStatus,
 		fetchTagVocabulary,
+		retryImport,
 		searchNotes,
 		type TagVocabularyEntry,
 	} from '@services/historyActions';
@@ -73,6 +78,25 @@
 	let searchHits = $state<NoteSearchHit[] | null>(null);
 	let searchError = $state<string | null>(null);
 	let searchSeq = 0;
+	let importStatus = $state<ImportStatus | null>(null);
+	let retrying = $state(false);
+
+	$effect(() => {
+		void fetchImportStatus().then((status) => (importStatus = status));
+		const unlistenP = listen<ImportStatus>(IMPORT_STATUS_EVENT, (event) => {
+			importStatus = event.payload;
+		});
+		return () => void unlistenP.then((unlisten) => unlisten());
+	});
+
+	async function onRetryImport() {
+		retrying = true;
+		try {
+			await retryImport();
+		} finally {
+			retrying = false;
+		}
+	}
 
 	$effect(() => {
 		// Re-run when notes change so results track edits and deletes.
@@ -248,6 +272,12 @@
 						Filter
 					</Button>
 				</div>
+
+				{#if importStatus?.state === 'running' || importStatus?.state === 'failed'}
+					<div class="mb-3">
+						<ImportStatusNotice status={importStatus} onretry={onRetryImport} {retrying} />
+					</div>
+				{/if}
 
 				<div class="mb-3">
 					<SearchField label="Search notes" placeholder="Search notes" bind:value={query} />

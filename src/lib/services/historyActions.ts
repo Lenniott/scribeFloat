@@ -44,6 +44,22 @@ export type NoteSearchHit = {
 	snippet: SnippetPiece[];
 };
 
+/** One-time import of a save folder's pre-SQLite notes. */
+export type ImportStatus =
+	| { state: 'running'; folder: string; done: number; total: number }
+	| { state: 'done'; folder: string; imported: number }
+	| { state: 'failed'; folder: string; error: string };
+
+export const IMPORT_STATUS_EVENT = 'note://import-status';
+
+export async function fetchImportStatus(): Promise<ImportStatus | null> {
+	return invoke<ImportStatus | null>('notes_import_status');
+}
+
+export async function retryImport(): Promise<void> {
+	await invoke('notes_retry_import');
+}
+
 export async function searchNotes(query: string): Promise<NoteSearchHit[]> {
 	return invoke<NoteSearchHit[]>('notes_search', { query });
 }

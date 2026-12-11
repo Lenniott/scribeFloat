@@ -76,6 +76,23 @@ describe('notes.svelte search', () => {
 		});
 	});
 
+	it('shows a failed import with a working retry', async () => {
+		mockedInvoke.mockImplementation(async (cmd: string) => {
+			if (cmd === 'notes_import_status') {
+				return { state: 'failed', folder: '/save', error: 'disk unreadable' };
+			}
+			if (cmd === 'history_tag_vocabulary') return [];
+			return undefined;
+		});
+		renderNotes();
+
+		await waitFor(() => {
+			expect(screen.getByRole('alert')).toHaveTextContent('disk unreadable');
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+		expect(mockedInvoke).toHaveBeenCalledWith('notes_retry_import');
+	});
+
 	it('combines search with the capture tabs', async () => {
 		hits = [hit('written-1', 'budget'), hit('store-scribe-1', 'budget')];
 		renderNotes();

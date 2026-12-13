@@ -1,5 +1,5 @@
 use crate::services::history::HistoryService;
-use crate::types::{HistoryKind, HistoryRecord, Segment};
+use crate::types::{HistoryKind, HistoryRecord};
 use anyhow::{anyhow, Context, Result};
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
@@ -16,6 +16,8 @@ pub const BGE_MODEL_SHA256: &str =
     "51f1bd0addd6e859e42c2c8021a5e5461385bb676a649f4b269aa445449f2431";
 pub const BGE_QUERY_INSTRUCTION: &str = "Represent this sentence for searching relevant passages: ";
 
+const TRANSCRIPT_TARGET_TOKENS: usize = 300;
+const TRANSCRIPT_MAX_TOKENS: usize = 400;
 const CHUNK_TARGET_WORDS: usize = 420;
 const CHUNK_MAX_WORDS: usize = 620;
 const SNIPPET_MAX_CHARS: usize = 280;
@@ -42,10 +44,19 @@ pub struct ContextChunk {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_ms: Option<i64>,
     pub text: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    transcript_span: Option<TranscriptSpan>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub terms: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+struct TranscriptSpan {
+    first: usize,
+    last: usize,
+    fingerprint: u64,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
@@ -69,6 +80,14 @@ pub struct ContextSearchResult {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_ms: Option<i64>,
     pub snippet: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub speaker: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub context_before: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub context_after: Option<String>,
+    #[serde(skip)]
+    transcript_span: Option<TranscriptSpan>,
     pub matched_terms: Vec<String>,
     pub score: ScoreBreakdown,
 }
@@ -94,12 +113,14 @@ impl SearchOptions {
 
 pub trait EmbeddingProvider {
     fn model_id(&self) -> &'static str;
+    fn token_offsets(&self, text: &str) -> Result<Vec<(usize, usize)>>;
     fn embed_documents(&mut self, documents: &[String]) -> Result<Vec<Vec<f32>>>;
     fn embed_query(&mut self, query: &str) -> Result<Vec<f32>>;
 }
 
 pub struct FastEmbedProvider {
     model: fastembed::TextEmbedding,
+    chunk_tokenizer: tokenizers::Tokenizer,
 }
 
 impl FastEmbedProvider {
@@ -110,7 +131,15 @@ impl FastEmbedProvider {
         options.show_download_progress = true;
         let model =
             fastembed::TextEmbedding::try_new(options).context("load BGE embedding model")?;
-        Ok(Self { model })
+        let mut chunk_tokenizer = model.tokenizer.clone();
+        chunk_tokenizer
+            .with_truncation(None)
+            .map_err(|err| anyhow!("{err}"))?;
+        chunk_tokenizer.with_padding(None);
+        Ok(Self {
+            model,
+            chunk_tokenizer,
+        })
     }
 
     pub fn new_verified(cache_dir: PathBuf) -> Result<Self> {
@@ -123,6 +152,14 @@ impl FastEmbedProvider {
 impl EmbeddingProvider for FastEmbedProvider {
     fn model_id(&self) -> &'static str {
         DEFAULT_MODEL_ID
+    }
+
+    fn token_offsets(&self, text: &str) -> Result<Vec<(usize, usize)>> {
+        let encoded = self
+            .chunk_tokenizer
+            .encode(text, false)
+            .map_err(|err| anyhow!("tokenize transcript for context search: {err}"))?;
+        Ok(encoded.get_offsets().to_vec())
     }
 
     fn embed_documents(&mut self, documents: &[String]) -> Result<Vec<Vec<f32>>> {
@@ -185,7 +222,7 @@ pub fn build_index(
     provider: &mut dyn EmbeddingProvider,
 ) -> Result<ContextIndexManifest> {
     let records = history.list(save_folder)?;
-    let chunks = chunk_records(&records);
+    let chunks = chunk_records(&records, provider)?;
     let documents: Vec<String> = chunks.iter().map(|chunk| chunk.text.clone()).collect();
     let vectors = if documents.is_empty() {
         Vec::new()
@@ -213,6 +250,7 @@ pub fn build_index(
 }
 
 pub fn search_index(
+    history: Option<&HistoryService>,
     save_folder: &str,
     provider: &mut dyn EmbeddingProvider,
     options: &SearchOptions,
@@ -276,16 +314,26 @@ pub fn search_index(
             .then_with(|| a.chunk_id.cmp(&b.chunk_id))
     });
     results.truncate(options.limit.max(1));
+    if let Some(history) = history {
+        for result in &mut results {
+            if result.transcript_span.is_some() {
+                if let Some(record) = history.get(save_folder, &result.note_id)? {
+                    add_transcript_context(result, &record);
+                }
+            }
+        }
+    }
     Ok(results)
 }
 
 pub fn export_context_pack(
+    history: Option<&HistoryService>,
     save_folder: &str,
     provider: &mut dyn EmbeddingProvider,
     options: &SearchOptions,
     out_path: &Path,
 ) -> Result<Vec<ContextSearchResult>> {
-    let results = search_index(save_folder, provider, options)?;
+    let results = search_index(history, save_folder, provider, options)?;
     let markdown = render_context_pack(options, &results);
     if let Some(parent) = out_path.parent() {
         if !parent.as_os_str().is_empty() {
@@ -348,125 +396,208 @@ pub fn render_context_pack(options: &SearchOptions, results: &[ContextSearchResu
             result.score.tag,
             result.score.recency
         ));
+        if let Some(line) = &result.context_before {
+            out.push_str(&format!("> Before: {line}\n"));
+        }
         out.push_str("> ");
+        if let Some(speaker) = &result.speaker {
+            out.push_str(&format!("{speaker}: "));
+        }
         out.push_str(&result.snippet.replace('\n', "\n> "));
+        if let Some(line) = &result.context_after {
+            out.push_str(&format!("\n> After: {line}"));
+        }
         out.push_str("\n\n");
     }
     out
 }
 
-pub fn chunk_records(records: &[HistoryRecord]) -> Vec<ContextChunk> {
+fn chunk_records(
+    records: &[HistoryRecord],
+    provider: &dyn EmbeddingProvider,
+) -> Result<Vec<ContextChunk>> {
     let mut chunks = Vec::new();
     for record in records {
-        let tags = &record.tags;
-        let mut note_chunks = match record.kind {
-            HistoryKind::Written => chunk_written(record, tags),
-            HistoryKind::Dictate => chunk_dictate(record, tags),
-            HistoryKind::Scribe | HistoryKind::Transcribe => chunk_transcript(record, tags),
+        let mut note_chunks = if let Some(content) = &record.written_content {
+            chunk_text_blocks(record, &record.tags, markdown_blocks(content))
+        } else {
+            Vec::new()
         };
-        chunks.append(&mut note_chunks);
+        chunk_transcript(record, provider, &mut note_chunks)?;
+        chunks.extend(note_chunks);
     }
-    chunks
+    Ok(chunks)
 }
 
-fn chunk_transcript(record: &HistoryRecord, tags: &[String]) -> Vec<ContextChunk> {
-    if !record.speaker_blocks.is_empty() {
-        let mut chunks = Vec::new();
-        let mut current = ChunkAccumulator::new(record, tags);
-        for block in &record.speaker_blocks {
-            let text = block.text.trim();
-            if text.is_empty() {
-                continue;
-            }
-            current.push(
-                text,
-                block.start_ms.map(|v| v as i64),
-                block.end_ms.map(|v| v as i64),
-            );
-            if current.word_count >= CHUNK_TARGET_WORDS {
-                chunks.push(current.finish(chunks.len()));
-                current = ChunkAccumulator::new(record, tags);
-            }
-        }
-        if !current.is_empty() {
-            chunks.push(current.finish(chunks.len()));
-        }
-        return chunks;
-    }
-    chunk_segments(record, tags, &record.segments)
+struct TranscriptLine<'a> {
+    text: &'a str,
+    speaker: Option<&'a str>,
+    start_ms: Option<i64>,
+    end_ms: Option<i64>,
 }
 
-fn chunk_dictate(record: &HistoryRecord, tags: &[String]) -> Vec<ContextChunk> {
-    let text = record
+fn transcript_lines(record: &HistoryRecord) -> Vec<TranscriptLine<'_>> {
+    if !record.speaker_blocks.is_empty()
+        && !record.segments.iter().any(|line| line.speaker.is_some())
+    {
+        return record
+            .speaker_blocks
+            .iter()
+            .filter(|line| !line.text.trim().is_empty())
+            .map(|line| TranscriptLine {
+                text: line.text.trim(),
+                speaker: Some(&line.label),
+                start_ms: line.start_ms.map(|ms| ms as i64),
+                end_ms: line.end_ms.map(|ms| ms as i64),
+            })
+            .collect();
+    }
+    record
         .segments
         .iter()
-        .map(|segment| segment.text.trim())
-        .filter(|text| !text.is_empty())
-        .collect::<Vec<_>>()
-        .join(" ");
-    if text.split_whitespace().count() <= CHUNK_MAX_WORDS {
-        return vec![make_chunk(
-            record,
-            tags,
-            0,
-            first_start_ms(&record.segments),
-            last_end_ms(&record.segments),
-            text,
-        )]
-        .into_iter()
-        .filter(|chunk| !chunk.text.trim().is_empty())
-        .collect();
-    }
-    chunk_plain_text(record, tags, &text)
+        .filter(|line| !line.text.trim().is_empty())
+        .map(|line| TranscriptLine {
+            text: line.text.trim(),
+            speaker: line.speaker.as_deref(),
+            start_ms: Some(line.start_ms),
+            end_ms: Some(line.end_ms),
+        })
+        .collect()
 }
 
-fn chunk_written(record: &HistoryRecord, tags: &[String]) -> Vec<ContextChunk> {
-    let content = record.written_content.as_deref().unwrap_or("").trim();
-    if content.is_empty() {
-        return Vec::new();
+fn span_fingerprint(lines: &[TranscriptLine<'_>]) -> u64 {
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    for line in lines {
+        (line.text, line.start_ms, line.end_ms).hash(&mut hasher);
     }
-    let blocks = markdown_blocks(content);
-    chunk_text_blocks(record, tags, blocks)
+    hasher.finish()
 }
 
-fn chunk_segments(
+fn chunk_transcript(
     record: &HistoryRecord,
-    tags: &[String],
-    segments: &[Segment],
-) -> Vec<ContextChunk> {
-    let mut chunks = Vec::new();
-    let mut current = ChunkAccumulator::new(record, tags);
-    for segment in segments {
-        let text = segment.text.trim();
+    provider: &dyn EmbeddingProvider,
+    chunks: &mut Vec<ContextChunk>,
+) -> Result<()> {
+    let lines = transcript_lines(record);
+    let mut first = 0;
+    let mut text = String::new();
+    for (index, line) in lines.iter().enumerate() {
+        let candidate = if text.is_empty() {
+            line.text.to_string()
+        } else {
+            format!("{text} {}", line.text)
+        };
+        if !text.is_empty()
+            && (lines[first].speaker != line.speaker
+                || provider.token_offsets(&candidate)?.len() > TRANSCRIPT_MAX_TOKENS)
+        {
+            push_transcript_chunk(
+                record,
+                &lines,
+                first,
+                index - 1,
+                std::mem::take(&mut text),
+                chunks,
+            );
+        }
         if text.is_empty() {
-            continue;
+            first = index;
+            let mut remaining = line.text;
+            // Legacy blocks can represent a long turn. Split oversized lines
+            // at tokenizer offsets to keep all their text within the budget.
+            loop {
+                let tokens = provider.token_offsets(remaining)?;
+                if tokens.len() <= TRANSCRIPT_MAX_TOKENS {
+                    text.push_str(remaining);
+                    break;
+                }
+                let cut = tokens[TRANSCRIPT_TARGET_TOKENS].0;
+                let (left, right) = remaining
+                    .split_at_checked(cut)
+                    .filter(|(left, right)| !left.trim().is_empty() && !right.trim().is_empty())
+                    .ok_or_else(|| anyhow!("invalid oversized transcript line split"))?;
+                push_transcript_chunk(
+                    record,
+                    &lines,
+                    index,
+                    index,
+                    left.trim().to_string(),
+                    chunks,
+                );
+                remaining = right.trim();
+            }
+        } else {
+            text = candidate;
         }
-        current.push(text, Some(segment.start_ms), Some(segment.end_ms));
-        if current.word_count >= CHUNK_TARGET_WORDS {
-            chunks.push(current.finish(chunks.len()));
-            current = ChunkAccumulator::new(record, tags);
+        if provider.token_offsets(&text)?.len() >= TRANSCRIPT_TARGET_TOKENS {
+            push_transcript_chunk(
+                record,
+                &lines,
+                first,
+                index,
+                std::mem::take(&mut text),
+                chunks,
+            );
         }
     }
-    if !current.is_empty() {
-        chunks.push(current.finish(chunks.len()));
+    if !text.is_empty() {
+        push_transcript_chunk(record, &lines, first, lines.len() - 1, text, chunks);
     }
-    chunks
+    Ok(())
 }
 
-fn chunk_plain_text(record: &HistoryRecord, tags: &[String], text: &str) -> Vec<ContextChunk> {
-    let words: Vec<&str> = text.split_whitespace().collect();
-    let mut chunks = Vec::new();
-    for group in words.chunks(CHUNK_TARGET_WORDS) {
-        chunks.push(make_chunk(
-            record,
-            tags,
-            chunks.len(),
-            None,
-            None,
-            group.join(" "),
-        ));
+fn push_transcript_chunk(
+    record: &HistoryRecord,
+    lines: &[TranscriptLine<'_>],
+    first: usize,
+    last: usize,
+    text: String,
+    chunks: &mut Vec<ContextChunk>,
+) {
+    let mut chunk = make_chunk(
+        record,
+        &record.tags,
+        chunks.len(),
+        lines[first].start_ms,
+        lines[last].end_ms,
+        text,
+    );
+    chunk.transcript_span = Some(TranscriptSpan {
+        first,
+        last,
+        fingerprint: span_fingerprint(&lines[first..=last]),
+    });
+    chunks.push(chunk);
+}
+
+fn add_transcript_context(result: &mut ContextSearchResult, record: &HistoryRecord) {
+    let Some(span) = &result.transcript_span else {
+        return;
+    };
+    let lines = transcript_lines(record);
+    let Some(matched) = lines.get(span.first..=span.last) else {
+        return;
+    };
+    if span_fingerprint(matched) != span.fingerprint {
+        return;
     }
-    chunks
+    let format_line = |line: &TranscriptLine<'_>| {
+        let text = snippet(line.text);
+        match line.speaker {
+            Some(speaker) => format!("{speaker}: {text}"),
+            None => text,
+        }
+    };
+    let speaker = matched[0].speaker;
+    if matched.iter().all(|line| line.speaker == speaker) {
+        result.speaker = speaker.map(str::to_string);
+    }
+    result.context_before = span
+        .first
+        .checked_sub(1)
+        .and_then(|index| lines.get(index))
+        .map(format_line);
+    result.context_after = lines.get(span.last + 1).map(format_line);
 }
 
 fn chunk_text_blocks(
@@ -555,52 +686,6 @@ fn markdown_blocks(content: &str) -> Vec<String> {
     blocks
 }
 
-struct ChunkAccumulator<'a> {
-    record: &'a HistoryRecord,
-    tags: &'a [String],
-    texts: Vec<String>,
-    word_count: usize,
-    start_ms: Option<i64>,
-    end_ms: Option<i64>,
-}
-
-impl<'a> ChunkAccumulator<'a> {
-    fn new(record: &'a HistoryRecord, tags: &'a [String]) -> Self {
-        Self {
-            record,
-            tags,
-            texts: Vec::new(),
-            word_count: 0,
-            start_ms: None,
-            end_ms: None,
-        }
-    }
-
-    fn push(&mut self, text: &str, start_ms: Option<i64>, end_ms: Option<i64>) {
-        self.word_count += text.split_whitespace().count();
-        self.texts.push(text.to_string());
-        self.start_ms = self.start_ms.or(start_ms);
-        if end_ms.is_some() {
-            self.end_ms = end_ms;
-        }
-    }
-
-    fn is_empty(&self) -> bool {
-        self.texts.is_empty()
-    }
-
-    fn finish(self, ordinal: usize) -> ContextChunk {
-        make_chunk(
-            self.record,
-            self.tags,
-            ordinal,
-            self.start_ms,
-            self.end_ms,
-            self.texts.join(" "),
-        )
-    }
-}
-
 fn make_chunk(
     record: &HistoryRecord,
     tags: &[String],
@@ -622,6 +707,7 @@ fn make_chunk(
         start_ms,
         end_ms,
         text: text.trim().to_string(),
+        transcript_span: None,
         terms,
         tags: tags.to_vec(),
     }
@@ -696,6 +782,10 @@ fn score_chunk(
         start_ms: chunk.start_ms,
         end_ms: chunk.end_ms,
         snippet: snippet(&chunk.text),
+        speaker: None,
+        context_before: None,
+        context_after: None,
+        transcript_span: chunk.transcript_span,
         matched_terms,
         score: ScoreBreakdown {
             vector: vector_score,
@@ -899,14 +989,6 @@ fn normalize_tag(tag: &str) -> String {
     tag.trim().to_ascii_lowercase().replace(' ', "-")
 }
 
-fn first_start_ms(segments: &[Segment]) -> Option<i64> {
-    segments.first().map(|segment| segment.start_ms)
-}
-
-fn last_end_ms(segments: &[Segment]) -> Option<i64> {
-    segments.last().map(|segment| segment.end_ms)
-}
-
 fn timestamp_anchor(start_ms: Option<i64>, end_ms: Option<i64>) -> Option<String> {
     let start = start_ms?;
     let end = end_ms.unwrap_or(start);
@@ -936,6 +1018,18 @@ mod tests {
     struct TestEmbeddingProvider;
 
     impl EmbeddingProvider for TestEmbeddingProvider {
+        fn token_offsets(&self, text: &str) -> Result<Vec<(usize, usize)>> {
+            let mut cursor = 0;
+            Ok(text
+                .split_whitespace()
+                .map(|word| {
+                    let start = cursor + text[cursor..].find(word).unwrap();
+                    cursor = start + word.len();
+                    (start, cursor)
+                })
+                .collect())
+        }
+
         fn model_id(&self) -> &'static str {
             DEFAULT_MODEL_ID
         }
@@ -984,7 +1078,7 @@ mod tests {
             None,
         );
         rec.id = "note-1".into();
-        let chunks = chunk_records(&[rec]);
+        let chunks = chunk_records(&[rec], &TestEmbeddingProvider).unwrap();
         assert_eq!(chunks.len(), 1);
         assert_eq!(chunks[0].start_ms, Some(0));
         assert_eq!(chunks[0].end_ms, Some(2_000));
@@ -992,11 +1086,67 @@ mod tests {
     }
 
     #[test]
+    fn transcript_chunks_keep_speakers_separate_and_show_neighboring_lines() {
+        let mut note = HistoryRecord::from_written("Planning".into());
+        note.segments = vec![
+            Segment::new(0, 1_000, "When is the deadline?"),
+            Segment::new(1_000, 2_000, "Thursday."),
+            Segment::new(2_000, 3_000, "I'll send the draft."),
+            Segment::new(3_000, 4_000, "Thanks."),
+        ];
+        for (line, speaker) in note
+            .segments
+            .iter_mut()
+            .zip(["Bob", "Alice", "Alice", "Bob"])
+        {
+            line.speaker = Some(speaker.into());
+        }
+        let mut chunks = chunk_records(&[note.clone()], &TestEmbeddingProvider).unwrap();
+        assert_eq!(chunks.len(), 3);
+        let answer = chunks.remove(1);
+        assert_eq!(answer.text, "Thursday. I'll send the draft.");
+        let mut hit = score_chunk(answer, vec![], &[], &[], chrono::Utc::now());
+        add_transcript_context(&mut hit, &note);
+        assert_eq!(hit.speaker.as_deref(), Some("Alice"));
+        assert_eq!(
+            hit.context_before.as_deref(),
+            Some("Bob: When is the deadline?")
+        );
+        assert_eq!(hit.context_after.as_deref(), Some("Bob: Thanks."));
+        assert_eq!(hit.start_ms, Some(1_000));
+        assert_eq!(hit.end_ms, Some(3_000));
+    }
+
+    #[test]
+    fn transcript_token_budget_finishes_lines_and_splits_oversized_lines() {
+        let mut note = HistoryRecord::from_written("Long turn".into());
+        note.segments = vec![
+            Segment::new(0, 1_000, "first ".repeat(240)),
+            Segment::new(1_000, 2_000, "second ".repeat(130)),
+            Segment::new(2_000, 3_000, "third ".repeat(750)),
+        ];
+        let chunks = chunk_records(&[note.clone()], &TestEmbeddingProvider).unwrap();
+        let words: Vec<_> = chunks
+            .iter()
+            .map(|chunk| chunk.text.split_whitespace().count())
+            .collect();
+        assert_eq!(words, [370, 300, 300, 150]);
+        let recombined = chunks
+            .iter()
+            .flat_map(|chunk| chunk.text.split_whitespace());
+        let original = note
+            .segments
+            .iter()
+            .flat_map(|line| line.text.split_whitespace());
+        assert!(recombined.eq(original));
+    }
+
+    #[test]
     fn written_chunks_split_by_headings_and_paragraphs() {
         let mut rec = HistoryRecord::from_written("Plan".into());
         rec.id = "written-1".into();
         rec.written_content = Some("# Alpha\nFirst paragraph.\n\n# Beta\nSecond paragraph.".into());
-        let chunks = chunk_records(&[rec]);
+        let chunks = chunk_records(&[rec], &TestEmbeddingProvider).unwrap();
         assert_eq!(chunks.len(), 2);
         assert!(chunks[0].text.contains("# Alpha"));
         assert!(chunks[1].text.contains("# Beta"));
@@ -1008,7 +1158,7 @@ mod tests {
         let mut rec =
             HistoryRecord::from_dictate(&[seg], "remember the onboarding decision", "tiny".into());
         rec.id = "dictate-1".into();
-        let chunks = chunk_records(&[rec]);
+        let chunks = chunk_records(&[rec], &TestEmbeddingProvider).unwrap();
         assert_eq!(chunks.len(), 1);
         assert_eq!(chunks[0].start_ms, Some(0));
     }
@@ -1066,12 +1216,12 @@ mod tests {
 
         let mut options = SearchOptions::new("onboarding decision".into());
         options.limit = 5;
-        let results = search_index(&folder, &mut provider, &options).unwrap();
+        let results = search_index(Some(&history), &folder, &mut provider, &options).unwrap();
         assert_eq!(results.len(), 1);
         assert!(results[0].score.total > 0.0);
 
         let out = PathBuf::from(&folder).join("context.md");
-        export_context_pack(&folder, &mut provider, &options, &out).unwrap();
+        export_context_pack(Some(&history), &folder, &mut provider, &options, &out).unwrap();
         let markdown = std::fs::read_to_string(out).unwrap();
         assert!(markdown.contains("# Context Pack"));
         assert!(markdown.contains("Project alpha"));

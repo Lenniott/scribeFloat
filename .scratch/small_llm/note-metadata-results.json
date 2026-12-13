@@ -1,0 +1,261 @@
+{
+  "fixtures": {
+    "deadline": "We need the slides on Tuesday, sorry, Thursday. Maya will check the figures before we share the draft.",
+    "bug": "Safari sign-in fails after the password reset link. The same link works in Firefox. Capture the network log and ask Priya to reproduce it.",
+    "errand": "The rear brake on the bike is rubbing. Pick up brake pads on Saturday and check whether the wheel is seated properly.",
+    "correction": "Book the hotel in Porto, actually Lisbon, for the conference. The hotel near the venue is walking distance.",
+    "meeting": "cleaned and just, you know, sit on them and it'll be it'll be great.\nAside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?\nYes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of\nYes.\ncompetitors and partners for every single stage.\nMhm.\nI thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh\nYes.\nsome of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.\nYeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?\nYeah. I think it was copy pasted. Each one of them has the same.\nYeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So\nI thought we\nThat may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.\nYeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.\nMm.\nSo we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?\nSo just pick the ones out of that list that apply to our stage.\nRight.",
+    "empty": "Yeah. Okay, um. Right, right. Thanks."
+  },
+  "runs": {
+    "smollm2:135m": {
+      "warmup": {
+        "metadata": {
+          "title": "Reschedule Dentist Appointment",
+          "tags": [
+            "dentist",
+            "appointments"
+          ]
+        },
+        "raw": "{\n  \"title\": \"Reschedule Dentist Appointment\",\n  \"tags\": [\"dentist\",\"appointments\"]\n}",
+        "wall_ms": 1477.0737920189276,
+        "load_ms": 1087.957333
+      },
+      "rows": [
+        {
+          "case": "deadline",
+          "metadata": {
+            "title": "Reschedule Dentist Appointment",
+            "tags": [
+              "dentist",
+              "appointments"
+            ]
+          },
+          "raw": "{\n  \"title\": \"Reschedule Dentist Appointment\",\n  \"tags\": [\"dentist\",\"appointments\"]\n}",
+          "wall_ms": 305.59358396567404,
+          "load_ms": 2.673125,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "bug",
+          "metadata": {
+            "title": "Safari sign-in fails after the password reset link.",
+            "tags": [
+              "Safari",
+              "password reset link"
+            ]
+          },
+          "raw": "{\n  \"title\": \"Safari sign-in fails after the password reset link.\",\n  \"tags\": [\"Safari\", \"password reset link\"]\n}",
+          "wall_ms": 285.3480419726111,
+          "load_ms": 0.961,
+          "checks": {
+            "format": false,
+            "title_subject": true,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "errand",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Rear Brake on Bike\",\n  \"tags\": [\"brake\",\"brakes\",\"brake pads\",\"brake pads\",\"wheel\",\"brake\",\"brakes\",\"brakes\",\"wheel\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"brakes\",\"bra",
+          "wall_ms": 745.4651249572635,
+          "load_ms": 5.267084,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "correction",
+          "metadata": {
+            "title": "Book the hotel in Porto, actually Lisbon, for the conference.",
+            "tags": [
+              "hotel",
+              "conference"
+            ]
+          },
+          "raw": "{\n  \"title\": \"Book the hotel in Porto, actually Lisbon, for the conference.\",\n  \"tags\": [\"hotel\",\"conference\"]\n}",
+          "wall_ms": 295.3637079917826,
+          "load_ms": 0.826958,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "meeting",
+          "metadata": {
+            "title": "Reschedule Dentist Appointment",
+            "tags": [
+              "dentist",
+              "appointments"
+            ]
+          },
+          "raw": "{\n  \"title\": \"Reschedule Dentist Appointment\",\n  \"tags\": [\"dentist\",\"appointments\"]\n}",
+          "wall_ms": 493.4142080019228,
+          "load_ms": 1.512958,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "empty",
+          "metadata": {
+            "title": "Reschedule Dentist Appointment",
+            "tags": [
+              "dentist",
+              "appointments"
+            ]
+          },
+          "raw": "{\n  \"title\": \"Reschedule Dentist Appointment\",\n  \"tags\": [\"dentist\",\"appointments\"]\n}",
+          "wall_ms": 241.99929099995643,
+          "load_ms": 0.925667,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        }
+      ]
+    },
+    "qwen2.5:0.5b": {
+      "warmup": {
+        "metadata": {
+          "title": "Warm-Up About Old Bicycle",
+          "tags": [
+            "bicycle",
+            "warm-up"
+          ]
+        },
+        "raw": "{\"title\":\"Warm-Up About Old Bicycle\",\"tags\":[\"bicycle\",\"warm-up\"]}",
+        "wall_ms": 1689.011542010121,
+        "load_ms": 1075.743584
+      },
+      "rows": [
+        {
+          "case": "deadline",
+          "metadata": {
+            "title": "Slide Update",
+            "tags": [
+              "slides",
+              "drafts",
+              "figures"
+            ]
+          },
+          "raw": "{\"title\":\"Slide Update\",\"tags\":[\"slides\",\"drafts\",\"figures\"]}",
+          "wall_ms": 197.68295797985047,
+          "load_ms": 1.588209,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "bug",
+          "metadata": {
+            "title": "Safari Sign-in Failure",
+            "tags": [
+              "safari",
+              "login",
+              "failure",
+              "network",
+              "reproduce"
+            ]
+          },
+          "raw": "{\"title\":\"Safari Sign-in Failure\",\"tags\":[\"safari\",\"login\",\"failure\",\"network\",\"reproduce\"]}",
+          "wall_ms": 308.4989999770187,
+          "load_ms": 1.174917,
+          "checks": {
+            "format": false,
+            "title_subject": true,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "errand",
+          "metadata": {
+            "title": "Repaired Bike Rear Brake",
+            "tags": [
+              "bike",
+              "brakes",
+              "repaired",
+              "seat"
+            ]
+          },
+          "raw": "{\"title\":\"Repaired Bike Rear Brake\",\"tags\":[\"bike\",\"brakes\",\"repaired\",\"seat\"]}",
+          "wall_ms": 281.0244580032304,
+          "load_ms": 1.187333,
+          "checks": {
+            "format": false,
+            "title_subject": true,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "correction",
+          "metadata": {
+            "title": "Book Hotel for Conference",
+            "tags": [
+              "hotel",
+              "conference",
+              "nearvenue"
+            ]
+          },
+          "raw": "{\"title\":\"Book Hotel for Conference\",\"tags\":[\"hotel\",\"conference\",\"nearvenue\"]}",
+          "wall_ms": 240.11549999704584,
+          "load_ms": 1.225667,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "meeting",
+          "metadata": {
+            "title": "Competitor Comparison for CD Configurator",
+            "tags": [
+              "CD",
+              "Configurator",
+              "Competitors"
+            ]
+          },
+          "raw": "{\"title\":\"Competitor Comparison for CD Configurator\",\"tags\":[\"CD\",\"Configurator\",\"Competitors\"]}",
+          "wall_ms": 986.055999994278,
+          "load_ms": 1.268375,
+          "checks": {
+            "format": false,
+            "title_subject": true,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "empty",
+          "metadata": {
+            "title": "Speaker's Response",
+            "tags": [
+              "none"
+            ]
+          },
+          "raw": "{\"title\":\"Speaker's Response\",\"tags\":[\"none\"]}",
+          "wall_ms": 194.3218329688534,
+          "load_ms": 1.360583,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        }
+      ]
+    }
+  }
+}

@@ -34,8 +34,8 @@ fn run() -> Result<()> {
 
     match args.first().map(String::as_str) {
         Some("index") => run_index(&args[1..], &save_folder, db),
-        Some("search") => run_search(&args[1..], &save_folder),
-        Some("context") => run_context(&args[1..], &save_folder),
+        Some("search") => run_search(&args[1..], &save_folder, db),
+        Some("context") => run_context(&args[1..], &save_folder, db),
         Some("find") => run_find(&args[1..], &save_folder, db),
         Some(other) => Err(anyhow!("unknown command `{other}`")),
         None => Err(anyhow!("missing command")),
@@ -124,12 +124,16 @@ fn run_index(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result<
     }
 }
 
-fn run_search(args: &[String], save_folder: &str) -> Result<()> {
+fn run_search(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result<()> {
     let mut args = args.to_vec();
     let query = take_query(&mut args)?;
     let options = parse_search_options(query, &mut args)?;
     let mut provider = provider(save_folder)?;
-    let results = search_index(save_folder, &mut provider, &options)?;
+    let history = db
+        .filter(|path| path.exists())
+        .map(|path| open_notes(Some(path)))
+        .transpose()?;
+    let results = search_index(history.as_deref(), save_folder, &mut provider, &options)?;
     for result in results {
         let timestamp = timestamp_label(result.start_ms, result.end_ms)
             .map(|ts| format!(" {ts}"))
@@ -138,11 +142,20 @@ fn run_search(args: &[String], save_folder: &str) -> Result<()> {
             "{:.3}\t{}{}\t{}\t{}",
             result.score.total, result.note_title, timestamp, result.note_id, result.snippet
         );
+        if let Some(speaker) = result.speaker {
+            println!("  Speaker: {speaker}");
+        }
+        if let Some(line) = result.context_before {
+            println!("  Before: {line}");
+        }
+        if let Some(line) = result.context_after {
+            println!("  After: {line}");
+        }
     }
     Ok(())
 }
 
-fn run_context(args: &[String], save_folder: &str) -> Result<()> {
+fn run_context(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result<()> {
     let mut args = args.to_vec();
     let query = take_option_value(&mut args, "--query")
         .or_else(|| take_option_value(&mut args, "-q"))
@@ -152,7 +165,17 @@ fn run_context(args: &[String], save_folder: &str) -> Result<()> {
         .ok_or_else(|| anyhow!("context requires --out <path>"))?;
     let options = parse_search_options(query, &mut args)?;
     let mut provider = provider(save_folder)?;
-    let results = export_context_pack(save_folder, &mut provider, &options, &PathBuf::from(&out))?;
+    let history = db
+        .filter(|path| path.exists())
+        .map(|path| open_notes(Some(path)))
+        .transpose()?;
+    let results = export_context_pack(
+        history.as_deref(),
+        save_folder,
+        &mut provider,
+        &options,
+        &PathBuf::from(&out),
+    )?;
     println!("wrote {out} with {} chunks", results.len());
     Ok(())
 }

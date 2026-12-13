@@ -1,0 +1,334 @@
+{
+  "compact": true,
+  "fixtures": {
+    "deadline": "We need the slides on Tuesday, sorry, Thursday. Maya will check the figures before we share the draft.",
+    "bug": "Safari sign-in fails after the password reset link. The same link works in Firefox. Capture the network log and ask Priya to reproduce it.",
+    "errand": "The rear brake on the bike is rubbing. Pick up brake pads on Saturday and check whether the wheel is seated properly.",
+    "correction": "Book the hotel in Porto, actually Lisbon, for the conference. The hotel near the venue is walking distance.",
+    "meeting": "cleaned and just, you know, sit on them and it'll be it'll be great.\nAside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?\nYes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of\nYes.\ncompetitors and partners for every single stage.\nMhm.\nI thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh\nYes.\nsome of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.\nYeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?\nYeah. I think it was copy pasted. Each one of them has the same.\nYeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So\nI thought we\nThat may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.\nYeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.\nMm.\nSo we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?\nSo just pick the ones out of that list that apply to our stage.\nRight.",
+    "empty": "Yeah. Okay, um. Right, right. Thanks.",
+    "deployment": "Roll back the checkout release after the payment step stopped loading. Leave the inventory deployment running.",
+    "gift": "Gift idea for Leena. She likes jasmine tea, so pick up a tin from the market.",
+    "reminder": "Send the invoice on Friday. Actually make that Monday, once the new purchase order is in."
+  },
+  "runs": {
+    "smollm2:135m": {
+      "warmup": {
+        "metadata": {
+          "title": "Reschedule Dentist Appointment",
+          "tags": [
+            "dentist",
+            "appointments"
+          ]
+        },
+        "raw": "{\n  \"title\": \"Reschedule Dentist Appointment\",\n  \"tags\": [\"dentist\",\"appointments\"]\n}",
+        "wall_ms": 297.29666700586677,
+        "load_ms": 1.939375
+      },
+      "rows": [
+        {
+          "case": "deadline",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"We need the slides on Tuesday, sorry, Thursday. Maya will check the figures before we share the draft.\",\n  \"tags\": [\n    \"we\",\n    \"need\",\n    \"slides\",\n    \"tuesday\",\n    \"thursday\",\n    \"Maya\",\n    \"check\",\n    \"figures\",\n    \"before\",\n    \"share\",\n    \"draft",
+          "wall_ms": 765.0474580004811,
+          "load_ms": 1.50275,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "bug",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Safari Sign-in Fails After Password Reset Link\",\n  \"tags\": [\n    \"Safari\",\n    \"Priya\",\n    \"capture_network_log\",\n    \"reproduce_link\",\n    \"email\",\n    \"email_address\",\n    \"email_confirmation\",\n    \"email_confirmation_link\",\n   ",
+          "wall_ms": 700.9074589586817,
+          "load_ms": 0.865209,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "errand",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Rear Brake on Bike\",\n  \"tags\": [\n    \"Rear Brake\",\n    \"Wheel\",\n    \"Rear Brake\",\n    \"Suspension\",\n    \"Wheel\",\n    \"Rear Brake\",\n    \"Suspension\",\n    \"Wheel\",\n    \"Rear Brake\",\n    \"Suspension\",",
+          "wall_ms": 687.6175419893116,
+          "load_ms": 1.0775,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "correction",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Book the hotel in Porto, actually Lisbon, for the conference.\",\n  \"tags\": [\n    \"conference\",\n    \"location\",\n    \"guest\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n   ",
+          "wall_ms": 716.3837499683723,
+          "load_ms": 1.332459,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "meeting",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Cleaning and Just, You Know, Sit on Them and It'll Be It'll Be Great.\",\n  \"tags\": [\n    \"project\",\n    \"person\",\n    \"item\",\n    \"final day\",\n    \"name\",\n    \"project\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",\n    \"name\",",
+          "wall_ms": 758.7644170271233,
+          "load_ms": 1.123666,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "empty",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Hello, welcome to the [Project Name]!\",\n  \"tags\": [\n    \"project\",\n    \"name\",\n    \"ender\",\n    \"ender_name\",\n    \"ender_tag\",\n    \"ender_label\",\n    \"ender_description\",\n    \"ender_description_label\",\n    \"ender_description_label_label\",\n    \"ender_ender",
+          "wall_ms": 720.0000840239227,
+          "load_ms": 1.253208,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "deployment",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Rollback checkout release after payment step stopped loading.\",\n  \"tags\": [\n    \"payment\",\n    \"inventory\",\n    \"inventory deployment\",\n    \"payment step\",\n    \"payment release\",\n    \"inventory\",\n    \"inventory deployment\",\n    \"payment\",\n    \"payment release\",\n    \"inventory\",\n    \"inventory deployment\",\n    \"payment step\",\n    \"payment",
+          "wall_ms": 698.9171670284122,
+          "load_ms": 1.186125,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "gift",
+          "metadata": {
+            "title": "Gift Idea for Leena",
+            "tags": [
+              "gift",
+              "leena",
+              "jasmine tea"
+            ]
+          },
+          "raw": "{\n  \"title\": \"Gift Idea for Leena\",\n  \"tags\": [\n    \"gift\",\n    \"leena\",\n    \"jasmine tea\",\n    \"market\",\n    \"pick up a tin\",\n    \"name\",\n    \"final day\"\n  ]\n}",
+          "wall_ms": 533.5949169821106,
+          "load_ms": 1.204791,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "reminder",
+          "metadata": null,
+          "raw": "{\n  \"title\": \"Send the invoice on Friday\",\n  \"tags\": [\n    \"send\",\n    \"invoice\",\n    \"Friday\",\n    \"new\",\n    \"order\",\n    \"Monday\",\n    \"new purchase order\",\n    \"new\",\n    \"new order\",\n    \"new purchase order\",\n    \"new\",\n    \"new order\",\n    \"new\",\n    \"new order",
+          "wall_ms": 721.0377080482431,
+          "load_ms": 1.029833,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        }
+      ]
+    },
+    "qwen2.5:0.5b": {
+      "warmup": {
+        "metadata": {
+          "title": "Warm-Up About Old Bicycle",
+          "tags": [
+            "bicycle",
+            "warm-up"
+          ]
+        },
+        "raw": "{\"title\":\"Warm-Up About Old Bicycle\",\"tags\":[\"bicycle\",\"warm-up\"]}",
+        "wall_ms": 496.98470800649375,
+        "load_ms": 2.681125
+      },
+      "rows": [
+        {
+          "case": "deadline",
+          "metadata": {
+            "title": "Slide preparation",
+            "tags": [
+              "slides",
+              "preparation",
+              "tuesday"
+            ]
+          },
+          "raw": "{ \"title\": \"Slide preparation\", \"tags\": [\"slides\", \"preparation\", \"Tuesday\", \"Thursday\", \"figures\", \"draft\"] }",
+          "wall_ms": 457.80524995643646,
+          "load_ms": 0.745166,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "bug",
+          "metadata": {
+            "title": "Safari sign-in failure",
+            "tags": [
+              "network",
+              "firefox",
+              "safari"
+            ]
+          },
+          "raw": "{ \"title\": \"Safari sign-in failure\", \"tags\": [\"network\", \"Firefox\", \"Safari\"] }",
+          "wall_ms": 382.2778749745339,
+          "load_ms": 1.227167,
+          "checks": {
+            "format": true,
+            "title_subject": true,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "errand",
+          "metadata": {
+            "title": "Bike Maintenance",
+            "tags": [
+              "brakes",
+              "bike",
+              "repaired"
+            ]
+          },
+          "raw": "{ \"title\": \"Bike Maintenance\", \"tags\": [\"brakes\", \"bike\", \"repaired\"] }",
+          "wall_ms": 371.1219580145553,
+          "load_ms": 1.356667,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "correction",
+          "metadata": {
+            "title": "Book hotel in Porto, Lisbon for conference",
+            "tags": [
+              "travel",
+              "hotel",
+              "conference"
+            ]
+          },
+          "raw": "{ \"title\": \"Book hotel in Porto, Lisbon for conference\", \"tags\": [\"travel\", \"hotel\", \"conference\", \"Lisbon\"]}",
+          "wall_ms": 469.69479200197384,
+          "load_ms": 1.067333,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "meeting",
+          "metadata": {
+            "title": "Competitor Comparison for CD Configurator",
+            "tags": [
+              "monitor",
+              "tier",
+              "competitor"
+            ]
+          },
+          "raw": "{\"title\": \"Competitor Comparison for CD Configurator\", \"tags\": [\"monitor\", \"tier\", \"competitor\", \"stage\"]}",
+          "wall_ms": 821.6038329992443,
+          "load_ms": 1.659208,
+          "checks": {
+            "format": true,
+            "title_subject": true,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "empty",
+          "metadata": {
+            "title": "Final Day",
+            "tags": [
+              "thank you",
+              "final",
+              "day"
+            ]
+          },
+          "raw": "{ \"title\": \"Final Day\", \"tags\": [\"Thank You\", \"Final\", \"Day\"]}",
+          "wall_ms": 386.13324996549636,
+          "load_ms": 1.310417,
+          "checks": {
+            "format": false,
+            "title_subject": false,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "deployment",
+          "metadata": {
+            "title": "checkout release rollback",
+            "tags": [
+              "payment",
+              "inventory",
+              "deployment"
+            ]
+          },
+          "raw": "{ \"title\": \"checkout release rollback\", \"tags\": [\"payment\", \"inventory\", \"deployment\"] }",
+          "wall_ms": 406.93866700166836,
+          "load_ms": 1.139291,
+          "checks": {
+            "format": true,
+            "title_subject": true,
+            "tag_subject": false
+          }
+        },
+        {
+          "case": "gift",
+          "metadata": {
+            "title": "Leena's Gift Idea",
+            "tags": [
+              "leena",
+              "market",
+              "jasmine tea"
+            ]
+          },
+          "raw": "{ \"title\": \"Leena's Gift Idea\", \"tags\": [\"Leena\", \"market\", \"jasmine tea\"]}",
+          "wall_ms": 486.0409999964759,
+          "load_ms": 2.193292,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        },
+        {
+          "case": "reminder",
+          "metadata": {
+            "title": "Invoice scheduling",
+            "tags": [
+              "purchase",
+              "invoice",
+              "schedule"
+            ]
+          },
+          "raw": "{ \"title\": \"Invoice scheduling\", \"tags\": [\"purchase\", \"invoice\", \"schedule\"] }",
+          "wall_ms": 419.88804197171703,
+          "load_ms": 1.243375,
+          "checks": {
+            "format": true,
+            "title_subject": false,
+            "tag_subject": true
+          }
+        }
+      ]
+    }
+  }
+}

@@ -33,6 +33,7 @@ dependencies = [
  "tauri-plugin-global-shortcut",
  "tauri-plugin-opener",
  "tempfile",
+ "tokenizers 0.22.2",
  "tokio",
  "tracing",
  "tracing-subscriber",

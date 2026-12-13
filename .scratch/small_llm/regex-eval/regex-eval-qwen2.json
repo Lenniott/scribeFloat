@@ -1,0 +1,3212 @@
+{
+  "model": "qwen2.5:0.5b",
+  "max_chars": 400,
+  "note": "Gold keeps fillers; strip_fillers / adjacent_then_fillers are curiosity arms. LLM arms ask for a deletion regex or literal span per \u2264400-char chunk.",
+  "chunk_stats": [
+    {
+      "index": 0,
+      "chars": 68,
+      "chunks": 1,
+      "chunk_lens": [
+        68
+      ]
+    },
+    {
+      "index": 1,
+      "chars": 460,
+      "chunks": 2,
+      "chunk_lens": [
+        297,
+        162
+      ]
+    },
+    {
+      "index": 2,
+      "chars": 547,
+      "chunks": 2,
+      "chunk_lens": [
+        340,
+        206
+      ]
+    },
+    {
+      "index": 3,
+      "chars": 4,
+      "chunks": 1,
+      "chunk_lens": [
+        4
+      ]
+    },
+    {
+      "index": 4,
+      "chars": 48,
+      "chunks": 1,
+      "chunk_lens": [
+        48
+      ]
+    },
+    {
+      "index": 5,
+      "chars": 4,
+      "chunks": 1,
+      "chunk_lens": [
+        4
+      ]
+    },
+    {
+      "index": 6,
+      "chars": 133,
+      "chunks": 1,
+      "chunk_lens": [
+        133
+      ]
+    },
+    {
+      "index": 7,
+      "chars": 4,
+      "chunks": 1,
+      "chunk_lens": [
+        4
+      ]
+    },
+    {
+      "index": 8,
+      "chars": 222,
+      "chunks": 1,
+      "chunk_lens": [
+        222
+      ]
+    },
+    {
+      "index": 9,
+      "chars": 279,
+      "chunks": 1,
+      "chunk_lens": [
+        279
+      ]
+    },
+    {
+      "index": 10,
+      "chars": 64,
+      "chunks": 1,
+      "chunk_lens": [
+        64
+      ]
+    },
+    {
+      "index": 11,
+      "chars": 98,
+      "chunks": 1,
+      "chunk_lens": [
+        98
+      ]
+    },
+    {
+      "index": 12,
+      "chars": 12,
+      "chunks": 1,
+      "chunk_lens": [
+        12
+      ]
+    },
+    {
+      "index": 13,
+      "chars": 234,
+      "chunks": 1,
+      "chunk_lens": [
+        234
+      ]
+    },
+    {
+      "index": 14,
+      "chars": 242,
+      "chunks": 1,
+      "chunk_lens": [
+        242
+      ]
+    },
+    {
+      "index": 15,
+      "chars": 3,
+      "chunks": 1,
+      "chunk_lens": [
+        3
+      ]
+    },
+    {
+      "index": 16,
+      "chars": 118,
+      "chunks": 1,
+      "chunk_lens": [
+        118
+      ]
+    },
+    {
+      "index": 17,
+      "chars": 63,
+      "chunks": 1,
+      "chunk_lens": [
+        63
+      ]
+    },
+    {
+      "index": 18,
+      "chars": 6,
+      "chunks": 1,
+      "chunk_lens": [
+        6
+      ]
+    },
+    {
+      "index": 19,
+      "chars": 145,
+      "chunks": 1,
+      "chunk_lens": [
+        145
+      ]
+    },
+    {
+      "index": 20,
+      "chars": 108,
+      "chunks": 1,
+      "chunk_lens": [
+        108
+      ]
+    },
+    {
+      "index": 21,
+      "chars": 103,
+      "chunks": 1,
+      "chunk_lens": [
+        103
+      ]
+    },
+    {
+      "index": 22,
+      "chars": 83,
+      "chunks": 1,
+      "chunk_lens": [
+        83
+      ]
+    },
+    {
+      "index": 23,
+      "chars": 27,
+      "chunks": 1,
+      "chunk_lens": [
+        27
+      ]
+    },
+    {
+      "index": 24,
+      "chars": 12,
+      "chunks": 1,
+      "chunk_lens": [
+        12
+      ]
+    },
+    {
+      "index": 25,
+      "chars": 19,
+      "chunks": 1,
+      "chunk_lens": [
+        19
+      ]
+    },
+    {
+      "index": 26,
+      "chars": 95,
+      "chunks": 1,
+      "chunk_lens": [
+        95
+      ]
+    },
+    {
+      "index": 27,
+      "chars": 31,
+      "chunks": 1,
+      "chunk_lens": [
+        31
+      ]
+    },
+    {
+      "index": 28,
+      "chars": 145,
+      "chunks": 1,
+      "chunk_lens": [
+        145
+      ]
+    },
+    {
+      "index": 29,
+      "chars": 121,
+      "chunks": 1,
+      "chunk_lens": [
+        121
+      ]
+    },
+    {
+      "index": 30,
+      "chars": 4,
+      "chunks": 1,
+      "chunk_lens": [
+        4
+      ]
+    },
+    {
+      "index": 31,
+      "chars": 11,
+      "chunks": 1,
+      "chunk_lens": [
+        11
+      ]
+    },
+    {
+      "index": 32,
+      "chars": 228,
+      "chunks": 1,
+      "chunk_lens": [
+        228
+      ]
+    },
+    {
+      "index": 33,
+      "chars": 5,
+      "chunks": 1,
+      "chunk_lens": [
+        5
+      ]
+    },
+    {
+      "index": 34,
+      "chars": 132,
+      "chunks": 1,
+      "chunk_lens": [
+        132
+      ]
+    },
+    {
+      "index": 35,
+      "chars": 20,
+      "chunks": 1,
+      "chunk_lens": [
+        20
+      ]
+    },
+    {
+      "index": 36,
+      "chars": 241,
+      "chunks": 1,
+      "chunk_lens": [
+        241
+      ]
+    }
+  ],
+  "arms": {
+    "llm_literal": {
+      "seconds": 19.867831040999988,
+      "chunk_calls": 39,
+      "errors": [
+        {
+          "method": "llm_literal",
+          "seconds": 0.6360589699999935,
+          "chunk": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+          "answer": {
+            "delete": "cleaned and just, you know, sit on them and it'll be it'll be great."
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be it'll be great."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.3130481659999873,
+          "chunk": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company.",
+          "answer": {
+            "delete": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+          },
+          "error": "too_many_words",
+          "output": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.8143453190000116,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "delete": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          },
+          "error": "too_many_words",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.221947297999975,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "delete": "I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.9046168069999965,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "delete": "for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.17298423899998738,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "delete": "competitors and partners"
+          },
+          "error": "too_large_fraction",
+          "output": "competitors and partners for every single stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.9553883219999761,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": {
+            "delete": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+          },
+          "error": "too_many_words",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6334669789999907,
+          "chunk": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": {
+            "delete": "I see competitors on that tab for a stage where they don't apply"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.5747383750000097,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": {
+            "delete": "Yeah. I think it was copy pasted. Each one of them has the same."
+          },
+          "error": "too_many_words",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6602845599999796,
+          "chunk": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": {
+            "delete": "ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.1963510509999935,
+          "chunk": "I thought we",
+          "answer": {
+            "delete": "I thought we"
+          },
+          "error": "emptied_chunk",
+          "output": "I thought we"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.0687067249999984,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "delete": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.2320912069999963,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": {
+            "delete": "We tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6454237840000019,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": {
+            "delete": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+          },
+          "error": "too_many_words",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.38506116299998894,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "delete": "So just pick the ones out of that list that apply to our stage."
+          },
+          "error": "too_many_words",
+          "output": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.7002132179999876,
+          "chunk": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "answer": {
+            "delete": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+          },
+          "error": "too_many_words",
+          "output": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.23184548000000404,
+          "chunk": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "answer": {
+            "delete": "Tier two and tier three"
+          },
+          "error": "literal_miss",
+          "output": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.3895610790000035,
+          "chunk": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "answer": {
+            "delete": "I think you asked me that before, right? Or someone asked me."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.25913555600001814,
+          "chunk": "I'm I'm just looking at it.",
+          "answer": {
+            "delete": "I'm I'm just looking at it."
+          },
+          "error": "emptied_chunk",
+          "output": "I'm I'm just looking at it."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.17235202999998478,
+          "chunk": "Brian asked.",
+          "answer": {
+            "delete": "Brian asked."
+          },
+          "error": "emptied_chunk",
+          "output": "Brian asked."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.24430074700001114,
+          "chunk": "Yeah. Yeah, we did.",
+          "answer": {
+            "delete": "Yeah. Yeah, we did."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah. Yeah, we did."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.4703831710000088,
+          "chunk": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "answer": {
+            "delete": "because the way without it, you're basically putting all the things that we're better at."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.2559730239999851,
+          "chunk": "Yeah, for sure, for sure. Yeah.",
+          "answer": {
+            "delete": "Yeah, for sure, for sure. Yeah."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah, for sure, for sure. Yeah."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.7579640340000253,
+          "chunk": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "answer": {
+            "delete": "When we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+          },
+          "error": "too_many_words",
+          "output": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.3197097959999837,
+          "chunk": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "answer": {
+            "delete": "It should be all through the lens of"
+          },
+          "error": "too_many_words",
+          "output": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.0687733709999918,
+          "chunk": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "answer": {
+            "delete": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+          },
+          "error": "too_many_words",
+          "output": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6116993320000006,
+          "chunk": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "answer": {
+            "delete": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+          },
+          "error": "too_many_words",
+          "output": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.2127582170000153,
+          "chunk": "They are. Yeah, it's",
+          "answer": {
+            "delete": "They are. Yeah, it's"
+          },
+          "error": "emptied_chunk",
+          "output": "They are. Yeah, it's"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.190630829000014,
+          "chunk": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,",
+          "answer": {
+            "delete": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform, "
+          },
+          "error": "too_many_words",
+          "output": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,"
+        }
+      ],
+      "llm_traces": [
+        {
+          "method": "llm_literal",
+          "seconds": 0.6360589699999935,
+          "chunk": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+          "answer": {
+            "delete": "cleaned and just, you know, sit on them and it'll be it'll be great."
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be it'll be great."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.3130481659999873,
+          "chunk": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company.",
+          "answer": {
+            "delete": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+          },
+          "error": "too_many_words",
+          "output": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.8143453190000116,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "delete": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          },
+          "error": "too_many_words",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.221947297999975,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "delete": "I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.9046168069999965,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "delete": "for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.12484858300001633,
+          "chunk": "Yes.",
+          "answer": {
+            "delete": "Yes."
+          },
+          "error": null,
+          "output": ""
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.17298423899998738,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "delete": "competitors and partners"
+          },
+          "error": "too_large_fraction",
+          "output": "competitors and partners for every single stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.14070313299998816,
+          "chunk": "Mhm.",
+          "answer": {
+            "delete": "Mhm."
+          },
+          "error": null,
+          "output": ""
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.2023036960000013,
+          "chunk": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
+          "answer": {
+            "delete": "I saw"
+          },
+          "error": null,
+          "output": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because uh"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.1253399310000134,
+          "chunk": "Yes.",
+          "answer": {
+            "delete": "Yes."
+          },
+          "error": null,
+          "output": ""
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.9553883219999761,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": {
+            "delete": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+          },
+          "error": "too_many_words",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6334669789999907,
+          "chunk": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": {
+            "delete": "I see competitors on that tab for a stage where they don't apply"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.5747383750000097,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": {
+            "delete": "Yeah. I think it was copy pasted. Each one of them has the same."
+          },
+          "error": "too_many_words",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6602845599999796,
+          "chunk": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": {
+            "delete": "ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.1963510509999935,
+          "chunk": "I thought we",
+          "answer": {
+            "delete": "I thought we"
+          },
+          "error": "emptied_chunk",
+          "output": "I thought we"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.0687067249999984,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "delete": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.2320912069999963,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": {
+            "delete": "We tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.1157393329999934,
+          "chunk": "Mm.",
+          "answer": {
+            "delete": "."
+          },
+          "error": null,
+          "output": "Mm"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6454237840000019,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": {
+            "delete": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+          },
+          "error": "too_many_words",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.38506116299998894,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "delete": "So just pick the ones out of that list that apply to our stage."
+          },
+          "error": "too_many_words",
+          "output": "So just pick the ones out of that list that apply to our stage."
+        }
+      ]
+    },
+    "llm_regex": {
+      "seconds": 59.15541792600001,
+      "chunk_calls": 39,
+      "errors": [
+        {
+          "method": "llm_regex",
+          "seconds": 0.8074144369999772,
+          "chunk": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+          "answer": {
+            "regex": "cleaned and just.*sit on them.*it'll be.*great.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be it'll be great."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0998588040000072,
+          "chunk": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.9910628250000002,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "regex": "(?i)I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?\","
+          },
+          "error": "no_match",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.0138527760000215,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "regex": ".*(?:accidental|stutters|restarts|mid-sentence corrections|keep|fillers|emphatic repeats|unfinished endings|all other words).*",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.4388407850000249,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "regex": ".*uh.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.9087726539999892,
+          "chunk": "Yes.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Yes."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.36105587899999136,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "regex": ".*and partners for every single stage.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "competitors and partners for every single stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.5144985679999934,
+          "chunk": "Mhm.",
+          "answer": {
+            "regex": "accidental stutters abandoned restarts mid-sentence corrections like um uh like you know I mean yeah mhm",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Mhm."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.116299858000019,
+          "chunk": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.3924481990000004,
+          "chunk": "Yes.",
+          "answer": {
+            "regex": "accidental.*stutters.*restarts.*mid-sentence corrections.*",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yes."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0887991510000177,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.101474371999984,
+          "chunk": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0214312199999824,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1305766600000027,
+          "chunk": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.009817364000014,
+          "chunk": "I thought we",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "I thought we"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.2420222949999982,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "regex": "(?i)that may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.6241502689999834,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0858107810000206,
+          "chunk": "Mm.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Mm."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1901497620000043,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.6597797319999756,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "regex": "accidental stutters|abandoned restarts|mid-sentence corrections the speaker replaced",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.995746980000007,
+          "chunk": "Right.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Right."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0714616790000093,
+          "chunk": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.016624898999993,
+          "chunk": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.031886377999996,
+          "chunk": "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.233565408000004,
+          "chunk": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "answer": {
+            "regex": "\\bI\\b\\s+think\\s+you\\s+asked\\s+me\\s+that\\s+before\\s+or\\s+someone\\s+asked\\s+me\\s+that\\s+before\\s+\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.32838697900001534,
+          "chunk": "I'm I'm just looking at it.",
+          "answer": {
+            "regex": "I'm I'm just looking at it.",
+            "flags": "i"
+          },
+          "error": "emptied_chunk",
+          "output": "I'm I'm just looking at it."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.9559938719999934,
+          "chunk": "Brian asked.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Brian asked."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.1287441620000038,
+          "chunk": "Yeah. Yeah, we did.",
+          "answer": {
+            "regex": ".*\\baccidental\\b\\bstutters\\b\\babandoned\\b\\brestarts\\b\\bmid-sentence\\b\\bcorrect\\b\\bthe\\bspeaker\\b\\breplaced\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yeah. Yeah, we did."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.113051750000011,
+          "chunk": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.137539228999998,
+          "chunk": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.6663415989999919,
+          "chunk": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "answer": {
+            "regex": "(?i)not none of them should be GitLab only, right? It should be all through the lens of",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.9325483430000077,
+          "chunk": "Yes.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Yes."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1125526840000077,
+          "chunk": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0072742250000033,
+          "chunk": "Yeah.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1177621850000037,
+          "chunk": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.7125853699999993,
+          "chunk": "They are. Yeah, it's",
+          "answer": {
+            "regex": "(?i)\\b(accidental|stutters|restarts|mid-sentence corrections|fillers|emphatic repeats|unfinished endings)\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "They are. Yeah, it's"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.180424504000001,
+          "chunk": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,"
+        }
+      ],
+      "llm_traces": [
+        {
+          "method": "llm_regex",
+          "seconds": 0.8074144369999772,
+          "chunk": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+          "answer": {
+            "regex": "cleaned and just.*sit on them.*it'll be.*great.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be it'll be great."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.9910628250000002,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "regex": "(?i)I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?\","
+          },
+          "error": "no_match",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.0138527760000215,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "regex": ".*(?:accidental|stutters|restarts|mid-sentence corrections|keep|fillers|emphatic repeats|unfinished endings|all other words).*",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.4388407850000249,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "regex": ".*uh.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.36105587899999136,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "regex": ".*and partners for every single stage.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "competitors and partners for every single stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.5144985679999934,
+          "chunk": "Mhm.",
+          "answer": {
+            "regex": "accidental stutters abandoned restarts mid-sentence corrections like um uh like you know I mean yeah mhm",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Mhm."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.3924481990000004,
+          "chunk": "Yes.",
+          "answer": {
+            "regex": "accidental.*stutters.*restarts.*mid-sentence corrections.*",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yes."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.2420222949999982,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "regex": "(?i)that may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.6597797319999756,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "regex": "accidental stutters|abandoned restarts|mid-sentence corrections the speaker replaced",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.233565408000004,
+          "chunk": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "answer": {
+            "regex": "\\bI\\b\\s+think\\s+you\\s+asked\\s+me\\s+that\\s+before\\s+or\\s+someone\\s+asked\\s+me\\s+that\\s+before\\s+\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.32838697900001534,
+          "chunk": "I'm I'm just looking at it.",
+          "answer": {
+            "regex": "I'm I'm just looking at it.",
+            "flags": "i"
+          },
+          "error": "emptied_chunk",
+          "output": "I'm I'm just looking at it."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.1287441620000038,
+          "chunk": "Yeah. Yeah, we did.",
+          "answer": {
+            "regex": ".*\\baccidental\\b\\bstutters\\b\\babandoned\\b\\brestarts\\b\\bmid-sentence\\b\\bcorrect\\b\\bthe\\bspeaker\\b\\breplaced\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yeah. Yeah, we did."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.31530532700000435,
+          "chunk": "Yeah, for sure, for sure. Yeah.",
+          "answer": {
+            "regex": "\\b\\w+\\b",
+            "flags": "i"
+          },
+          "error": null,
+          "output": ", for sure, for sure. Yeah."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.6663415989999919,
+          "chunk": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "answer": {
+            "regex": "(?i)not none of them should be GitLab only, right? It should be all through the lens of",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.2980420709999976,
+          "chunk": "Yeah. Yeah.",
+          "answer": {
+            "regex": "\\b\\w+\\b",
+            "flags": "i"
+          },
+          "error": null,
+          "output": ". Yeah."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.7125853699999993,
+          "chunk": "They are. Yeah, it's",
+          "answer": {
+            "regex": "(?i)\\b(accidental|stutters|restarts|mid-sentence corrections|fillers|emphatic repeats|unfinished endings)\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "They are. Yeah, it's"
+        }
+      ]
+    },
+    "rule_then_literal": {
+      "seconds": 17.2628244,
+      "chunk_calls": 39,
+      "errors": [
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.40100942800000894,
+          "chunk": "cleaned and just, you know, sit on them and it'll be great.",
+          "answer": {
+            "delete": "cleaned and just, you know, sit on them and it'll be great."
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be great.",
+          "after_rule": "cleaned and just, you know, sit on them and it'll be great."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.809158258999986,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "delete": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          },
+          "error": "too_many_words",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "after_rule": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.0464293180000084,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "delete": "I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "after_rule": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.8858492909999995,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "delete": "for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "after_rule": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.19176751300000205,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "delete": "competitors and partners"
+          },
+          "error": "too_large_fraction",
+          "output": "competitors and partners for every single stage.",
+          "after_rule": "competitors and partners for every single stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4207676030000016,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": {
+            "delete": "you have compared with the five competitors already listed over there"
+          },
+          "error": "too_many_words",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "after_rule": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.5412612500000193,
+          "chunk": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": {
+            "delete": "I see competitors on that tab for a stage where they don't apply."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "after_rule": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4450467150000179,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": {
+            "delete": "Yeah. I think it was copy pasted. Each one of them has the same."
+          },
+          "error": "too_many_words",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "after_rule": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6248122570000021,
+          "chunk": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": {
+            "delete": "Yeah, so each sheet uh, ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "after_rule": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.1417377159999944,
+          "chunk": "I thought we",
+          "answer": {
+            "delete": "I thought we"
+          },
+          "error": "emptied_chunk",
+          "output": "I thought we",
+          "after_rule": "I thought we"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.9444382290000135,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "delete": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "after_rule": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.0439449309999986,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": {
+            "delete": "We tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "after_rule": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6287480120000168,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": {
+            "delete": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+          },
+          "error": "too_many_words",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "after_rule": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.3871144969999989,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "delete": "So just pick the ones out of that list that apply to our stage."
+          },
+          "error": "too_many_words",
+          "output": "So just pick the ones out of that list that apply to our stage.",
+          "after_rule": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6967846529999804,
+          "chunk": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "answer": {
+            "delete": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+          },
+          "error": "too_many_words",
+          "output": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "after_rule": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.5627007659999776,
+          "chunk": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "answer": {
+            "delete": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "after_rule": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.32434050899999534,
+          "chunk": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "answer": {
+            "delete": "I think you asked me that before, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "after_rule": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.20896824299998684,
+          "chunk": "I'm just looking at it.",
+          "answer": {
+            "delete": "I'm just looking at it."
+          },
+          "error": "emptied_chunk",
+          "output": "I'm just looking at it.",
+          "after_rule": "I'm just looking at it."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.14362760199998093,
+          "chunk": "Brian asked.",
+          "answer": {
+            "delete": "Brian asked."
+          },
+          "error": "emptied_chunk",
+          "output": "Brian asked.",
+          "after_rule": "Brian asked."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.2379588200000171,
+          "chunk": "Yeah. Yeah, we did.",
+          "answer": {
+            "delete": "Yeah. Yeah, we did."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah. Yeah, we did.",
+          "after_rule": "Yeah. Yeah, we did."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4983576390000053,
+          "chunk": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "answer": {
+            "delete": "because the way without it, you're basically putting all the things that we're better at."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "after_rule": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.27215011399999867,
+          "chunk": "Yeah, for sure, for sure. Yeah.",
+          "answer": {
+            "delete": "Yeah, for sure, for sure. Yeah."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah, for sure, for sure. Yeah.",
+          "after_rule": "Yeah, for sure, for sure. Yeah."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4321507279999821,
+          "chunk": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "answer": {
+            "delete": "We picked some features like GitLab, but not all of them."
+          },
+          "error": "too_many_words",
+          "output": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "after_rule": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.3364735159999839,
+          "chunk": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "answer": {
+            "delete": "It should be all through the lens of"
+          },
+          "error": "too_many_words",
+          "output": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "after_rule": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.1767047190000142,
+          "chunk": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "answer": {
+            "delete": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+          },
+          "error": "too_many_words",
+          "output": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "after_rule": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6373694840000041,
+          "chunk": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "answer": {
+            "delete": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+          },
+          "error": "too_many_words",
+          "output": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "after_rule": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.15051737099997808,
+          "chunk": "They are. Yeah, it's",
+          "answer": {
+            "delete": "It's"
+          },
+          "error": "literal_miss",
+          "output": "They are. Yeah, it's",
+          "after_rule": "They are. Yeah, it's"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.1953052169999978,
+          "chunk": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform,",
+          "answer": {
+            "delete": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform, "
+          },
+          "error": "too_many_words",
+          "output": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform,",
+          "after_rule": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform,"
+        }
+      ],
+      "llm_traces": [
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.40100942800000894,
+          "chunk": "cleaned and just, you know, sit on them and it'll be great.",
+          "answer": {
+            "delete": "cleaned and just, you know, sit on them and it'll be great."
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be great.",
+          "after_rule": "cleaned and just, you know, sit on them and it'll be great."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.34985660099999905,
+          "chunk": "aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company.",
+          "answer": {
+            "delete": "aside from the goofy name"
+          },
+          "error": null,
+          "output": ", I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company.",
+          "after_rule": "aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.809158258999986,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "delete": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          },
+          "error": "too_many_words",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "after_rule": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.0464293180000084,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "delete": "I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "after_rule": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.8858492909999995,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "delete": "for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "after_rule": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.13524616000000833,
+          "chunk": "Yes.",
+          "answer": {
+            "delete": "Yes."
+          },
+          "error": null,
+          "output": "",
+          "after_rule": "Yes."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.19176751300000205,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "delete": "competitors and partners"
+          },
+          "error": "too_large_fraction",
+          "output": "competitors and partners for every single stage.",
+          "after_rule": "competitors and partners for every single stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.15092070899999044,
+          "chunk": "Mhm.",
+          "answer": {
+            "delete": "Mhm."
+          },
+          "error": null,
+          "output": "",
+          "after_rule": "Mhm."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.20021207199999935,
+          "chunk": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh",
+          "answer": {
+            "delete": "I saw"
+          },
+          "error": null,
+          "output": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because uh",
+          "after_rule": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.13256364800000142,
+          "chunk": "Yes.",
+          "answer": {
+            "delete": "Yes."
+          },
+          "error": null,
+          "output": "",
+          "after_rule": "Yes."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4207676030000016,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": {
+            "delete": "you have compared with the five competitors already listed over there"
+          },
+          "error": "too_many_words",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "after_rule": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.5412612500000193,
+          "chunk": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": {
+            "delete": "I see competitors on that tab for a stage where they don't apply."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "after_rule": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4450467150000179,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": {
+            "delete": "Yeah. I think it was copy pasted. Each one of them has the same."
+          },
+          "error": "too_many_words",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "after_rule": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6248122570000021,
+          "chunk": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": {
+            "delete": "Yeah, so each sheet uh, ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "after_rule": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.1417377159999944,
+          "chunk": "I thought we",
+          "answer": {
+            "delete": "I thought we"
+          },
+          "error": "emptied_chunk",
+          "output": "I thought we",
+          "after_rule": "I thought we"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.9444382290000135,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "delete": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "after_rule": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.0439449309999986,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": {
+            "delete": "We tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "after_rule": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.11578794600001174,
+          "chunk": "Mm.",
+          "answer": {
+            "delete": "."
+          },
+          "error": null,
+          "output": "Mm",
+          "after_rule": "Mm."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6287480120000168,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": {
+            "delete": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+          },
+          "error": "too_many_words",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "after_rule": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.3871144969999989,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "delete": "So just pick the ones out of that list that apply to our stage."
+          },
+          "error": "too_many_words",
+          "output": "So just pick the ones out of that list that apply to our stage.",
+          "after_rule": "So just pick the ones out of that list that apply to our stage."
+        }
+      ]
+    }
+  },
+  "summaries": [
+    {
+      "method": "llm_literal",
+      "seconds": 19.868,
+      "chunk_calls": 39,
+      "gates": [],
+      "repairs_made": {
+        "passed": 0,
+        "of": 22
+      },
+      "content_kept": {
+        "passed": 53,
+        "of": 61
+      },
+      "errors": [
+        {
+          "method": "llm_literal",
+          "seconds": 0.6360589699999935,
+          "chunk": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+          "answer": {
+            "delete": "cleaned and just, you know, sit on them and it'll be it'll be great."
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be it'll be great."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.3130481659999873,
+          "chunk": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company.",
+          "answer": {
+            "delete": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+          },
+          "error": "too_many_words",
+          "output": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.8143453190000116,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "delete": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          },
+          "error": "too_many_words",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.221947297999975,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "delete": "I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.9046168069999965,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "delete": "for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.17298423899998738,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "delete": "competitors and partners"
+          },
+          "error": "too_large_fraction",
+          "output": "competitors and partners for every single stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.9553883219999761,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": {
+            "delete": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+          },
+          "error": "too_many_words",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6334669789999907,
+          "chunk": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": {
+            "delete": "I see competitors on that tab for a stage where they don't apply"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.5747383750000097,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": {
+            "delete": "Yeah. I think it was copy pasted. Each one of them has the same."
+          },
+          "error": "too_many_words",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6602845599999796,
+          "chunk": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": {
+            "delete": "ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.1963510509999935,
+          "chunk": "I thought we",
+          "answer": {
+            "delete": "I thought we"
+          },
+          "error": "emptied_chunk",
+          "output": "I thought we"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.0687067249999984,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "delete": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.2320912069999963,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": {
+            "delete": "We tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6454237840000019,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": {
+            "delete": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+          },
+          "error": "too_many_words",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.38506116299998894,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "delete": "So just pick the ones out of that list that apply to our stage."
+          },
+          "error": "too_many_words",
+          "output": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.7002132179999876,
+          "chunk": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "answer": {
+            "delete": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+          },
+          "error": "too_many_words",
+          "output": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.23184548000000404,
+          "chunk": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "answer": {
+            "delete": "Tier two and tier three"
+          },
+          "error": "literal_miss",
+          "output": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.3895610790000035,
+          "chunk": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "answer": {
+            "delete": "I think you asked me that before, right? Or someone asked me."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.25913555600001814,
+          "chunk": "I'm I'm just looking at it.",
+          "answer": {
+            "delete": "I'm I'm just looking at it."
+          },
+          "error": "emptied_chunk",
+          "output": "I'm I'm just looking at it."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.17235202999998478,
+          "chunk": "Brian asked.",
+          "answer": {
+            "delete": "Brian asked."
+          },
+          "error": "emptied_chunk",
+          "output": "Brian asked."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.24430074700001114,
+          "chunk": "Yeah. Yeah, we did.",
+          "answer": {
+            "delete": "Yeah. Yeah, we did."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah. Yeah, we did."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.4703831710000088,
+          "chunk": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "answer": {
+            "delete": "because the way without it, you're basically putting all the things that we're better at."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.2559730239999851,
+          "chunk": "Yeah, for sure, for sure. Yeah.",
+          "answer": {
+            "delete": "Yeah, for sure, for sure. Yeah."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah, for sure, for sure. Yeah."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.7579640340000253,
+          "chunk": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "answer": {
+            "delete": "When we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+          },
+          "error": "too_many_words",
+          "output": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.3197097959999837,
+          "chunk": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "answer": {
+            "delete": "It should be all through the lens of"
+          },
+          "error": "too_many_words",
+          "output": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.0687733709999918,
+          "chunk": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "answer": {
+            "delete": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+          },
+          "error": "too_many_words",
+          "output": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.6116993320000006,
+          "chunk": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "answer": {
+            "delete": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+          },
+          "error": "too_many_words",
+          "output": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 0.2127582170000153,
+          "chunk": "They are. Yeah, it's",
+          "answer": {
+            "delete": "They are. Yeah, it's"
+          },
+          "error": "emptied_chunk",
+          "output": "They are. Yeah, it's"
+        },
+        {
+          "method": "llm_literal",
+          "seconds": 1.190630829000014,
+          "chunk": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,",
+          "answer": {
+            "delete": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform, "
+          },
+          "error": "too_many_words",
+          "output": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,"
+        }
+      ],
+      "sample_edits": [
+        {
+          "index": 3,
+          "before": "Yes.",
+          "after": ""
+        },
+        {
+          "index": 5,
+          "before": "Mhm.",
+          "after": ""
+        },
+        {
+          "index": 6,
+          "before": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
+          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because uh"
+        },
+        {
+          "index": 7,
+          "before": "Yes.",
+          "after": ""
+        },
+        {
+          "index": 18,
+          "before": "Right.",
+          "after": "."
+        },
+        {
+          "index": 21,
+          "before": "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here.",
+          "after": "Okay. And do we need to add a line item for GitLab as well? Because I"
+        },
+        {
+          "index": 30,
+          "before": "Yes.",
+          "after": ""
+        },
+        {
+          "index": 31,
+          "before": "Yeah. Yeah.",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "method": "llm_regex",
+      "seconds": 59.155,
+      "chunk_calls": 39,
+      "gates": [],
+      "repairs_made": {
+        "passed": 0,
+        "of": 22
+      },
+      "content_kept": {
+        "passed": 59,
+        "of": 61
+      },
+      "errors": [
+        {
+          "method": "llm_regex",
+          "seconds": 0.8074144369999772,
+          "chunk": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+          "answer": {
+            "regex": "cleaned and just.*sit on them.*it'll be.*great.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be it'll be great."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0998588040000072,
+          "chunk": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.9910628250000002,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "regex": "(?i)I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?\","
+          },
+          "error": "no_match",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.0138527760000215,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "regex": ".*(?:accidental|stutters|restarts|mid-sentence corrections|keep|fillers|emphatic repeats|unfinished endings|all other words).*",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.4388407850000249,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "regex": ".*uh.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.9087726539999892,
+          "chunk": "Yes.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Yes."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.36105587899999136,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "regex": ".*and partners for every single stage.*",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "competitors and partners for every single stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.5144985679999934,
+          "chunk": "Mhm.",
+          "answer": {
+            "regex": "accidental stutters abandoned restarts mid-sentence corrections like um uh like you know I mean yeah mhm",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Mhm."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.116299858000019,
+          "chunk": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.3924481990000004,
+          "chunk": "Yes.",
+          "answer": {
+            "regex": "accidental.*stutters.*restarts.*mid-sentence corrections.*",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yes."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0887991510000177,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.101474371999984,
+          "chunk": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0214312199999824,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1305766600000027,
+          "chunk": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.009817364000014,
+          "chunk": "I thought we",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "I thought we"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.2420222949999982,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "regex": "(?i)that may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+            "flags": "i"
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.6241502689999834,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0858107810000206,
+          "chunk": "Mm.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Mm."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1901497620000043,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.6597797319999756,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "regex": "accidental stutters|abandoned restarts|mid-sentence corrections the speaker replaced",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.995746980000007,
+          "chunk": "Right.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Right."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0714616790000093,
+          "chunk": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.016624898999993,
+          "chunk": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.031886377999996,
+          "chunk": "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.233565408000004,
+          "chunk": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "answer": {
+            "regex": "\\bI\\b\\s+think\\s+you\\s+asked\\s+me\\s+that\\s+before\\s+or\\s+someone\\s+asked\\s+me\\s+that\\s+before\\s+\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.32838697900001534,
+          "chunk": "I'm I'm just looking at it.",
+          "answer": {
+            "regex": "I'm I'm just looking at it.",
+            "flags": "i"
+          },
+          "error": "emptied_chunk",
+          "output": "I'm I'm just looking at it."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.9559938719999934,
+          "chunk": "Brian asked.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Brian asked."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.1287441620000038,
+          "chunk": "Yeah. Yeah, we did.",
+          "answer": {
+            "regex": ".*\\baccidental\\b\\bstutters\\b\\babandoned\\b\\brestarts\\b\\bmid-sentence\\b\\bcorrect\\b\\bthe\\bspeaker\\b\\breplaced\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Yeah. Yeah, we did."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.113051750000011,
+          "chunk": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.137539228999998,
+          "chunk": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.6663415989999919,
+          "chunk": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "answer": {
+            "regex": "(?i)not none of them should be GitLab only, right? It should be all through the lens of",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 1.9325483430000077,
+          "chunk": "Yes.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Yes."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1125526840000077,
+          "chunk": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.0072742250000033,
+          "chunk": "Yeah.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 2 column 12 (char 13)",
+          "output": "Yeah."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.1177621850000037,
+          "chunk": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 0.7125853699999993,
+          "chunk": "They are. Yeah, it's",
+          "answer": {
+            "regex": "(?i)\\b(accidental|stutters|restarts|mid-sentence corrections|fillers|emphatic repeats|unfinished endings)\\b",
+            "flags": "i"
+          },
+          "error": "no_match",
+          "output": "They are. Yeah, it's"
+        },
+        {
+          "method": "llm_regex",
+          "seconds": 2.180424504000001,
+          "chunk": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,",
+          "answer": null,
+          "error": "llm_error:Unterminated string starting at: line 1 column 10 (char 9)",
+          "output": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,"
+        }
+      ],
+      "sample_edits": [
+        {
+          "index": 27,
+          "before": "Yeah, for sure, for sure. Yeah.",
+          "after": ", for sure, for sure. Yeah."
+        },
+        {
+          "index": 31,
+          "before": "Yeah. Yeah.",
+          "after": ". Yeah."
+        }
+      ]
+    },
+    {
+      "method": "rule_then_literal",
+      "seconds": 17.263,
+      "chunk_calls": 39,
+      "gates": [],
+      "repairs_made": {
+        "passed": 6,
+        "of": 22
+      },
+      "content_kept": {
+        "passed": 52,
+        "of": 61
+      },
+      "errors": [
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.40100942800000894,
+          "chunk": "cleaned and just, you know, sit on them and it'll be great.",
+          "answer": {
+            "delete": "cleaned and just, you know, sit on them and it'll be great."
+          },
+          "error": "too_many_words",
+          "output": "cleaned and just, you know, sit on them and it'll be great.",
+          "after_rule": "cleaned and just, you know, sit on them and it'll be great."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.809158258999986,
+          "chunk": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "answer": {
+            "delete": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          },
+          "error": "too_many_words",
+          "output": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "after_rule": "I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.0464293180000084,
+          "chunk": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "answer": {
+            "delete": "I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?",
+          "after_rule": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.8858492909999995,
+          "chunk": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "answer": {
+            "delete": "for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          },
+          "error": "too_many_words",
+          "output": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "after_rule": "So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.19176751300000205,
+          "chunk": "competitors and partners for every single stage.",
+          "answer": {
+            "delete": "competitors and partners"
+          },
+          "error": "too_large_fraction",
+          "output": "competitors and partners for every single stage.",
+          "after_rule": "competitors and partners for every single stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4207676030000016,
+          "chunk": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "answer": {
+            "delete": "you have compared with the five competitors already listed over there"
+          },
+          "error": "too_many_words",
+          "output": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "after_rule": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.5412612500000193,
+          "chunk": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "answer": {
+            "delete": "I see competitors on that tab for a stage where they don't apply."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "after_rule": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4450467150000179,
+          "chunk": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "answer": {
+            "delete": "Yeah. I think it was copy pasted. Each one of them has the same."
+          },
+          "error": "too_many_words",
+          "output": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "after_rule": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6248122570000021,
+          "chunk": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "answer": {
+            "delete": "Yeah, so each sheet uh, ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "after_rule": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.1417377159999944,
+          "chunk": "I thought we",
+          "answer": {
+            "delete": "I thought we"
+          },
+          "error": "emptied_chunk",
+          "output": "I thought we",
+          "after_rule": "I thought we"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.9444382290000135,
+          "chunk": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "answer": {
+            "delete": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+          },
+          "error": "too_many_words",
+          "output": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage.",
+          "after_rule": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.0439449309999986,
+          "chunk": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "answer": {
+            "delete": "We tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+          "after_rule": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6287480120000168,
+          "chunk": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "answer": {
+            "delete": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+          },
+          "error": "too_many_words",
+          "output": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?",
+          "after_rule": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.3871144969999989,
+          "chunk": "So just pick the ones out of that list that apply to our stage.",
+          "answer": {
+            "delete": "So just pick the ones out of that list that apply to our stage."
+          },
+          "error": "too_many_words",
+          "output": "So just pick the ones out of that list that apply to our stage.",
+          "after_rule": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6967846529999804,
+          "chunk": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "answer": {
+            "delete": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+          },
+          "error": "too_many_words",
+          "output": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
+          "after_rule": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.5627007659999776,
+          "chunk": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "answer": {
+            "delete": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+          "after_rule": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.32434050899999534,
+          "chunk": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "answer": {
+            "delete": "I think you asked me that before, right?"
+          },
+          "error": "too_many_words",
+          "output": "Yeah, we should add a I think you asked me that before, right? Or someone asked me.",
+          "after_rule": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.20896824299998684,
+          "chunk": "I'm just looking at it.",
+          "answer": {
+            "delete": "I'm just looking at it."
+          },
+          "error": "emptied_chunk",
+          "output": "I'm just looking at it.",
+          "after_rule": "I'm just looking at it."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.14362760199998093,
+          "chunk": "Brian asked.",
+          "answer": {
+            "delete": "Brian asked."
+          },
+          "error": "emptied_chunk",
+          "output": "Brian asked.",
+          "after_rule": "Brian asked."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.2379588200000171,
+          "chunk": "Yeah. Yeah, we did.",
+          "answer": {
+            "delete": "Yeah. Yeah, we did."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah. Yeah, we did.",
+          "after_rule": "Yeah. Yeah, we did."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4983576390000053,
+          "chunk": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "answer": {
+            "delete": "because the way without it, you're basically putting all the things that we're better at."
+          },
+          "error": "too_many_words",
+          "output": "Yeah, because the way without it, you're basically putting all the things that we're better at.",
+          "after_rule": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.27215011399999867,
+          "chunk": "Yeah, for sure, for sure. Yeah.",
+          "answer": {
+            "delete": "Yeah, for sure, for sure. Yeah."
+          },
+          "error": "emptied_chunk",
+          "output": "Yeah, for sure, for sure. Yeah.",
+          "after_rule": "Yeah, for sure, for sure. Yeah."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.4321507279999821,
+          "chunk": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "answer": {
+            "delete": "We picked some features like GitLab, but not all of them."
+          },
+          "error": "too_many_words",
+          "output": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have.",
+          "after_rule": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.3364735159999839,
+          "chunk": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "answer": {
+            "delete": "It should be all through the lens of"
+          },
+          "error": "too_many_words",
+          "output": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of",
+          "after_rule": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.1767047190000142,
+          "chunk": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "answer": {
+            "delete": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+          },
+          "error": "too_many_words",
+          "output": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only.",
+          "after_rule": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.6373694840000041,
+          "chunk": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "answer": {
+            "delete": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+          },
+          "error": "too_many_words",
+          "output": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+          "after_rule": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 0.15051737099997808,
+          "chunk": "They are. Yeah, it's",
+          "answer": {
+            "delete": "It's"
+          },
+          "error": "literal_miss",
+          "output": "They are. Yeah, it's",
+          "after_rule": "They are. Yeah, it's"
+        },
+        {
+          "method": "rule_then_literal",
+          "seconds": 1.1953052169999978,
+          "chunk": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform,",
+          "answer": {
+            "delete": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform, "
+          },
+          "error": "too_many_words",
+          "output": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform,",
+          "after_rule": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform,"
+        }
+      ],
+      "sample_edits": [
+        {
+          "index": 0,
+          "before": "cleaned and just, you know, sit on them and it'll be it'll be great.",
+          "after": "cleaned and just, you know, sit on them and it'll be great."
+        },
+        {
+          "index": 1,
+          "before": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+          "after": ", I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "index": 3,
+          "before": "Yes.",
+          "after": ""
+        },
+        {
+          "index": 5,
+          "before": "Mhm.",
+          "after": ""
+        },
+        {
+          "index": 6,
+          "before": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
+          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because uh"
+        },
+        {
+          "index": 7,
+          "before": "Yes.",
+          "after": ""
+        },
+        {
+          "index": 9,
+          "before": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+          "after": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "index": 11,
+          "before": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+          "after": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        }
+      ]
+    }
+  ],
+  "best_scoreable": {
+    "method": "llm_literal",
+    "doc": {
+      "turns": [
+        {
+          "index": 0,
+          "speaker": "0",
+          "start_ms": 0,
+          "end_ms": 4000,
+          "text": "cleaned and just, you know, sit on them and it'll be it'll be great."
+        },
+        {
+          "index": 1,
+          "speaker": "1",
+          "start_ms": 4000,
+          "end_ms": 32000,
+          "text": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+        },
+        {
+          "index": 2,
+          "speaker": "2",
+          "start_ms": 32000,
+          "end_ms": 73000,
+          "text": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "index": 3,
+          "speaker": "3",
+          "start_ms": 69000,
+          "end_ms": 69000,
+          "text": ""
+        },
+        {
+          "index": 4,
+          "speaker": "2",
+          "start_ms": 74000,
+          "end_ms": 77000,
+          "text": "competitors and partners for every single stage."
+        },
+        {
+          "index": 5,
+          "speaker": "3",
+          "start_ms": 77000,
+          "end_ms": 78000,
+          "text": ""
+        },
+        {
+          "index": 6,
+          "speaker": "2",
+          "start_ms": 78000,
+          "end_ms": 87000,
+          "text": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because uh"
+        },
+        {
+          "index": 7,
+          "speaker": "3",
+          "start_ms": 87000,
+          "end_ms": 88000,
+          "text": ""
+        },
+        {
+          "index": 8,
+          "speaker": "2",
+          "start_ms": 88000,
+          "end_ms": 102000,
+          "text": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+        },
+        {
+          "index": 9,
+          "speaker": "3",
+          "start_ms": 102000,
+          "end_ms": 116000,
+          "text": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+        },
+        {
+          "index": 10,
+          "speaker": "0",
+          "start_ms": 117000,
+          "end_ms": 121000,
+          "text": "Yeah. I think it was copy pasted. Each one of them has the same."
+        },
+        {
+          "index": 11,
+          "speaker": "2",
+          "start_ms": 121000,
+          "end_ms": 128000,
+          "text": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+        },
+        {
+          "index": 12,
+          "speaker": "4",
+          "start_ms": 128000,
+          "end_ms": 129000,
+          "text": "I thought we"
+        },
+        {
+          "index": 13,
+          "speaker": "2",
+          "start_ms": 129000,
+          "end_ms": 142000,
+          "text": "That may not be relevant for Monitor. For Configurator, it would be a different set of competitors that we need to include, which I think we already identified a while back. I think we identified top three competitors for every stage."
+        },
+        {
+          "index": 14,
+          "speaker": "3",
+          "start_ms": 142000,
+          "end_ms": 153000,
+          "text": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+        },
+        {
+          "index": 15,
+          "speaker": "0",
+          "start_ms": 153000,
+          "end_ms": 153000,
+          "text": "Mm"
+        },
+        {
+          "index": 16,
+          "speaker": "3",
+          "start_ms": 153000,
+          "end_ms": 159000,
+          "text": "So we're just focusing on tier one right now. So if they don't apply to that stage, don't worry about it. Makes sense?"
+        },
+        {
+          "index": 17,
+          "speaker": "0",
+          "start_ms": 160000,
+          "end_ms": 163000,
+          "text": "So just pick the ones out of that list that apply to our stage."
+        },
+        {
+          "index": 18,
+          "speaker": "3",
+          "start_ms": 163000,
+          "end_ms": 165000,
+          "text": "."
+        },
+        {
+          "index": 19,
+          "speaker": "2",
+          "start_ms": 165000,
+          "end_ms": 173000,
+          "text": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that."
+        },
+        {
+          "index": 20,
+          "speaker": "3",
+          "start_ms": 173000,
+          "end_ms": 178000,
+          "text": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+        },
+        {
+          "index": 21,
+          "speaker": "2",
+          "start_ms": 178000,
+          "end_ms": 186000,
+          "text": "Okay. And do we need to add a line item for GitLab as well? Because I"
+        },
+        {
+          "index": 22,
+          "speaker": "3",
+          "start_ms": 186000,
+          "end_ms": 192000,
+          "text": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+        },
+        {
+          "index": 23,
+          "speaker": "2",
+          "start_ms": 192000,
+          "end_ms": 193000,
+          "text": "I'm I'm just looking at it."
+        },
+        {
+          "index": 24,
+          "speaker": "3",
+          "start_ms": 193000,
+          "end_ms": 194000,
+          "text": "Brian asked."
+        },
+        {
+          "index": 25,
+          "speaker": "0",
+          "start_ms": 194000,
+          "end_ms": 196000,
+          "text": "Yeah. Yeah, we did."
+        },
+        {
+          "index": 26,
+          "speaker": "4",
+          "start_ms": 196000,
+          "end_ms": 203000,
+          "text": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+        },
+        {
+          "index": 27,
+          "speaker": "3",
+          "start_ms": 203000,
+          "end_ms": 206000,
+          "text": "Yeah, for sure, for sure. Yeah."
+        },
+        {
+          "index": 28,
+          "speaker": "1",
+          "start_ms": 206000,
+          "end_ms": 216000,
+          "text": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+        },
+        {
+          "index": 29,
+          "speaker": "0",
+          "start_ms": 218000,
+          "end_ms": 222000,
+          "text": "Well, I thought it was supposed to be not none of them should be GitLab only, right? It should be all through the lens of"
+        },
+        {
+          "index": 30,
+          "speaker": "2",
+          "start_ms": 222000,
+          "end_ms": 223000,
+          "text": ""
+        },
+        {
+          "index": 31,
+          "speaker": "3",
+          "start_ms": 223000,
+          "end_ms": 224000,
+          "text": ""
+        },
+        {
+          "index": 32,
+          "speaker": "1",
+          "start_ms": 224000,
+          "end_ms": 236000,
+          "text": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+        },
+        {
+          "index": 33,
+          "speaker": "3",
+          "start_ms": 236000,
+          "end_ms": 237000,
+          "text": ""
+        },
+        {
+          "index": 34,
+          "speaker": "1",
+          "start_ms": 237000,
+          "end_ms": 243000,
+          "text": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+        },
+        {
+          "index": 35,
+          "speaker": "3",
+          "start_ms": 243000,
+          "end_ms": 246000,
+          "text": "They are. Yeah, it's"
+        },
+        {
+          "index": 36,
+          "speaker": "1",
+          "start_ms": 246000,
+          "end_ms": 262000,
+          "text": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if if the vendor bills like bills themselves as a platform,"
+        }
+      ],
+      "after": {
+        "title": "",
+        "tags": []
+      }
+    }
+  }
+}

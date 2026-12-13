@@ -26,3 +26,5 @@ vite.config.ts.timestamp-*
 
 # Scratch compare models (ONNX > GitHub 100MB limit)
 .scratch/diar-compare/models/
+__pycache__/
+*.py[cod]

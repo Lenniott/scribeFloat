@@ -40,7 +40,7 @@ python3 -B .scratch/small_llm/regex_chunk_cleanup.py /tmp/regex-eval.json --mode
 
 Takeaway that still holds: free-form regex generation from sub‑1B models is weak; deterministic adjacent-repeat + filler strip is the fail-open starting point; non-adjacent restarts need candidate detection or a stronger model.
 
-## Decision (2026-04-13)
+## Decision (2026-12-13)
 
 **Regex is not a valid primary path for discourse repair.**
 

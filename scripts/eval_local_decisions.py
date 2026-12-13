@@ -39,17 +39,47 @@ def repeats(words):
             index += 1
 
 
-FILLERS = {"uh", "um", "mhm", "yeah"}
+# Spoken fillers / discourse markers — delete these in discourse cleanup.
+# Real answers (yes/no/okay/right) are not fillers.
+FILLERS = {"uh", "um", "mhm", "mm", "yeah", "like"}
+FILLER_PHRASES = (("you", "know"), ("i", "mean"))
 
 
 def allowed_repeat(words, index, size):
     phrase = norm(" ".join(words[index:index + size]))
-    if phrase in {"yeah", "yes", "no", "um", "uh", "mhm", "right", "okay"}:
+    # Pure filler repeats can go; emphatic/answer repeats stay.
+    if phrase in {"yes", "no", "right", "okay"}:
         return False
+    if phrase in FILLERS or phrase in {"you know", "i mean"}:
+        return True
     boundary = words[index + size - 1]
     if boundary.endswith(",") and (phrase in {"this", "i", "your"} or norm(boundary) in FILLERS):
         return True
     return not re.search(r"[^\w']$", boundary)
+
+
+def is_filler_token(word):
+    return norm(word) in FILLERS
+
+
+def strip_filler_words(text):
+    """Delete filler tokens and multi-word filler phrases; preserve other words."""
+    words = text.split()
+    out = []
+    i = 0
+    while i < len(words):
+        pair = None
+        if i + 1 < len(words):
+            pair = (norm(words[i]), norm(words[i + 1]))
+        if pair in FILLER_PHRASES:
+            i += 2
+            continue
+        if is_filler_token(words[i]):
+            i += 1
+            continue
+        out.append(words[i])
+        i += 1
+    return " ".join(out)
 
 
 def main():
@@ -70,18 +100,19 @@ def main():
             phrase = " ".join(words[index:index + size])
             excerpt = " ".join(words[max(0, index-6):index+2*size+6])
             answer = choose(args.model, f"Spoken excerpt: {excerpt}\nRepeated phrase: {phrase}\n"
-                            "Is the first copy an accidental stutter? DELETE for a stutter. "
-                            "KEEP for emphasis, acknowledgement, filler or uncertainty.", ["KEEP", "DELETE"])
+                            "Is the first copy an accidental stutter or filler? DELETE for a stutter/filler. "
+                            "KEEP for deliberate emphasis or a real yes/no/okay answer.", ["KEEP", "DELETE"])
             # A pause or sentence boundary between copies can carry emphasis.
             rule = allowed_repeat(words, index, size)
             decisions.append([turn["index"], phrase, answer, rule])
             for key, apply in (("model", answer == "DELETE"), ("delete_all", True),
                                ("rule", rule), ("rule_and_model", rule and answer == "DELETE")):
                 if apply:
-                    drops[key].update(j for j in range(index, index + size)
-                                      if norm(words[j]) not in FILLERS)
+                    drops[key].update(range(index, index + size))
         for key in arms:
-            arms[key].append(turn | {"text": " ".join(w for i,w in enumerate(words) if i not in drops[key])})
+            # Always strip fillers after repeat decisions — fillers are in-scope deletions.
+            repaired = " ".join(w for i, w in enumerate(words) if i not in drops[key])
+            arms[key].append(turn | {"text": strip_filler_words(repaired)})
     report = {"model": args.model, "decisions": decisions, "arms": {}, "repair_seconds": time.monotonic()-start}
     for key, turns in arms.items():
         result = score(rubric, {"turns": turns}, gold, base)

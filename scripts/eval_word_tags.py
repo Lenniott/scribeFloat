@@ -12,10 +12,12 @@ from score_multispeaker import score
 def tag(words, start, end, model):
     owned = words[start:end]
     prompt = (
-        "Annotate a speech transcript. K = keep this word. X = this word belongs "
-        "to an abandoned attempt that the speaker restarts or corrects. Keep fillers, "
-        "deliberate emphasis and uncertain words. Give one letter per target word. "
+        "Annotate a speech transcript. K = keep this word. X = delete this word "
+        "(abandoned restart/stutter, or spoken filler: um uh like yeah mhm you know I mean). "
+        "Keep deliberate emphasis, real Yes/No/Okay answers, and uncertain content words. "
+        "Give one letter per target word. "
         "Example: we meet Tuesday sorry Thursday => KKXXK. "
+        "Example: that sounds um very good => KKXK. "
         "Example: that sounds very very good => KKKKK.\n"
         f"Before: {' '.join(words[max(0,start-8):start])}\n"
         f"Target: {' '.join(owned)}\nAfter: {' '.join(words[end:end+8])}"

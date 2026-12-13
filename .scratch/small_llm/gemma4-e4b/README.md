@@ -2,6 +2,8 @@
 
 Installed Ollama model `gemma4:e4b` (ID `eb2177adf764`), thinking disabled. The replay tests reuse the same frozen Whisper and Nemotron-3 output as the Qwen run. Times cover text processing on this machine.
 
+**Historical note:** The repair/content counts below (e.g. `22` repairs, `61` content) were scored under an older gold that **kept** fillers. Current gold deletes fillers too (`scripts/multispeaker.gold.json` / rubric). Re-run before citing these numbers.
+
 ## Five short cleanups
 
 | Method | Matches in each of three runs | Median per excerpt | Median time for all five |

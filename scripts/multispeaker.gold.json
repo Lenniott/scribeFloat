@@ -1,7 +1,7 @@
 {
   "source": "scripts/multispeaker.wav",
   "baseline": "scripts/multispeaker.baseline.json",
-  "rule": "Gold deletes only the abandoned words of a stutter or restart within the same turn; the speaker's later attempt is kept. Fillers and discourse markers (um, uh, like, you know, I mean, yeah, mhm) are never deleted, even inside a restart. Emphatic repeats (for sure, for sure), rough grammar, and unfinished endings stay. Speakers, turn boundaries, and timings are unchanged. Compare case- and punctuation-insensitively.",
+  "rule": "Gold deletes abandoned stutters/restarts and spoken fillers/discourse markers (um, uh, like, you know, I mean, yeah, mhm, mm) within the same turn. Keep the speaker's later attempt of a restart. Keep emphatic repeats (for sure, for sure), rough grammar, unfinished endings, and real answers (Yes/No/Okay/Right). Speakers, turn boundaries, and timings are unchanged. A turn that was only fillers may become empty. Compare case- and punctuation-insensitively.",
   "turns": [
     {
       "index": 0,
@@ -9,7 +9,7 @@
       "start_ms": 0,
       "end_ms": 4000,
       "when": "during",
-      "text": "cleaned and just, you know, sit on them and it'll be great.",
+      "text": "cleaned and just, sit on them and it'll be great.",
       "changed": true
     },
     {
@@ -18,7 +18,7 @@
       "start_ms": 4000,
       "end_ms": 32000,
       "when": "during",
-      "text": "Aside from the goofy name, um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
+      "text": "Aside from the goofy name, and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at here's some wins and here's some exciting things that we've done. And so I think we just need to get better at this as a company. I think this exercise is an opportunity that I think we do a little bit of that, but this is doing it more. So Somya, you have some questions here for Lita?",
       "changed": true
     },
     {
@@ -27,7 +27,7 @@
       "start_ms": 32000,
       "end_ms": 73000,
       "when": "during",
-      "text": "Yes. So in the competitive sheet, I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+      "text": "Yes. So in the competitive sheet, I've already identified the features for CD, Configurator, as well as Monitor, getting it reviewed from PM. My understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for Monitor, we may not have a GitHub or something that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
       "changed": true
     },
     {
@@ -54,8 +54,8 @@
       "start_ms": 77000,
       "end_ms": 78000,
       "when": "during",
-      "text": "Mhm.",
-      "changed": false
+      "text": "",
+      "changed": true
     },
     {
       "index": 6,
@@ -63,7 +63,7 @@
       "start_ms": 78000,
       "end_ms": 87000,
       "when": "during",
-      "text": "I thought we were going to be using those competitors to compare against. So I just wanted your input because I saw uh",
+      "text": "I thought we were going to be using those competitors to compare against. So I just wanted your input because I saw",
       "changed": true
     },
     {
@@ -81,8 +81,8 @@
       "start_ms": 88000,
       "end_ms": 102000,
       "when": "during",
-      "text": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
-      "changed": false
+      "text": "some of you have compared with the five competitors already listed over there. They may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. So that's what I wanted to check with you.",
+      "changed": true
     },
     {
       "index": 9,
@@ -90,7 +90,7 @@
       "start_ms": 102000,
       "end_ms": 116000,
       "when": "during",
-      "text": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
+      "text": "That's the case. I need to go back and look at the spreadsheet. If the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
       "changed": true
     },
     {
@@ -99,8 +99,8 @@
       "start_ms": 117000,
       "end_ms": 121000,
       "when": "during",
-      "text": "Yeah. I think it was copy pasted. Each one of them has the same.",
-      "changed": false
+      "text": "I think it was copy pasted. Each one of them has the same.",
+      "changed": true
     },
     {
       "index": 11,
@@ -108,7 +108,7 @@
       "start_ms": 121000,
       "end_ms": 128000,
       "when": "during",
-      "text": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
+      "text": "So each sheet has ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
       "changed": true
     },
     {
@@ -135,7 +135,7 @@
       "start_ms": 142000,
       "end_ms": 153000,
       "when": "during",
-      "text": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
+      "text": "We tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
       "changed": true
     },
     {
@@ -144,8 +144,8 @@
       "start_ms": 153000,
       "end_ms": 153000,
       "when": "during",
-      "text": "Mm.",
-      "changed": false
+      "text": "",
+      "changed": true
     },
     {
       "index": 16,
@@ -189,8 +189,8 @@
       "start_ms": 173000,
       "end_ms": 178000,
       "when": "during",
-      "text": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
-      "changed": false
+      "text": "For now, but then when we move to tier two and tier three, then we'll look at those other competitors.",
+      "changed": true
     },
     {
       "index": 21,
@@ -207,7 +207,7 @@
       "start_ms": 186000,
       "end_ms": 192000,
       "when": "during",
-      "text": "Yeah, we should add. I think you asked me that before, right? Or someone asked me.",
+      "text": "We should add. I think you asked me that before, right? Or someone asked me.",
       "changed": true
     },
     {
@@ -234,8 +234,8 @@
       "start_ms": 194000,
       "end_ms": 196000,
       "when": "during",
-      "text": "Yeah. Yeah, we did.",
-      "changed": false
+      "text": "We did.",
+      "changed": true
     },
     {
       "index": 26,
@@ -243,7 +243,7 @@
       "start_ms": 196000,
       "end_ms": 203000,
       "when": "during",
-      "text": "Yeah, because without it, you're basically putting all the things that we're better at.",
+      "text": "Because without it, you're basically putting all the things that we're better at.",
       "changed": true
     },
     {
@@ -252,8 +252,8 @@
       "start_ms": 203000,
       "end_ms": 206000,
       "when": "during",
-      "text": "Yeah, for sure, for sure. Yeah.",
-      "changed": false
+      "text": "For sure, for sure.",
+      "changed": true
     },
     {
       "index": 28,
@@ -261,7 +261,7 @@
       "start_ms": 206000,
       "end_ms": 216000,
       "when": "during",
-      "text": "Right, so Ideally when we pick like the 10 to 15 features, some of those were like GitLab only, some of those were like GitLab didn't have.",
+      "text": "Right, so Ideally when we pick the 10 to 15 features, some of those were GitLab only, some of those were GitLab didn't have.",
       "changed": true
     },
     {
@@ -288,8 +288,8 @@
       "start_ms": 223000,
       "end_ms": 224000,
       "when": "during",
-      "text": "Yeah. Yeah.",
-      "changed": false
+      "text": "",
+      "changed": true
     },
     {
       "index": 32,
@@ -297,7 +297,7 @@
       "start_ms": 224000,
       "end_ms": 236000,
       "when": "during",
-      "text": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Like some of them might be GitLab only. Some of them might be like competitor only.",
+      "text": "Exactly. It should be market lens. So in an ideal world, most of them are this is what I'm shopping for with this solution. Some of them might be GitLab only. Some of them might be competitor only.",
       "changed": true
     },
     {
@@ -306,8 +306,8 @@
       "start_ms": 236000,
       "end_ms": 237000,
       "when": "during",
-      "text": "Yeah.",
-      "changed": false
+      "text": "",
+      "changed": true
     },
     {
       "index": 34,
@@ -315,7 +315,7 @@
       "start_ms": 237000,
       "end_ms": 243000,
       "when": "during",
-      "text": "So that somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market.",
+      "text": "So that somebody would look at it and be this looks honest and trustworthy and a accurate assessment of the market.",
       "changed": true
     },
     {
@@ -324,8 +324,8 @@
       "start_ms": 243000,
       "end_ms": 246000,
       "when": "during",
-      "text": "They are. Yeah, it's",
-      "changed": false
+      "text": "They are. It's",
+      "changed": true
     },
     {
       "index": 36,
@@ -333,7 +333,7 @@
       "start_ms": 246000,
       "end_ms": 262000,
       "when": "stop",
-      "text": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh if the vendor like bills themselves as a platform,",
+      "text": "And then, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then if the vendor bills themselves as a platform,",
       "changed": true
     }
   ],

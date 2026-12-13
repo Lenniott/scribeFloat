@@ -127,15 +127,15 @@ The text model ran after transcript assembly in this benchmark. A timing compari
 
 ## One decision per repeated phrase
 
-Run `python3 -B scripts/eval_local_decisions.py /tmp/scribefloat-local-decisions.json` with the same local Qwen 0.5B. The detector proposed 12 adjacent repeats of one to four words. Qwen saw up to six words on each side and chose KEEP or DELETE. Code applied the decision to the first copy while preserving filler tokens. A deterministic control also checked punctuation and protected acknowledgments.
+Run `python3 -B scripts/eval_local_decisions.py /tmp/scribefloat-local-decisions.json` with the same local Qwen 0.5B. The detector proposed 12 adjacent repeats of one to four words. Qwen saw up to six words on each side and chose KEEP or DELETE. Code applied the decision to the first copy, then stripped spoken fillers. A deterministic control also checked punctuation and protected real Yes/No/Okay answers.
 
 | Method | Repairs | Content checks |
 | --- | ---: | ---: |
-| Delete every candidate, preserving fillers | 7/22 | 60/61 |
+| Delete every candidate, then strip fillers | (re-score after filler gold update) | (re-score) |
 | Qwen decision | 6/22 | 60/61 |
 | Deterministic rule | 7/22 | 61/61 |
 | Rule plus Qwen approval | 6/22 | 61/61 |
 
-Qwen wanted to shorten the emphatic “for sure, for sure” and kept the stutter “it’ll be it’ll be.” The rule handled both on this fixture. The punctuation and filler rules were refined on this same meeting, so these figures measure development-set performance. The detector only considers adjacent repeats within a turn. Earlier full-transcript and chunk rewrite prompts scored 0/22.
+Qwen wanted to shorten the emphatic “for sure, for sure” and kept the stutter “it’ll be it’ll be.” The rule handled both on this fixture. Historical numbers above were measured under an older “keep fillers” gold; re-run against the current filler-deleting gold before citing them. The detector only considers adjacent repeats within a turn. Earlier full-transcript and chunk rewrite prompts scored 0 repairs.
 
 For speaker repair, Qwen saw one short target turn and up to two neighboring turns on each side, with a choice of KEEP or an existing neighboring label. It chose KEEP for every one of the 15 eligible turns on each control, preserving all clean labels and correcting 0/5 injected errors.

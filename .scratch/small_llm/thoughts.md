@@ -32,7 +32,7 @@ isProject: false
 
 Three user pains, one small on-device capability:
 
-1. **Transcript quality (Dictate and Record)** — turn messy speech-to-text into the speaker’s **last committed intent** (false starts, abandoned restarts, “And no” corrections—not um-stripping alone). Gold: [`.scratch/formatter-llm/research/sample-discourse-repair.md`](.scratch/formatter-llm/research/sample-discourse-repair.md) + [`scripts/test_cleanup_audio.wav`](scripts/test_cleanup_audio.wav).
+1. **Transcript quality (Dictate and Record)** — turn messy speech-to-text into the speaker’s **last committed intent**: false starts, abandoned restarts, “And no” corrections, **and** spoken fillers (`um`/`uh`/`like`/`you know`/`I mean`/`yeah`/`mhm`). Gold: [`scripts/multispeaker.gold.json`](../../scripts/multispeaker.gold.json) (+ monologue WAV when available: [`scripts/test_cleanup_audio.wav`](../../scripts/test_cleanup_audio.wav)).
 2. **Who-said-what drift** — Sortformer / channel labels are not second-by-second perfect. When a fragment clearly belongs in the other person’s turn, **reassign the existing words**—do not invent speech. Helps readable screenplay and speaker-filtered search.
 3. **Findability** — date alone is not enough. After Dictate/Record, a short **rename + tags** pass makes Notes skimmable by topic.
 

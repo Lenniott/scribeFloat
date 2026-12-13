@@ -1,7 +1,7 @@
 {
   "model": "qwen2.5:0.5b",
   "max_chars": 400,
-  "note": "Gold keeps fillers; strip_fillers / adjacent_then_fillers are curiosity arms. LLM arms ask for a deletion regex or literal span per \u2264400-char chunk.",
+  "note": "Gold deletes stutters/restarts and fillers. LLM arms ask for a deletion regex or literal span per \u2264400-char chunk.",
   "chunk_stats": [
     {
       "index": 0,
@@ -304,31 +304,31 @@
   ],
   "arms": {
     "noop": {
-      "seconds": 0.0006336580000265712,
+      "seconds": 0.00048486399998637353,
       "chunk_calls": 0,
       "errors": [],
       "llm_traces": []
     },
     "adjacent_repeat": {
-      "seconds": 0.0027086420000159706,
+      "seconds": 0.003517654000006587,
       "chunk_calls": 0,
       "errors": [],
       "llm_traces": []
     },
     "false_start_regex": {
-      "seconds": 0.009359376000020347,
+      "seconds": 0.008584131000020534,
       "chunk_calls": 0,
       "errors": [],
       "llm_traces": []
     },
     "repeat_rule": {
-      "seconds": 0.016156334000015704,
+      "seconds": 0.01014617399994222,
       "chunk_calls": 0,
       "errors": [],
       "llm_traces": []
     },
     "strip_fillers": {
-      "seconds": 0.000827122000032432,
+      "seconds": 0.0017591030000403407,
       "chunk_calls": 0,
       "errors": [],
       "llm_traces": []
@@ -337,74 +337,74 @@
   "summaries": [
     {
       "method": "noop",
-      "seconds": 0.001,
+      "seconds": 0.0,
       "chunk_calls": 0,
       "gates": [],
       "repairs_made": {
         "passed": 0,
-        "of": 22
+        "of": 56
       },
       "content_kept": {
-        "passed": 61,
-        "of": 61
+        "passed": 54,
+        "of": 54
       },
       "errors": [],
       "sample_edits": []
     },
     {
       "method": "adjacent_repeat",
-      "seconds": 0.003,
+      "seconds": 0.004,
       "chunk_calls": 0,
       "gates": [],
       "repairs_made": {
-        "passed": 6,
-        "of": 22
+        "passed": 41,
+        "of": 56
       },
       "content_kept": {
-        "passed": 61,
-        "of": 61
+        "passed": 54,
+        "of": 54
       },
       "errors": [],
       "sample_edits": [
         {
           "index": 0,
           "before": "cleaned and just, you know, sit on them and it'll be it'll be great.",
-          "after": "cleaned and just, you know, sit on them and it'll be great."
+          "after": "cleaned and just, sit on them and it'll be great."
         },
         {
           "index": 1,
           "before": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
-          "after": "Aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          "after": "Aside from the goofy name, I thought that and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at here's some wins and here's some exciting things that we've done. and so I think we just need to get better at this as a company. I think this exercise is an opportunity that I think we do a little bit of that, but this is doing it more. So Somya, you have some questions here for Lita?"
+        },
+        {
+          "index": 2,
+          "before": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "after": "Yes. So in the competitive sheet, I was I've already identified the features for CD, Configurator, as well as Monitor, getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for for Monitor, we may not have a GitHub or something that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "index": 5,
+          "before": "Mhm.",
+          "after": ""
         },
         {
           "index": 6,
           "before": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
-          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh"
+          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw"
+        },
+        {
+          "index": 8,
+          "before": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "after": "some of you have compared with the five competitors already listed over there. they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. so that's what I wanted to check with you."
         },
         {
           "index": 9,
           "before": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
-          "after": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+          "after": "that's the case. I need to go back and look at the spreadsheet. if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
         },
         {
-          "index": 11,
-          "before": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
-          "after": "Yeah, so each sheet has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
-        },
-        {
-          "index": 14,
-          "before": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
-          "after": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
-        },
-        {
-          "index": 21,
-          "before": "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here.",
-          "after": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here."
-        },
-        {
-          "index": 23,
-          "before": "I'm I'm just looking at it.",
-          "after": "I'm just looking at it."
+          "index": 10,
+          "before": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "after": "I think it was copy pasted. Each one of them has the same."
         }
       ]
     },
@@ -414,126 +414,126 @@
       "chunk_calls": 0,
       "gates": [],
       "repairs_made": {
-        "passed": 14,
-        "of": 22
+        "passed": 48,
+        "of": 56
       },
       "content_kept": {
-        "passed": 61,
-        "of": 61
+        "passed": 54,
+        "of": 54
       },
       "errors": [],
       "sample_edits": [
         {
           "index": 0,
           "before": "cleaned and just, you know, sit on them and it'll be it'll be great.",
-          "after": "cleaned and just, you know, sit on them and it'll be great."
+          "after": "cleaned and just, sit on them and it'll be great."
         },
         {
           "index": 1,
           "before": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
-          "after": "Aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          "after": "Aside from the goofy name, I thought that and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at here's some wins and here's some exciting things that we've done. and so I think we just need to get better at this as a company. I think this exercise is an opportunity that I think we do a little bit of that, but this is doing it more. So Somya, you have some questions here for Lita?"
         },
         {
           "index": 2,
           "before": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
-          "after": "Yes. So in the competitive sheet, I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          "after": "Yes. So in the competitive sheet, I was I've already identified the features for CD, Configurator, as well as Monitor, getting it reviewed from PM. my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for for Monitor, we may not have a GitHub or something that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "index": 5,
+          "before": "Mhm.",
+          "after": ""
         },
         {
           "index": 6,
           "before": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
-          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your input because I saw uh"
+          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your input because I saw"
+        },
+        {
+          "index": 8,
+          "before": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "after": "some of you have compared with the five competitors already listed over there. they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. so that's what I wanted to check with you."
         },
         {
           "index": 9,
           "before": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
-          "after": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+          "after": "that's the case. I need to go back and look at the spreadsheet. if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
         },
         {
-          "index": 11,
-          "before": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
-          "after": "Yeah, so each sheet has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
-        },
-        {
-          "index": 14,
-          "before": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
-          "after": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
-        },
-        {
-          "index": 19,
-          "before": "So we're just use the tier one competitors and if they're not if they don't are not applicable, then we don't have to fill out anything for that.",
-          "after": "So we're just use the tier one competitors and are not applicable, then we don't have to fill out anything for that."
+          "index": 10,
+          "before": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "after": "I think it was copy pasted. Each one of them has the same."
         }
       ]
     },
     {
       "method": "repeat_rule",
-      "seconds": 0.016,
+      "seconds": 0.01,
       "chunk_calls": 0,
       "gates": [],
       "repairs_made": {
-        "passed": 7,
-        "of": 22
+        "passed": 41,
+        "of": 56
       },
       "content_kept": {
-        "passed": 61,
-        "of": 61
+        "passed": 54,
+        "of": 54
       },
       "errors": [],
       "sample_edits": [
         {
           "index": 0,
           "before": "cleaned and just, you know, sit on them and it'll be it'll be great.",
-          "after": "cleaned and just, you know, sit on them and it'll be great."
+          "after": "cleaned and just, sit on them and it'll be great."
         },
         {
           "index": 1,
           "before": "Aside aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?",
-          "after": "aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          "after": "aside from the goofy name, I thought that and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at here's some wins and here's some exciting things that we've done. and so I think we just need to get better at this as a company. I think this exercise is an opportunity that I think we do a little bit of that, but this is doing it more. So Somya, you have some questions here for Lita?"
+        },
+        {
+          "index": 2,
+          "before": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of",
+          "after": "Yes. So in the competitive sheet, I was I've already identified the features for CD, Configurator, as well as Monitor, getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for for Monitor, we may not have a GitHub or something that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+        },
+        {
+          "index": 5,
+          "before": "Mhm.",
+          "after": ""
         },
         {
           "index": 6,
           "before": "I thought we were going to be using those competitors to compare against. So I just wanted your your input on what's because I saw uh",
-          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh"
+          "after": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw"
+        },
+        {
+          "index": 8,
+          "before": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you.",
+          "after": "some of you have compared with the five competitors already listed over there. they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. so that's what I wanted to check with you."
         },
         {
           "index": 9,
           "before": "Yeah, that's the case. I I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?",
-          "after": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+          "after": "that's the case. I need to go back and look at the spreadsheet. if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
         },
         {
-          "index": 11,
-          "before": "Yeah, so each sheet has uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So",
-          "after": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
-        },
-        {
-          "index": 14,
-          "before": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones.",
-          "after": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
-        },
-        {
-          "index": 21,
-          "before": "Okay. And do we need to add a line item for GitLab as well? Because I I think that's missing over here.",
-          "after": "Okay. And do we need to add a line item for GitLab as well? Because I think that's missing over here."
-        },
-        {
-          "index": 23,
-          "before": "I'm I'm just looking at it.",
-          "after": "I'm just looking at it."
+          "index": 10,
+          "before": "Yeah. I think it was copy pasted. Each one of them has the same.",
+          "after": "I think it was copy pasted. Each one of them has the same."
         }
       ]
     },
     {
       "method": "strip_fillers",
-      "seconds": 0.001,
+      "seconds": 0.002,
       "chunk_calls": 0,
       "gates": [],
       "repairs_made": {
-        "passed": 0,
-        "of": 22
+        "passed": 34,
+        "of": 56
       },
       "content_kept": {
-        "passed": 40,
-        "of": 61
+        "passed": 54,
+        "of": 54
       },
       "errors": [],
       "sample_edits": [
@@ -589,21 +589,21 @@
           "speaker": "0",
           "start_ms": 0,
           "end_ms": 4000,
-          "text": "cleaned and just, you know, sit on them and it'll be great."
+          "text": "cleaned and just, sit on them and it'll be great."
         },
         {
           "index": 1,
           "speaker": "1",
           "start_ms": 4000,
           "end_ms": 32000,
-          "text": "aside from the goofy name, I thought that um and of course we can't talk about any of it on YouTube, but man, that was like a really awesome look back at like here's some wins and here's some exciting things that we've done. Um and so I think we just need to get better at this as a company. I think this exercise is an opportunity that um I think we do a little bit of that, but this is doing it more. So uh Somya, you have some questions here for Lita?"
+          "text": "aside from the goofy name, I thought that and of course we can't talk about any of it on YouTube, but man, that was a really awesome look back at here's some wins and here's some exciting things that we've done. and so I think we just need to get better at this as a company. I think this exercise is an opportunity that I think we do a little bit of that, but this is doing it more. So Somya, you have some questions here for Lita?"
         },
         {
           "index": 2,
           "speaker": "2",
           "start_ms": 32000,
           "end_ms": 73000,
-          "text": "Yes. So in the competitive sheet, I was I mean, I've already identified the features for CD, Configurator, as well as uh Monitor, uh getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for uh for Monitor, uh we may not have like a GitHub or something like that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
+          "text": "Yes. So in the competitive sheet, I was I've already identified the features for CD, Configurator, as well as Monitor, getting it reviewed from PM. My guess was or my understanding was that we wouldn't have the same set of competitors that we're going to compare to, but the right competitors for that particular stage, right? So for example, for for Monitor, we may not have a GitHub or something that. We would have Monitor based competitors. Or was that the understanding? Because we identified that entire list of"
         },
         {
           "index": 3,
@@ -624,14 +624,14 @@
           "speaker": "3",
           "start_ms": 77000,
           "end_ms": 78000,
-          "text": "Mhm."
+          "text": ""
         },
         {
           "index": 6,
           "speaker": "2",
           "start_ms": 78000,
           "end_ms": 87000,
-          "text": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw uh"
+          "text": "I thought we were going to be using those competitors to compare against. So I just wanted your input on what's because I saw"
         },
         {
           "index": 7,
@@ -645,28 +645,28 @@
           "speaker": "2",
           "start_ms": 88000,
           "end_ms": 102000,
-          "text": "some of you have compared with the five competitors already listed over there. Um they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. Um so that's what I wanted to check with you."
+          "text": "some of you have compared with the five competitors already listed over there. they may not be relevant. For example, CloudBees may not be relevant for Monitor stage at all. so that's what I wanted to check with you."
         },
         {
           "index": 9,
           "speaker": "3",
           "start_ms": 102000,
           "end_ms": 116000,
-          "text": "Yeah, that's the case. I need to go back and look at the spreadsheet. I mean, if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
+          "text": "that's the case. I need to go back and look at the spreadsheet. if the competitor does not apply to that particular stage, they shouldn't be on that tab in the spreadsheet. So are you saying that you see competitors on that tab for a stage where they don't apply?"
         },
         {
           "index": 10,
           "speaker": "0",
           "start_ms": 117000,
           "end_ms": 121000,
-          "text": "Yeah. I think it was copy pasted. Each one of them has the same."
+          "text": "I think it was copy pasted. Each one of them has the same."
         },
         {
           "index": 11,
           "speaker": "2",
           "start_ms": 121000,
           "end_ms": 128000,
-          "text": "Yeah, so each sheet uh has uh ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
+          "text": "so each sheet has ADO, Atlassian, GitHub, Jenkins, JFrog, and CloudBees, right? So"
         },
         {
           "index": 12,
@@ -687,14 +687,14 @@
           "speaker": "3",
           "start_ms": 142000,
           "end_ms": 153000,
-          "text": "Yeah, we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
+          "text": "we tier them. That's when we tier them, right? Tier one, tier two, tier three. So this where we are right now is we're looking at just tier one competitors. That's probably why I cut and pasted them because those are all tier ones."
         },
         {
           "index": 15,
           "speaker": "0",
           "start_ms": 153000,
           "end_ms": 153000,
-          "text": "Mm."
+          "text": ""
         },
         {
           "index": 16,
@@ -729,7 +729,7 @@
           "speaker": "3",
           "start_ms": 173000,
           "end_ms": 178000,
-          "text": "Yeah, for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
+          "text": "for now, but then when we move to tier two and tier three, then we'll look at those other competitors."
         },
         {
           "index": 21,
@@ -743,7 +743,7 @@
           "speaker": "3",
           "start_ms": 186000,
           "end_ms": 192000,
-          "text": "Yeah, we should add a I think you asked me that before, right? Or someone asked me."
+          "text": "we should add a I think you asked me that before, right? Or someone asked me."
         },
         {
           "index": 23,
@@ -764,28 +764,28 @@
           "speaker": "0",
           "start_ms": 194000,
           "end_ms": 196000,
-          "text": "Yeah. Yeah, we did."
+          "text": "we did."
         },
         {
           "index": 26,
           "speaker": "4",
           "start_ms": 196000,
           "end_ms": 203000,
-          "text": "Yeah, because the way without it, you're basically putting all the things that we're better at."
+          "text": "because the way without it, you're basically putting all the things that we're better at."
         },
         {
           "index": 27,
           "speaker": "3",
           "start_ms": 203000,
           "end_ms": 206000,
-          "text": "Yeah, for sure, for sure. Yeah."
+          "text": "for sure, for sure."
         },
         {
           "index": 28,
           "speaker": "1",
           "start_ms": 206000,
           "end_ms": 216000,
-          "text": "Right, so Ideally when we pick like the 10 to 15 features, those some of those were like GitLab only, some of those were like GitLab didn't have."
+          "text": "Right, so Ideally when we pick the 10 to 15 features, those some of those were GitLab only, some of those were GitLab didn't have."
         },
         {
           "index": 29,
@@ -806,42 +806,42 @@
           "speaker": "3",
           "start_ms": 223000,
           "end_ms": 224000,
-          "text": "Yeah. Yeah."
+          "text": ""
         },
         {
           "index": 32,
           "speaker": "1",
           "start_ms": 224000,
           "end_ms": 236000,
-          "text": "Exactly. Yeah, it should be like market lens. So in an ideal world, most of them are like this is what I'm shopping for with this solution. Some like some of them might be GitLab only. Some of them might be like competitor only."
+          "text": "Exactly. it should be market lens. So in an ideal world, most of them are this is what I'm shopping for with this solution. Some some of them might be GitLab only. Some of them might be competitor only."
         },
         {
           "index": 33,
           "speaker": "3",
           "start_ms": 236000,
           "end_ms": 237000,
-          "text": "Yeah."
+          "text": ""
         },
         {
           "index": 34,
           "speaker": "1",
           "start_ms": 237000,
           "end_ms": 243000,
-          "text": "So that it's a somebody would look at it and be like this looks honest and trustworthy and like a accurate assessment of the market."
+          "text": "So that it's a somebody would look at it and be this looks honest and trustworthy and a accurate assessment of the market."
         },
         {
           "index": 35,
           "speaker": "3",
           "start_ms": 243000,
           "end_ms": 246000,
-          "text": "They are. Yeah, it's"
+          "text": "They are. it's"
         },
         {
           "index": 36,
           "speaker": "1",
           "start_ms": 246000,
           "end_ms": 262000,
-          "text": "And then yeah, I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then uh for if the vendor bills like bills themselves as a platform,"
+          "text": "And then I think Somya for this, just to kind of reiterate, for this one, we're only doing these five competitors, so we'll do the other ones in a later stage. And then for if the vendor bills bills themselves as a platform,"
         }
       ],
       "after": {

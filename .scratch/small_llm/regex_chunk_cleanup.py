@@ -6,9 +6,8 @@ Run from repo root:
   python3 -B .scratch/small_llm/regex_chunk_cleanup.py /tmp/regex-eval.json --model smollm2:360m
   python3 -B .scratch/small_llm/regex_chunk_cleanup.py /tmp/regex-eval.json --methods noop,adjacent_repeat,repeat_rule,strip_fillers
 
-Gold rule reminder (multispeaker-eval.md): delete abandoned restarts/stutters only;
-keep fillers (um/uh/like/you know/…). The strip_fillers arm is exploratory and will
-fail content checks — included because the ask was to probe filler stripping too.
+Gold rule (multispeaker-eval.md): delete abandoned restarts/stutters AND spoken fillers
+(um/uh/like/you know/I mean/yeah/mhm/mm). Keep emphatic repeats and real Yes/No/Okay/Right.
 """
 from __future__ import annotations
 
@@ -23,7 +22,12 @@ from urllib.request import Request
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-from eval_local_decisions import FILLERS, allowed_repeat, repeats  # noqa: E402
+from eval_local_decisions import (  # noqa: E402
+    FILLERS,
+    allowed_repeat,
+    repeats,
+    strip_filler_words,
+)
 from eval_transcript_chunks import LOCAL_OPENER, OLLAMA  # noqa: E402
 from score_multispeaker import is_subsequence, norm, score  # noqa: E402
 
@@ -69,21 +73,19 @@ FALSE_START_PATTERNS = [
     re.compile(r"(?i)\badd a (?=I think you asked\b)"),
 ]
 
-FILLER_RE = re.compile(
-    r"(?i)(?<![A-Za-z'])\b(?:uh|um|mhm|yeah|like|you know|i mean)\b(?![A-Za-z'])[,.]?"
-)
-
-REGEX_PROMPT = """You write ONE Python regex that matches at most six abandoned words to DELETE from this transcript chunk.
+REGEX_PROMPT = """You write ONE Python regex that matches at most six words to DELETE from this transcript chunk.
 Prefer a literal escaped phrase over a broad pattern. Do not match the whole chunk.
-Delete only: accidental stutters, abandoned restarts, or mid-sentence corrections the speaker replaced.
-KEEP: fillers (um, uh, like, you know, I mean, yeah, mhm), emphatic repeats, unfinished endings, all other words.
+Delete: accidental stutters, abandoned restarts, mid-sentence corrections, or spoken fillers
+(um, uh, like, you know, I mean, yeah, mhm, mm).
+KEEP: emphatic repeats, unfinished endings, real Yes/No/Okay/Right answers, all other content words.
 If nothing should be deleted, return an empty regex.
 Return JSON only: {{"regex":"<pattern or empty>","flags":"i"}}
 Chunk:\n{chunk}\n"""
 
 LITERAL_PROMPT = """Quote ONE exact contiguous span of at most six words to delete from this spoken transcript chunk.
-Copy characters exactly from the chunk. Delete only an accidental stutter, abandoned restart, or replaced wording.
-Keep fillers and deliberate emphasis. If nothing should be deleted, return an empty string.
+Copy characters exactly from the chunk. Delete an accidental stutter, abandoned restart, replaced wording,
+or spoken filler (um/uh/like/you know/I mean/yeah/mhm). Keep deliberate emphasis and real Yes/No answers.
+If nothing should be deleted, return an empty string.
 Return JSON only: {{"delete":"<exact span or empty>"}}
 Chunk:\n{chunk}\n"""
 
@@ -213,7 +215,11 @@ def adjacent_repeat(text: str) -> str:
     # apology comma marker
     nxt = STATIC_PATTERNS[1].sub(",", cleaned)
     nxt = " ".join(nxt.split())
-    return nxt if deletion_safe(text, nxt) else cleaned
+    if not deletion_safe(text, nxt):
+        nxt = cleaned
+    # Fillers are in-scope for gold; strip after structural deletes.
+    nxt = strip_filler_words(nxt)
+    return nxt if deletion_safe(text, nxt) else text
 
 
 def false_start_regex(text: str) -> str:
@@ -223,6 +229,7 @@ def false_start_regex(text: str) -> str:
         nxt = " ".join(nxt.split())
         if deletion_safe(text, nxt):
             cleaned = nxt
+    cleaned = strip_filler_words(cleaned)
     return cleaned if deletion_safe(text, cleaned) else text
 
 
@@ -233,14 +240,12 @@ def repeat_rule(text: str) -> str:
         for i, n in repeats(words)
         if allowed_repeat(words, i, n)
         for j in range(i, i + n)
-        if norm(words[j]) not in FILLERS
     }
-    return " ".join(w for i, w in enumerate(words) if i not in removed)
+    return strip_filler_words(" ".join(w for i, w in enumerate(words) if i not in removed))
 
 
 def strip_fillers(text: str) -> str:
-    cleaned = FILLER_RE.sub(" ", text)
-    return " ".join(cleaned.split())
+    return strip_filler_words(text)
 
 
 def ollama_json(model: str, prompt: str, schema: dict, num_predict: int = 120) -> dict:
@@ -424,7 +429,7 @@ def main():
         "model": args.model,
         "max_chars": MAX_CHARS,
         "note": (
-            "Gold keeps fillers; strip_fillers / adjacent_then_fillers are curiosity arms. "
+            "Gold deletes stutters/restarts and fillers. "
             "LLM arms ask for a deletion regex or literal span per ≤400-char chunk."
         ),
         "chunk_stats": chunk_stats,

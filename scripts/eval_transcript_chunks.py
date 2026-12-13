@@ -16,10 +16,11 @@ OLLAMA = "http://127.0.0.1:11434/api/generate"
 LOCAL_OPENER = build_opener(ProxyHandler({}))
 PROMPTS = {
     "discourse": (
-        "Delete only abandoned stutters or restarts. Keep fillers, emphatic repeats, "
-        "unfinished endings, and the speaker's final wording. Leave uncertain lines alone. "
+        "Delete abandoned stutters/restarts and spoken fillers (um, uh, like, you know, "
+        "I mean, yeah, mhm, mm). Keep emphatic repeats, unfinished endings, real answers "
+        "(Yes/No/Okay/Right), and the speaker's final wording. Leave uncertain lines alone. "
         "For each changed line return its entire resulting text, or an empty string if "
-        "the whole line is abandoned. Never transfer words between lines."
+        "the whole line is abandoned or only fillers. Never transfer words between lines."
     ),
     "speaker": (
         "Correct a line's speaker label only when neighboring dialogue clearly establishes "

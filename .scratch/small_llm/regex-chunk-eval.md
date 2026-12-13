@@ -39,3 +39,17 @@ python3 -B .scratch/small_llm/regex_chunk_cleanup.py /tmp/regex-eval.json --mode
 ```
 
 Takeaway that still holds: free-form regex generation from sub‑1B models is weak; deterministic adjacent-repeat + filler strip is the fail-open starting point; non-adjacent restarts need candidate detection or a stronger model.
+
+## Decision (2026-04-13)
+
+**Regex is not a valid primary path for discourse repair.**
+
+Why:
+- Adjacent-repeat + filler strip only covers the easy subset (~41/56 on current gold).
+- Hand false-start patterns can climb higher only by overfitting this meeting.
+- Asking a small LLM to *author* a per-chunk regex does not work (unsafe/broad patterns or no useful match).
+- The remaining repairs are semantic (abandoned intent, “X or Y” corrections), not regular-language.
+
+Keep: deterministic adjacent-repeat / filler strip only as a cheap **fail-open preprocess**, not as the repair system.
+
+Pursue instead: candidate-span detection → KEEP/DELETE (or short literal delete), or a stronger local model under the existing faithfulness gates — not regex generation.

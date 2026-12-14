@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-domain-preview"
+description = "Enables the domain_preview command without any pre-configured scope."
+commands.allow = ["domain_preview"]
+
+[[permission]]
+identifier = "deny-domain-preview"
+description = "Denies the domain_preview command without any pre-configured scope."
+commands.deny = ["domain_preview"]

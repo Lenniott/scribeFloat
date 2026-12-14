@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RetentionSettings from '@sections/RetentionSettings.svelte';
 	import { onDestroy, onMount } from 'svelte';
 	import { invoke } from '@tauri-apps/api/core';
 	import Toast from '@components/indicators/Toast.svelte';
@@ -11,7 +12,6 @@
 	import { createToast } from '@stores/toast.svelte';
 
 	let saveTranscriptsAsMarkdown = $state(false);
-	let keepWav = $state(false);
 	let openWithApp = $state('');
 	let dictateAutoPaste = $state(false);
 	let loadError = $state('');
@@ -21,14 +21,12 @@
 	async function refresh() {
 		loadError = '';
 		try {
-			const [nextMarkdown, nextKeepWav, nextOpenWithApp, nextAutoPaste] = await Promise.all([
+			const [nextMarkdown, nextOpenWithApp, nextAutoPaste] = await Promise.all([
 				invoke<boolean>('settings_get_save_transcripts_as_markdown'),
-				invoke<boolean>('settings_get_keep_wav'),
 				invoke<string | null>('settings_get_open_with_app_path'),
 				invoke<boolean>('settings_get_dictate_auto_paste'),
 			]);
 			saveTranscriptsAsMarkdown = nextMarkdown;
-			keepWav = nextKeepWav;
 			openWithApp = nextOpenWithApp ?? '';
 			dictateAutoPaste = nextAutoPaste;
 		} catch (e) {
@@ -49,18 +47,6 @@
 		}
 	}
 
-	async function setKeepWav(enabled: boolean) {
-		const previous = keepWav;
-		keepWav = enabled;
-		actionError = '';
-		try {
-			await invoke('settings_set_keep_wav', { enabled });
-			toast.show('Saved', 'success');
-		} catch (e) {
-			keepWav = previous;
-			actionError = `Could not save audio setting: ${appErrorMessage(e)}`;
-		}
-	}
 
 	async function setDictateAutoPaste(enabled: boolean) {
 		const previous = dictateAutoPaste;
@@ -130,17 +116,10 @@
 				</SettingsRow>
 			{/if}
 
-			<SettingsRow title="Keep audio after transcription">
-				{#snippet control()}
-					<ToggleSwitch
-						checked={keepWav}
-						onchange={(next) => void setKeepWav(next)}
-						aria-label="Keep audio after transcription"
-					/>
-				{/snippet}
-			</SettingsRow>
 		</SettingsList>
 	</SettingsSection>
+
+	<RetentionSettings />
 
 	<SettingsSection title="Dictate">
 		<SettingsList>

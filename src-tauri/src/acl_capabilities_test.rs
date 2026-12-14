@@ -11,6 +11,14 @@ mod tests {
 
     /// High-impact commands satellites must never be granted.
     const SATELLITE_DENY_LIST: &[&str] = &[
+        "domain_catalog",
+        "domain_save",
+        "domain_decide",
+        "domain_preview",
+        "note_library",
+        "retention_save",
+        "note_keep",
+        "note_restore",
         "history_delete",
         "scribe_start",
         "scribe_stop_and_save",

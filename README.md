@@ -21,7 +21,8 @@ ScribeFloat runs OpenAI's [Whisper](https://github.com/openai/whisper) model ent
 | **Transcribe** | Drop an existing audio file (WAV, MP3, M4A, FLAC) and get a timestamped transcript. |
 | **Dual-source** | Scribe can capture mic and speaker simultaneously, merging them into a labelled `in:`/`out:` transcript. |
 | **Word replacement** | Apply find/replace rules to every transcript automatically. |
-| **Bundled model** | Whisper Small ships in the app (plus Silero VAD). No runtime download; works offline after install. |
+| **Domains** | Build a Domain from keywords and semantic concepts. Link Notes from either screen and review matching passages by concept. |
+| **Bundled model** | Whisper Small, Silero VAD, Nemotron-3 and the BGE Small search model ship in the app. No runtime download; works offline after install. |
 
 ---
 

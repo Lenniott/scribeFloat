@@ -462,3 +462,18 @@ mod tests {
         assert!(joined.chars().count() <= SNIPPET_MAX_CHARS + 2);
     }
 }
+
+/// All Notes containing this keyword or phrase. FTS rows resolve to indexed Note keys.
+pub(crate) fn matching_note_ids(conn: &Connection, keyword: &str) -> Result<Vec<String>> {
+    let words = words(keyword);
+    if words.is_empty() {
+        return Ok(vec![]);
+    }
+    let mut stmt=conn.prepare("SELECT DISTINCT n.id FROM note_search f JOIN notes n ON n.key=(f.rowid >> ?2)
+        JOIN note_lifecycle l ON l.note_id=n.id WHERE note_search MATCH ?1 AND l.trashed_at IS NULL")?;
+    let rows = stmt.query_map(
+        params![format!("\"{}\"", words.join(" ")), PART_BITS],
+        |r| r.get(0),
+    )?;
+    Ok(rows.collect::<rusqlite::Result<_>>()?)
+}

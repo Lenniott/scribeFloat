@@ -60,21 +60,21 @@ cargo check                        # Fast compile check
 
 ### Bundled models
 
-Release builds bundle the Whisper Small, Silero VAD, and Nemotron-3 diarization
-ONNX models (`tauri.conf.json` → `bundle.resources`):
+Release builds bundle the Whisper Small, Silero VAD, Nemotron-3 diarization and BGE Small search
+models (`tauri.conf.json` → `bundle.resources`):
 
 - `ggml-small.en-q5_1.bin`
 - `ggml-silero-v6.2.0.bin`
 - `nemotron3_diar_v3.onnx`
+- `bge/` (quantized ONNX model and tokenizer files)
 
 Speaker labelling is anonymous Nemotron-3 diarization
 ([ADR-0014](docs/adr/0014-anonymous-diarization-replaces-voiceprint-identity.md)).
 
 **Run `scripts/fetch-bundled-models.sh` before `cargo tauri build`** to download
 them into `src-tauri/bundled-models/` (gitignored). The Tauri build script
-requires those three paths to exist even for `cargo check` — on a fresh clone
-either run the fetch script or create 0-byte placeholders (`touch` the three
-filenames above). Startup seeding skips empty files, so dev builds with
+requires the bundled resource paths to exist even for `cargo check` — on a fresh clone
+either run the fetch script or create 0-byte placeholders (the three named files and the `bge/` directory). Startup seeding skips empty files, so dev builds with
 placeholders simply run without the models.
 
 ### Hardware-gated tests

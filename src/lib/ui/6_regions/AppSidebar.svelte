@@ -2,6 +2,7 @@
 	import {
 		Home,
 		FileText,
+		Layers,
 		Upload,
 		Settings,
 	} from 'lucide-svelte';
@@ -10,6 +11,7 @@
 	export type AppRoute =
 		| 'home'
 		| 'notes'
+		| 'domains'
 		| 'upload'
 		| 'settings';
 
@@ -36,6 +38,7 @@
 			active={activeRoute === 'notes'}
 			onclick={() => onnavigate('notes')}
 		/>
+		<SidebarNavItem label="Domains" icon={Layers} active={activeRoute === 'domains'} onclick={() => onnavigate('domains')} />
 		<SidebarNavItem
 			label="Upload"
 			icon={Upload}

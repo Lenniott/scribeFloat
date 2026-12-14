@@ -47,16 +47,13 @@ pub(super) fn write_session_manifest(session_dir: &Path, manifest: &SessionManif
 }
 
 /// After a successful Scribe transcription: drop `session.json` (and `notes.json`).
-/// When `keep_wav` is false, delete staging WAVs and remove the session directory.
-pub(super) fn finalize_scribe_session(session_dir: &Path, keep_wav: bool) -> Result<()> {
+/// Delete staging WAVs and remove the session directory.
+pub(super) fn finalize_scribe_session(session_dir: &Path) -> Result<()> {
     if !session_dir.is_dir() {
         return Ok(());
     }
     let _ = std::fs::remove_file(session_dir.join("session.json"));
     let _ = std::fs::remove_file(session_dir.join("notes.json"));
-    if keep_wav {
-        return Ok(());
-    }
     if let Ok(entries) = std::fs::read_dir(session_dir) {
         for entry in entries.flatten() {
             if entry.path().is_file() {
@@ -140,28 +137,13 @@ mod tests {
     }
 
     #[test]
-    fn finalize_removes_dir_when_keep_wav_off() {
+    fn finalize_removes_dir_after_success() {
         let parent = temp_session_dir();
         let session_dir = parent.join("2026-05-28_13-00-00");
         std::fs::create_dir_all(&session_dir).unwrap();
         std::fs::write(session_dir.join("session.json"), b"{}").unwrap();
         std::fs::write(session_dir.join("mic.wav"), b"fake wav").unwrap();
-        finalize_scribe_session(&session_dir, false).expect("finalize");
+        finalize_scribe_session(&session_dir).expect("finalize");
         assert!(!session_dir.exists());
-    }
-
-    #[test]
-    fn finalize_keeps_wavs_when_keep_wav_on() {
-        let parent = temp_session_dir();
-        let session_dir = parent.join("2026-05-28_14-00-00");
-        std::fs::create_dir_all(&session_dir).unwrap();
-        std::fs::write(session_dir.join("session.json"), b"{}").unwrap();
-        std::fs::write(session_dir.join("notes.json"), b"{}").unwrap();
-        std::fs::write(session_dir.join("mic.wav"), b"fake wav").unwrap();
-        finalize_scribe_session(&session_dir, true).expect("finalize");
-        assert!(session_dir.is_dir());
-        assert!(session_dir.join("mic.wav").is_file());
-        assert!(!session_dir.join("session.json").exists());
-        assert!(!session_dir.join("notes.json").exists());
     }
 }

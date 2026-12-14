@@ -19,3 +19,6 @@ pub mod streaming_transcription;
 pub mod transcribe_input;
 pub mod transcription;
 pub mod update;
+
+pub mod domains;
+pub(crate) mod vector_index;

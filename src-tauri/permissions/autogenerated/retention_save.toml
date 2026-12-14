@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-retention-save"
+description = "Enables the retention_save command without any pre-configured scope."
+commands.allow = ["retention_save"]
+
+[[permission]]
+identifier = "deny-retention-save"
+description = "Denies the retention_save command without any pre-configured scope."
+commands.deny = ["retention_save"]

@@ -34,6 +34,7 @@
 	const ROUTE_PATHS: Record<AppRoute, string> = {
 		home: '/',
 		notes: '/notes',
+		domains: '/domains',
 		upload: '/upload',
 		settings: '/settings',
 	};
@@ -41,11 +42,13 @@
 	const ROUTE_LABELS: Record<AppRoute, string> = {
 		home: 'Home',
 		notes: 'Notes',
+		domains: 'Domains',
 		upload: 'Upload',
 		settings: 'Settings',
 	};
 
 	function pathnameToRoute(pathname: string): AppRoute {
+		if (pathname.startsWith('/domains')) return 'domains';
 		if (pathname.startsWith('/notes')) return 'notes';
 		if (pathname.startsWith('/upload')) return 'upload';
 		if (pathname.startsWith('/settings')) return 'settings';
@@ -236,8 +239,8 @@
 
 	<Modal
 		open={appState.deleteTarget !== null}
-		title="Delete recording?"
-		description="This will permanently delete the transcript and any associated audio. This cannot be undone."
+		title="Move note to Trash?"
+		description="Restore it from Domains → Trash."
 		maxWidthClass="max-w-sm"
 		onClose={() => (appState.deleteTarget = null)}
 	>

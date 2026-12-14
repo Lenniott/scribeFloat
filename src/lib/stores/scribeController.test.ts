@@ -101,7 +101,7 @@ describe('scribeController', () => {
 
 	it('accumulates live preview segments while recording and clears on stop', async () => {
 		await scribe.startRecording('note-abc');
-		events.scribeLiveSegments({ transcribing: true });
+		events.scribeLiveSegments({ segments: [], transcribing: true });
 		expect(scribe.liveTranscribing).toBe(true);
 
 		events.scribeLiveSegments({

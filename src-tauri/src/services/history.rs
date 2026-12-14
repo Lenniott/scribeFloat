@@ -1,3 +1,4 @@
+pub mod retention;
 use crate::services::legacy_notes;
 use crate::services::note_search::{self, NoteSearchHit};
 use crate::types::{HistoryListItem, HistoryRecord};
@@ -13,7 +14,7 @@ use std::thread::JoinHandle;
 pub const NOTES_DB_FILE: &str = "notes.sqlite";
 /// Must match `identifier` in `tauri.conf.json`: the CLI resolves the app data folder without Tauri.
 const APP_IDENTIFIER: &str = "com.benjamin.scribefloat-v8";
-const SCHEMA_VERSION: i64 = 2;
+const SCHEMA_VERSION: i64 = 3;
 /// Notes per import transaction; the store lock is released between batches.
 const IMPORT_BATCH: usize = 100;
 
@@ -188,6 +189,12 @@ impl HistoryService {
             self.import_threads.lock().unwrap().push(handle);
         }
         Ok(())
+    }
+
+    pub(crate) fn read_store<T>(&self, f: impl FnOnce(&Connection) -> Result<T>) -> Result<T> {
+        let mut inner = self.inner.lock().unwrap();
+        self.ensure_loaded(&mut inner, "")?;
+        f(connection(&inner)?)
     }
 
     fn run_import(&self, save_folder: &str) {
@@ -402,14 +409,31 @@ impl HistoryService {
     /// Delete a Note and scrub it from any imported legacy files. Returns the Note as it was
     /// (so the caller can remove its audio and exports), or `None` if the id is unknown.
     pub fn delete(&self, save_folder: &str, id: &str) -> Result<Option<HistoryRecord>> {
+        self.remove_record(save_folder, id, false)
+    }
+    pub fn purge_expired(&self, save_folder: &str, id: &str) -> Result<Option<HistoryRecord>> {
+        self.remove_record(save_folder, id, true)
+    }
+    fn remove_record(
+        &self,
+        save_folder: &str,
+        id: &str,
+        expired_only: bool,
+    ) -> Result<Option<HistoryRecord>> {
         let removed = {
             let mut inner = self.inner.lock().unwrap();
             self.ensure_loaded(&mut inner, save_folder)?;
-            if !inner.records.contains_key(id) {
-                return Ok(None);
-            }
+
             let conn = connection(&inner)?;
             let tx = conn.unchecked_transaction()?;
+            let removed = if expired_only {
+                Self::expired_record(&tx, id)?
+            } else {
+                inner.records.get(id).cloned()
+            };
+            if removed.is_none() {
+                return Ok(None);
+            }
             let key: Option<i64> = tx
                 .query_row("SELECT key FROM notes WHERE id = ?1", [id], |row| {
                     row.get(0)
@@ -426,7 +450,8 @@ impl HistoryService {
                     tracing::warn!(folder, error = %e, "failed to scrub deleted note from legacy files");
                 }
             }
-            inner.records.remove(id)
+            inner.records.remove(id);
+            removed
         };
         self.publish(StoreEvent::Deleted(id.to_string()));
         Ok(removed)
@@ -484,19 +509,20 @@ fn open_database(path: &Path) -> Result<Connection> {
     conn.busy_timeout(std::time::Duration::from_secs(5))?;
     conn.query_row("PRAGMA journal_mode = WAL", [], |_| Ok(()))?;
     conn.pragma_update(None, "synchronous", "NORMAL")?;
+    conn.pragma_update(None, "foreign_keys", true)?;
     migrate(&conn)?;
     Ok(conn)
 }
 
 fn migrate(conn: &Connection) -> Result<()> {
-    let version: i64 = conn.query_row("PRAGMA user_version", [], |row| row.get(0))?;
+    let tx = rusqlite::Transaction::new_unchecked(conn, rusqlite::TransactionBehavior::Immediate)?;
+    let version: i64 = tx.query_row("PRAGMA user_version", [], |row| row.get(0))?;
     if version > SCHEMA_VERSION {
         bail!("notes.sqlite schema {version} is newer than this app supports ({SCHEMA_VERSION})");
     }
     if version < 1 {
-        conn.execute_batch(
-            "BEGIN;
-             CREATE TABLE notes (
+        tx.execute_batch(
+            "CREATE TABLE notes (
                  id TEXT PRIMARY KEY NOT NULL,
                  record TEXT NOT NULL CHECK (json_valid(record)),
                  kind TEXT GENERATED ALWAYS AS (json_extract(record, '$.kind')) VIRTUAL,
@@ -508,15 +534,13 @@ fn migrate(conn: &Connection) -> Result<()> {
                  imported_at TEXT NOT NULL,
                  note_count INTEGER NOT NULL
              );
-             PRAGMA user_version = 1;
-             COMMIT;",
+             PRAGMA user_version = 1;",
         )
         .context("create note store schema")?;
     }
     if version < 2 {
         // An INTEGER PRIMARY KEY gives each Note a stable integer key (plain rowids may be
         // renumbered by VACUUM); search index rowids are derived from it.
-        let tx = conn.unchecked_transaction()?;
         tx.execute_batch(&format!(
             "CREATE TABLE notes_v2 (
                  key INTEGER PRIMARY KEY,
@@ -546,13 +570,19 @@ fn migrate(conn: &Connection) -> Result<()> {
             }
         }
         tx.pragma_update(None, "user_version", 2)?;
-        tx.commit().context("commit search index migration")?;
     }
-    Ok(())
+    if version < 3 {
+        tx.execute_batch(include_str!("domains/schema.sql"))?;
+        tx.pragma_update(None, "user_version", 3)?;
+        if version == 0 {
+            tx.execute("UPDATE retention_policy SET enabled=1", [])?;
+        }
+    }
+    tx.commit().context("commit Note store migration")
 }
 
 fn load_all(conn: &Connection) -> Result<HashMap<String, HistoryRecord>> {
-    let mut stmt = conn.prepare("SELECT id, record FROM notes")?;
+    let mut stmt = conn.prepare("SELECT n.id,n.record FROM notes n JOIN note_lifecycle l ON l.note_id=n.id WHERE l.trashed_at IS NULL")?;
     let rows = stmt.query_map([], |row| {
         Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
     })?;

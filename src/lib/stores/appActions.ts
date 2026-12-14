@@ -66,7 +66,7 @@ export async function executeDelete(item: HistoryListItem) {
 		if (wasViewing) {
 			appState.selectedItem = null;
 		}
-		showToast('Deleted', 'success');
+		showToast('Moved to Trash', 'success');
 	} catch (e) {
 		showToast('Delete failed: ' + String(e), 'error');
 	} finally {

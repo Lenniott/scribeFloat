@@ -1,6 +1,8 @@
+#[path = "scribefloat/domain_commands.rs"]
+mod domain_commands;
 use anyhow::{anyhow, Context, Result};
 use scribefloat_lib::services::context_search::{
-    build_index, default_model_cache_dir, export_context_pack, search_index, FastEmbedProvider,
+    build_index, bundled_embedding_dir, export_context_pack, search_index, FastEmbedProvider,
     SearchOptions,
 };
 use scribefloat_lib::services::history::{default_app_data_dir, HistoryService, NOTES_DB_FILE};
@@ -36,6 +38,7 @@ fn run() -> Result<()> {
         Some("index") => run_index(&args[1..], &save_folder, db),
         Some("search") => run_search(&args[1..], &save_folder, db),
         Some("context") => run_context(&args[1..], &save_folder, db),
+        Some("domain") => domain_commands::run(open_notes(db)?, &args[1..]),
         Some("find") => run_find(&args[1..], &save_folder, db),
         Some(other) => Err(anyhow!("unknown command `{other}`")),
         None => Err(anyhow!("missing command")),
@@ -111,7 +114,7 @@ fn run_index(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result<
     match args.first().map(String::as_str) {
         Some("build") => {
             let history = open_notes(db)?;
-            let mut provider = provider(save_folder)?;
+            let mut provider = provider()?;
             let manifest = build_index(&history, save_folder, &mut provider)?;
             println!(
                 "indexed {} chunks with {} ({})",
@@ -128,12 +131,9 @@ fn run_search(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Result
     let mut args = args.to_vec();
     let query = take_query(&mut args)?;
     let options = parse_search_options(query, &mut args)?;
-    let mut provider = provider(save_folder)?;
-    let history = db
-        .filter(|path| path.exists())
-        .map(|path| open_notes(Some(path)))
-        .transpose()?;
-    let results = search_index(history.as_deref(), save_folder, &mut provider, &options)?;
+    let mut provider = provider()?;
+    let history = open_notes(db)?;
+    let results = search_index(&history, save_folder, &mut provider, &options)?;
     for result in results {
         let timestamp = timestamp_label(result.start_ms, result.end_ms)
             .map(|ts| format!(" {ts}"))
@@ -164,13 +164,10 @@ fn run_context(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Resul
         .or_else(|| take_option_value(&mut args, "-o"))
         .ok_or_else(|| anyhow!("context requires --out <path>"))?;
     let options = parse_search_options(query, &mut args)?;
-    let mut provider = provider(save_folder)?;
-    let history = db
-        .filter(|path| path.exists())
-        .map(|path| open_notes(Some(path)))
-        .transpose()?;
+    let mut provider = provider()?;
+    let history = open_notes(db)?;
     let results = export_context_pack(
-        history.as_deref(),
+        &history,
         save_folder,
         &mut provider,
         &options,
@@ -180,8 +177,8 @@ fn run_context(args: &[String], save_folder: &str, db: Option<PathBuf>) -> Resul
     Ok(())
 }
 
-fn provider(save_folder: &str) -> Result<FastEmbedProvider> {
-    FastEmbedProvider::new_verified(default_model_cache_dir(save_folder))
+fn provider() -> Result<FastEmbedProvider> {
+    FastEmbedProvider::bundled(&bundled_embedding_dir(None)?)
 }
 
 fn parse_search_options(query: String, args: &mut Vec<String>) -> Result<SearchOptions> {
@@ -249,14 +246,15 @@ fn print_help() {
     println!(
         "scribefloat-cli local note search\n\n\
 Usage:\n  \
+scribefloat-cli [--db <notes.sqlite>] domain list|save|review|link|reject|unlink|undo\n  \
 scribefloat-cli [--db <notes.sqlite>] find <words> [--limit 20]\n  \
 scribefloat-cli [--save-folder <path>] [--db <notes.sqlite>] index build\n  \
 scribefloat-cli [--save-folder <path>] search <query> [--limit 20] [--since 90d] [--tag tag]\n  \
 scribefloat-cli [--save-folder <path>] context --query <query> --out <path> [--limit 12] [--since 90d] [--tag tag]\n\n\
 find      Fast keyword search over the app's notes (no AI). Every word must match;\n          \
 quote a phrase for the shell, e.g. find '\"next quarter\"'. Prints date, title, id, snippet.\n\
-index/search/context  AI context search (BGE embeddings) over a separate vector index.\n\n\
+index/search/context  AI context search (BGE embeddings) in the selected notes.sqlite database.\n\n\
 Defaults come from the app: notes.sqlite and the save folder in config.json, both in the\n\
-app data folder. The CLI only reads notes; open the app once to set them up.\n"
+app data folder. Semantic search refreshes derived vectors. Open the app once to create the store.\n"
     );
 }

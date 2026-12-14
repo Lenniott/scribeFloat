@@ -1,4 +1,5 @@
 <script lang="ts">
+	import NoteDomains from '@sections/NoteDomains.svelte';
 	import { onMount, onDestroy } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { invoke } from '@tauri-apps/api/core';
@@ -49,7 +50,7 @@
 
 	const rightPanelOptions: { id: RightPanel; label: string }[] = [
 		{ id: 'transcript', label: 'Transcript' },
-		{ id: 'metadata', label: 'Metadata' },
+		{ id: 'metadata', label: 'Domains' },
 	];
 
 	function defaultRightPanels(hasSegs: boolean, written: string): {
@@ -259,7 +260,7 @@
 		{:else if showMetadata}
 			<div class="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
 				<div class="min-h-0 flex-1 overflow-y-auto px-4 py-3">
-					<p class="sf-body-md text-fg-muted">Tags and keywords — not wired yet.</p>
+					{#key id}<NoteDomains {id}/>{/key}
 				</div>
 			</div>
 		{/if}

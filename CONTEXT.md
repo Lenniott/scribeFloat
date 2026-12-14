@@ -47,7 +47,7 @@ Capture methods are ways of creating a Note. They are not distinct object types 
 
 | Term | Definition |
 |---|---|
-| **Record** | Long-form in-app recording. Durable audio (saved to Note folder). Same bundled Whisper Small as Dictate. Stop confirmation safeguard. Previously called "Scribe." |
+| **Record** | Long-form in-app recording. Staging audio is removed after successful transcription. Same bundled Whisper Small as Dictate. Stop confirmation safeguard. Previously called "Scribe." |
 | **Dictate** | Quick-capture. Hotkey-triggered from anywhere. Temp audio (deleted on success). Same bundled Whisper Small as Record. No stop confirmation. Output pastes to active app or clipboard. Produces a `quick` Note. |
 | **Upload** | Bulk Note creation from external sources: audio files, markdown files, URLs, video URLs. Previously called "Transcribe." |
 | **Recording** | The act of capturing audio. A UI state and verb-noun, not a domain object. Bounded by Start / Stop. |
@@ -70,13 +70,14 @@ The full UI taxonomy lives in `skills/ui-taxonomy/SKILL.md`. Summary of levels r
 | **Section** | A contained mental model — about one clearly-named thing | Note detail, Filter panel, Settings group |
 | **Region** | A fixed structural area of the layout, regardless of content | Sidebar, title bar, main content area |
 
-**App Areas** (top-level routed Regions). Sidebar today: Home, Notes, Upload, Settings. Float is not a sidebar Area yet.
+**App Areas** (top-level routed Regions). Sidebar today: Home, Notes, Domains, Upload, Settings. Float is not a sidebar Area yet.
 
 | Area | Purpose |
 |---|---|
 | **App** | The single persistent window. Sidebar Region + title bar Region + content Region. Previously called "Shell" — too technical. |
 | **Home** | Summary landing Area. Recent Notes, stats, quick actions. Previously called "Dashboard." (Triage inbox is not built — see Triage.) |
 | **Notes** | Browse all Notes. Filterable by capture method. (Filter by tags, Layer Items, and Triage status is not built.) |
+| **Domains** | Build and review saved searches, link Notes, and browse passage evidence by semantic concept. Includes unkept Notes and Trash. |
 | **Upload** | Bulk Note creation from external sources: audio files, markdown files, URLs, video URLs. |
 | **Float** | Not shipped. Glossary-only — build and manage Layers, Steps, Flows, Vocabulary when it lands. |
 | **Settings** | Config, permissions, hotkeys, help. |
@@ -140,12 +141,12 @@ Triage is part of Float. It is not yet built. Home is stats + recent Notes; ther
 
 ## Knowledge layer
 
-The knowledge layer is a future phase that builds on Float's vocabulary. It is not yet built.
+Domains for Note discovery and linking are implemented. Knowledge Artifacts remain a future phase.
 
 | Term | Definition |
 |---|---|
 | **Knowledge** | The overall knowledge system in ScribeFloat. The layer above Notes — where synthesized, cross-Note understanding lives. |
-| **Domain** | A named knowledge area within Knowledge (e.g. "ScribeFloat Vision", "UX Practice", "Product X"). A folder. Contains Artifacts and can link to other Domains. |
+| **Domain** | A named knowledge area within Knowledge (e.g. "ScribeFloat Vision", "UX Practice", "Product X"). A saved search with keywords and individually scoped semantic concepts. Links are whole-Note decisions. |
 | **Artifact** | A synthesized knowledge document within a Domain. Built from many Notes over time. Has a type (persona, stakeholder, user flow, decision log, user quotes, etc.) expressed as frontmatter. A markdown file — human- and agent-readable, no database. |
 | **Artifact type** | What kind of Artifact it is. Determines structure and fields. Fixed catalog to start; user-extensible later. |
 
@@ -163,7 +164,7 @@ Notes  →  Sources     transcript, written, web, upload_audio...
 
 Notes are linked to Artifacts through Float's tag and keyword Vocabulary — Float tags a Note, that Note becomes source material for any Artifact in a Domain that shares those tags. Artifacts reference back to the Notes they were built from.
 
-Storage: Domains are folders. Artifacts are markdown files with YAML frontmatter (`type:`, `title:`, `tags:`, `sources:`). Human-readable, agent-readable, diffable in git. No database required.
+Domain definitions and Note links live in SQLite ([ADR-0020](docs/adr/0020-domains-discover-notes-and-links-keep-them.md)). The proposed Artifact format is Markdown with YAML frontmatter.
 
 ---
 

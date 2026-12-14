@@ -108,7 +108,7 @@ For Scribe recordings and the Transcribe file-import feature:
 |-------|-----------------------|------------------------------|
 | Audio written to disk | Yes — `mic.wav` (and `speaker.wav` if dual-source) streamed during capture | No — user's source file is read but not copied |
 | Written by | `AudioService` during capture; `OutputService` for merged speaker WAV, transcripts, manifests, cleanup | N/A for audio — user's source file is read only |
-| Deleted after transcription | Yes — session staging folder removed when **Keep audio after transcription** is off and the transcript is non-empty; WAVs kept in `{save_folder}/{timestamp}/` when that setting is on | N/A — user owns source file |
+| Deleted after transcription | Yes. Successful transcription removes the session staging folder and its WAV files. | N/A — user owns source file |
 | Transcript location | Canonical Note in the app data folder (`notes.sqlite`); optional exported `.md` in the save folder | Canonical Note in the app data folder (`notes.sqlite`); optional `.md` in user-chosen output folder |
 | Location while on disk | Staging WAVs in `{save_folder}/{timestamp}/`; transcripts at save folder root | Source audio untouched |
 
@@ -151,10 +151,11 @@ Revoking a permission does not delete any existing data. The affected feature de
 | App configuration | OS app-data dir (`config.json`) | JSON |
 | Whisper model files | OS app-data dir (`models/`) | Binary (ggml) |
 | Nemotron-3 diarization model | OS app-data dir (`models/`) | Binary (ONNX) |
-| Notes (transcripts, written notes, titles, tags) | OS app-data dir (`notes.sqlite`) | SQLite |
+| Domain search model | Installed application resources | Quantized ONNX and tokenizer files |
+| Notes, Domain definitions, decisions and passage embeddings | OS app-data dir (`notes.sqlite`) | SQLite |
 | Exported transcripts | User save folder root (default: `~/Documents/transcripts_scribefloat/`) | Markdown (`.md`) |
-| Pre-SQLite note store | User save folder (`history.jsonl`, `.notes/`); imported once into `notes.sqlite` and kept as a backup. Deleting a Note also removes it from these files | JSONL / JSON / Markdown |
-| Audio recordings | User save folder, inside per-session subfolders (when retained) | WAV |
+| Pre-SQLite note store | User save folder (`history.jsonl`, `.notes/`); imported once into `notes.sqlite` and kept as a backup. Permanent deletion removes the Note from these files | JSONL / JSON / Markdown |
+| Audio recordings | User save folder, inside per-session subfolders for explicit recording-only saves or recovery | WAV |
 | Dictate history log | User save folder (`dictate.jsonl`) | JSONL |
 | Dictate temp capture | App local data dir (`dictate_temp/`, deleted on success) | WAV |
 | Dictate failure salvage | User save folder (`dictate_failures/`, only on transcription error) | WAV |
@@ -172,7 +173,6 @@ OS app-data directories:
 - `save_folder` — path to transcript output directory
 - `open_scribe_hotkey`, `dictate_hotkey` — hotkey strings (stored in config; not currently editable via the Settings UI)
 - `include_timestamps` — whether transcripts include timestamps
-- `keep_wav` — whether WAV recordings are retained after transcription (default: deleted)
 - `scribe_capture_speaker` — whether speaker capture is enabled
 - `preferred_input_device`, `preferred_speaker_device` — audio device names
 - `input_label`, `output_label` — display labels for the two Scribe audio sources

@@ -203,8 +203,8 @@ impl OutputService {
     }
 
     /// After a successful Scribe transcription: drop `session.json` (and `notes.json`).
-    pub fn finalize_scribe_session(&self, session_dir: &Path, keep_wav: bool) -> Result<()> {
-        session::finalize_scribe_session(session_dir, keep_wav)
+    pub fn finalize_scribe_session(&self, session_dir: &Path) -> Result<()> {
+        session::finalize_scribe_session(session_dir)
     }
 
     /// Write or replace `{session_dir}/session.json` for Scribe lifecycle tracking.
@@ -659,7 +659,7 @@ mod tests {
     }
 
     #[test]
-    fn finalize_scribe_session_removes_dir_when_keep_wav_off() {
+    fn finalize_scribe_session_removes_dir_after_success() {
         let svc = OutputService;
         let save_folder = temp_save_folder();
         let session_dir = PathBuf::from(&save_folder).join("2026-05-28_13-00-00");
@@ -669,28 +669,9 @@ mod tests {
             .expect("write mic");
         let transcript = PathBuf::from(&save_folder).join("note_tiny.md");
         std::fs::write(&transcript, b"# test").unwrap();
-        svc.finalize_scribe_session(&session_dir, false)
-            .expect("finalize");
+        svc.finalize_scribe_session(&session_dir).expect("finalize");
         assert!(transcript.is_file());
         assert!(!session_dir.exists());
-    }
-
-    #[test]
-    fn finalize_scribe_session_keeps_wavs_when_keep_wav_on() {
-        let svc = OutputService;
-        let save_folder = temp_save_folder();
-        let session_dir = PathBuf::from(&save_folder).join("2026-05-28_14-00-00");
-        std::fs::create_dir_all(&session_dir).unwrap();
-        std::fs::write(session_dir.join("session.json"), b"{}").unwrap();
-        std::fs::write(session_dir.join("notes.json"), b"{}").unwrap();
-        svc.write_wav(&[0.0; 400], 16_000, &session_dir.join("mic.wav"))
-            .expect("write mic");
-        svc.finalize_scribe_session(&session_dir, true)
-            .expect("finalize");
-        assert!(session_dir.is_dir());
-        assert!(session_dir.join("mic.wav").is_file());
-        assert!(!session_dir.join("session.json").exists());
-        assert!(!session_dir.join("notes.json").exists());
     }
 
     #[test]
@@ -770,5 +751,4 @@ mod tests {
         let result = svc.format_dictate_text(&segments);
         assert_eq!(result, "hello world again");
     }
-
 }

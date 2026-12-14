@@ -441,6 +441,7 @@ pub(crate) fn handle_os_opened_audio(app: &AppHandle, paths: Vec<PathBuf>) {
     );
 }
 
+#[cfg(any(windows, target_os = "linux"))]
 fn collect_argv_audio_paths() -> Vec<PathBuf> {
     // Windows / Linux Open With passes plain paths on argv. Skip flags.
     std::env::args()
@@ -931,6 +932,35 @@ pub fn run() {
             app.manage(ctrl); // for scribe commands
             app.manage(Arc::clone(&dictate_ctrl)); // for dictate commands
             app.manage(Arc::clone(&transcribe_ctrl)); // for transcribe commands
+            let domain_workspace = Arc::new(services::domains::DomainWorkspace::new(
+                history.clone(),
+                app.path().resource_dir().ok(),
+            ));
+            app.manage(domain_workspace.clone());
+            // Coalesce Note edits. SQLite invalidates stale passages inside the write transaction.
+            let (wake, changes) = std::sync::mpsc::sync_channel(1);
+            let _ = wake.try_send(());
+            history.subscribe(move |event| {
+                if !matches!(event, services::history::StoreEvent::Deleted(_)) {
+                    let _ = wake.try_send(());
+                }
+            });
+            let maintenance = history_ctrl.clone();
+            std::thread::Builder::new()
+                .name("note-maintenance".into())
+                .spawn(move || loop {
+                    match changes.recv_timeout(std::time::Duration::from_secs(600)) {
+                        Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => break,
+                        _ => {
+                            if let Err(e) = maintenance.maintain_retention() {
+                                tracing::warn!(error=%e,"Note retention failed");
+                            }
+                            if let Err(e) = domain_workspace.refresh_if_needed() {
+                                tracing::warn!(error=%e,"Note indexing failed");
+                            }
+                        }
+                    }
+                })?;
             app.manage(history_ctrl); // for history commands
             app.manage(update);
 
@@ -950,9 +980,12 @@ pub fn run() {
             // passes files on argv. Drain after controllers exist so Upload-from-OS can start.
             // Skip while onboarding is incomplete (paths stay in the pending buffer).
             {
-                let mut pending = app.state::<PendingOsAudioPaths>().take();
+                let pending = app.state::<PendingOsAudioPaths>().take();
                 #[cfg(any(windows, target_os = "linux"))]
-                pending.extend(collect_argv_audio_paths());
+                let pending = pending
+                    .into_iter()
+                    .chain(collect_argv_audio_paths())
+                    .collect::<Vec<_>>();
                 if !pending.is_empty() {
                     if is_first_run {
                         app.state::<PendingOsAudioPaths>().push_all(pending);
@@ -1094,8 +1127,6 @@ pub fn run() {
             commands::settings::settings_set_dictate_auto_paste,
             commands::settings::settings_get_dictate_auto_enter,
             commands::settings::settings_set_dictate_auto_enter,
-            commands::settings::settings_get_keep_wav,
-            commands::settings::settings_set_keep_wav,
             commands::settings::settings_get_save_transcripts_as_markdown,
             commands::settings::settings_set_save_transcripts_as_markdown,
             commands::settings::settings_get_user_display_name,
@@ -1105,6 +1136,14 @@ pub fn run() {
             commands::dictate::dictate_get_history,
             commands::dictate::dictate_trigger,
             commands::dictate::dictate_get_state,
+            commands::domains::domain_catalog,
+            commands::domains::domain_save,
+            commands::domains::domain_decide,
+            commands::domains::domain_preview,
+            commands::domains::note_library,
+            commands::domains::retention_save,
+            commands::domains::note_keep,
+            commands::domains::note_restore,
             commands::history::history_list,
             commands::history::history_get_detail,
             commands::history::history_render_markdown,

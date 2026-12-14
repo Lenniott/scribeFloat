@@ -29,7 +29,10 @@ pub(crate) fn forward_store_events(app: AppHandle, history: &HistoryService) {
                 NOTE_ITEM_UPDATED_EVENT,
                 NoteItemUpdatedPayload { id: id.clone() },
             ),
-            StoreEvent::Deleted(_) => Ok(()),
+            StoreEvent::Deleted(id) => app.emit(
+                NOTE_ITEM_UPDATED_EVENT,
+                NoteItemUpdatedPayload { id: id.clone() },
+            ),
             StoreEvent::Import(status) => app.emit(NOTE_IMPORT_STATUS_EVENT, status),
         }
         .ok();

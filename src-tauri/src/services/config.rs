@@ -111,7 +111,6 @@ mod tests {
         let cfg = service.get();
         assert!(cfg.include_timestamps);
         assert!(!cfg.onboarding_complete);
-        assert!(!cfg.keep_wav);
         assert!(!cfg.dictate_auto_enter);
         assert!(cfg.save_folder.contains("transcripts_scribefloat"));
     }

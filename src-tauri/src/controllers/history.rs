@@ -85,7 +85,17 @@ impl HistoryController {
             .get(&save_folder, id)
             .map_err(|e| e.to_string())?
             .ok_or_else(|| format!("note not found: {id}"))?;
-        Ok(!record.tags.is_empty())
+        let kept = self
+            .history
+            .read_store(|conn| {
+                Ok(conn.query_row(
+                    "SELECT manual_keep FROM note_lifecycle WHERE note_id=?1",
+                    [id],
+                    |r| r.get::<_, bool>(0),
+                )? || crate::services::domains::has_links(conn, id)?)
+            })
+            .map_err(|e| e.to_string())?;
+        Ok(kept || !record.tags.is_empty())
     }
 
     pub fn search(
@@ -225,10 +235,11 @@ impl HistoryController {
             written = store.iter().filter(|r| r.kind == HistoryKind::Written).count(),
             "history_list store records"
         );
-        let known_markdown: HashSet<String> = store
-            .iter()
-            .filter_map(|r| r.markdown_path.clone())
-            .collect();
+        let known_markdown:HashSet<String>=self.history.read_store(|conn|{
+            let mut stmt=conn.prepare("SELECT json_extract(record,'$.markdown_path') FROM notes WHERE json_extract(record,'$.markdown_path') IS NOT NULL")?;
+            let rows=stmt.query_map([],|r|r.get(0))?;
+            Ok(rows.collect::<rusqlite::Result<_>>()?)
+        }).map_err(|e|e.to_string())?;
 
         let mut items: Vec<HistoryListItem> = store;
 
@@ -397,22 +408,26 @@ impl HistoryController {
         if is_legacy(id) {
             return Err("legacy items are read-only and cannot be deleted".to_string());
         }
+        self.history.trash(id).map_err(|e| e.to_string())
+    }
+    pub fn maintain_retention(&self) -> anyhow::Result<()> {
+        self.history.sweep_to_trash()?;
         let save_folder = self.config.get().save_folder;
-        let Some(record) = self
-            .history
-            .delete(&save_folder, id)
-            .map_err(|e| e.to_string())?
-        else {
-            return Ok(()); // unknown / already deleted — idempotent
-        };
-
+        for id in self.history.expired_trash()? {
+            if let Some(record) = self.history.purge_expired(&save_folder, &id)? {
+                self.remove_exports(&record, &save_folder);
+            }
+        }
+        Ok(())
+    }
+    fn remove_exports(&self, record: &HistoryRecord, save_folder: &str) {
         // Remove kept audio: prefer the whole session dir, fall back to a single wav.
         if let Some(dir) = record.session_dir.as_deref() {
-            if let Some(safe) = within_save_folder(dir, &save_folder) {
+            if let Some(safe) = within_save_folder(dir, save_folder) {
                 self.output.remove_session_dir(&safe);
             }
         } else if let Some(audio) = record.audio_path.as_deref() {
-            if let Some(safe) = within_save_folder(audio, &save_folder) {
+            if let Some(safe) = within_save_folder(audio, save_folder) {
                 if let Err(e) = self.output.delete_wav(&safe) {
                     tracing::warn!(path = %safe.display(), error = %e, "failed to delete audio file");
                 }
@@ -421,13 +436,12 @@ impl HistoryController {
 
         // Remove the exported markdown.
         if let Some(md) = record.markdown_path.as_deref() {
-            if let Some(safe) = within_save_folder(md, &save_folder) {
+            if let Some(safe) = within_save_folder(md, save_folder) {
                 if let Err(e) = self.output.delete_file(&safe) {
                     tracing::warn!(path = %safe.display(), error = %e, "failed to delete markdown file");
                 }
             }
         }
-        Ok(())
     }
 
     /// Read a legacy `.md` file, rejecting any path outside the configured save folder.
@@ -666,6 +680,20 @@ mod tests {
 
         f.ctrl.delete(&id).unwrap();
 
+        assert!(
+            md.exists() && session_dir.exists(),
+            "Trash preserves files for restore"
+        );
+        f.history
+            .read_store(|c| {
+                c.execute(
+                    "UPDATE note_lifecycle SET trashed_at=0 WHERE note_id=?1",
+                    [&id],
+                )?;
+                Ok(())
+            })
+            .unwrap();
+        f.ctrl.maintain_retention().unwrap();
         assert!(!md.exists(), "markdown should be deleted");
         assert!(!session_dir.exists(), "session dir should be removed");
         assert!(

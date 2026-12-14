@@ -1,17 +1,12 @@
 # ADR-0019: Note vectors share the SQLite store
 
-**Status:** Aspirational  
-**Wayfinder:** small_llm / Note metadata and vector search
+**Status:** Partially implemented
 
-The desktop app and CLI already share Note access and full-text search through `HistoryService`. The CLI's vector search still reads an index in the save folder, with copied transcript text, that is rebuilt by an explicit command. In particular, `--db` selects the Notes for `index build`, while `search` and `context` read vectors by save folder.
+**Wayfinder:** Note search
 
-Store derived Note vectors in `notes.sqlite`, in rows tied to the Note and the source spans they represent. Resolve result text from the Note using those references. Desktop commands and CLI commands call the same core Note and search modules. The database selected by the caller scopes both Notes and their vectors. See [ADR-0015](0015-whisper-line-is-the-transcript-atom.md) and [ADR-0018](0018-notes-stored-in-sqlite-in-app-data.md).
+The desktop and CLI share speaker-aware chunking, the bundled BGE Small English v1.5 model and the SQLite vector index. The database selected by the caller scopes both Notes and vectors. A passage keeps its source offsets and transcript line range. Text and speaker labels resolve from the Note.
 
-- Bundle a local embedding model with the app. Use the same model for Note text, search queries, and tag descriptions. Record the model and chunking versions for derived vectors so they can be rebuilt when either changes. The existing BGE Small model is the candidate to verify for packaging.
-- Form transcript chunks from adjacent lines by the same speaker. Target 300 content tokens and allow up to 400 to finish a line. Split an oversized line to respect the cap. Keep unknown speakers distinct from known speakers. Retrieve neighboring lines for display.
-- Commit Note writes and mark changed source text for indexing in the shared write path. Compute vectors in the background after save. Publish them only if the indexed source version still matches. Invalidate stale results on a source edit and remove vector rows when a Note is deleted. Title and tag edits can update filters and displayed metadata without re-embedding source text.
-- Backfill existing Notes from SQLite. Use the same indexing code for backfill, background updates, and CLI rebuilds. Keep full-text search available as vectors are populated.
-- Move CLI `search` and `context` to the selected database before retiring reads and writes of the file-based index.
+The store invalidates affected vectors when written text or transcript sources change. A background worker backfills active Notes and indexes subsequent changes. Publication checks the source revision in a transaction. CLI search uses the same path. Full-text search and manual Domain assignment are available during indexing.
 
 ## Relational source storage to test
 

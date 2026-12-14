@@ -261,19 +261,6 @@ pub fn settings_set_dictate_auto_enter(
 }
 
 #[tauri::command]
-pub fn settings_get_keep_wav(ctrl: State<'_, Arc<SettingsController>>) -> Result<bool, AppError> {
-    Ok(ctrl.get_keep_wav())
-}
-
-#[tauri::command]
-pub fn settings_set_keep_wav(
-    ctrl: State<'_, Arc<SettingsController>>,
-    enabled: bool,
-) -> Result<(), AppError> {
-    ctrl.set_keep_wav(enabled).map_err(AppError::from)
-}
-
-#[tauri::command]
 pub fn settings_get_save_transcripts_as_markdown(
     ctrl: State<'_, Arc<SettingsController>>,
 ) -> Result<bool, AppError> {

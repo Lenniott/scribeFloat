@@ -43,9 +43,6 @@ pub struct Config {
     #[serde(default = "default_save_folder")]
     pub save_folder: String,
 
-    #[serde(default)]
-    pub keep_wav: bool,
-
     #[serde(default = "default_true")]
     pub include_timestamps: bool,
 
@@ -122,7 +119,6 @@ impl Default for Config {
     fn default() -> Self {
         Self {
             save_folder: default_save_folder(),
-            keep_wav: false,
             include_timestamps: true,
             open_scribe_hotkey: default_open_scribe_hotkey(),
             dictate_hotkey: default_dictate_hotkey(),
@@ -632,7 +628,7 @@ pub struct HistoryRecord {
     /// Exported markdown path, when written.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub markdown_path: Option<String>,
-    /// Kept-audio session directory (Scribe with keep_wav).
+    /// Legacy kept-audio session directory.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub session_dir: Option<String>,
     /// Primary kept audio file (e.g. `{session_dir}/mic.wav`).
@@ -752,7 +748,7 @@ impl HistoryRecord {
         }
     }
 
-    /// Build a Scribe record. `session_dir`/`audio_path` are set when `keep_wav` is on so
+    /// Build a Scribe record. `session_dir`/`audio_path` can reference legacy audio so
     /// the History delete path can remove the kept audio. `markdown_path` is set when the
     /// markdown toggle is on.
     #[allow(clippy::too_many_arguments)]

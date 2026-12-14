@@ -1,3 +1,5 @@
+use super::bundled_models::file_sha256_hex;
+use super::vector_index;
 use crate::services::history::HistoryService;
 use crate::types::{HistoryKind, HistoryRecord};
 use anyhow::{anyhow, Context, Result};
@@ -5,7 +7,6 @@ use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::hash::{Hash, Hasher};
-use std::io::{BufRead, Write};
 use std::path::{Path, PathBuf};
 
 pub const INDEX_SCHEMA_VERSION: u8 = 1;
@@ -43,6 +44,12 @@ pub struct ContextChunk {
     pub start_ms: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub end_ms: Option<i64>,
+    #[serde(default)]
+    pub speaker: Option<String>,
+    #[serde(skip)]
+    pub before: Option<String>,
+    #[serde(skip)]
+    pub after: Option<String>,
     pub text: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     transcript_span: Option<TranscriptSpan>,
@@ -120,17 +127,28 @@ pub trait EmbeddingProvider {
 
 pub struct FastEmbedProvider {
     model: fastembed::TextEmbedding,
+    queries: std::collections::VecDeque<(String, Vec<f32>)>,
     chunk_tokenizer: tokenizers::Tokenizer,
 }
 
 impl FastEmbedProvider {
-    pub fn new(cache_dir: PathBuf) -> Result<Self> {
-        let mut options =
-            fastembed::TextInitOptions::new(fastembed::EmbeddingModel::BGESmallENV15Q);
-        options.cache_dir = cache_dir;
-        options.show_download_progress = true;
+    pub fn bundled(dir: &Path) -> Result<Self> {
+        use fastembed::{Pooling, QuantizationMode, TokenizerFiles, UserDefinedEmbeddingModel};
+        verify_bge_model_cache(dir)?;
+        let read = |name: &str| {
+            std::fs::read(dir.join(name)).with_context(|| format!("load bundled {name}"))
+        };
+        let files = TokenizerFiles {
+            tokenizer_file: read("tokenizer.json")?,
+            config_file: read("config.json")?,
+            tokenizer_config_file: read("tokenizer_config.json")?,
+            special_tokens_map_file: read("special_tokens_map.json")?,
+        };
+        let definition = UserDefinedEmbeddingModel::new(read(BGE_MODEL_FILE)?, files)
+            .with_pooling(Pooling::Cls)
+            .with_quantization(QuantizationMode::Static);
         let model =
-            fastembed::TextEmbedding::try_new(options).context("load BGE embedding model")?;
+            fastembed::TextEmbedding::try_new_from_user_defined(definition, Default::default())?;
         let mut chunk_tokenizer = model.tokenizer.clone();
         chunk_tokenizer
             .with_truncation(None)
@@ -139,13 +157,8 @@ impl FastEmbedProvider {
         Ok(Self {
             model,
             chunk_tokenizer,
+            queries: Default::default(),
         })
-    }
-
-    pub fn new_verified(cache_dir: PathBuf) -> Result<Self> {
-        let provider = Self::new(cache_dir.clone())?;
-        verify_bge_model_cache(&cache_dir)?;
-        Ok(provider)
     }
 }
 
@@ -171,6 +184,9 @@ impl EmbeddingProvider for FastEmbedProvider {
     }
 
     fn embed_query(&mut self, query: &str) -> Result<Vec<f32>> {
+        if let Some((_, v)) = self.queries.iter().find(|(text, _)| text == query) {
+            return Ok(v.clone());
+        }
         let text = format!("{BGE_QUERY_INSTRUCTION}{query}");
         let mut embeddings = self
             .model
@@ -179,41 +195,38 @@ impl EmbeddingProvider for FastEmbedProvider {
         let embedding = embeddings
             .pop()
             .ok_or_else(|| anyhow!("embedding provider returned no query vector"))?;
-        Ok(normalize(embedding))
-    }
-}
-
-pub fn index_dir(save_folder: &str) -> PathBuf {
-    PathBuf::from(save_folder).join(".indexes").join("context")
-}
-
-pub fn default_model_cache_dir(save_folder: &str) -> PathBuf {
-    index_dir(save_folder).join("models")
-}
-
-pub fn verify_bge_model_cache(cache_dir: &Path) -> Result<()> {
-    let candidates = find_files_named(cache_dir, BGE_MODEL_FILE)?;
-    if candidates.is_empty() {
-        return Err(anyhow!(
-            "BGE model file `{}` was not found under {}",
-            BGE_MODEL_FILE,
-            cache_dir.display()
-        ));
-    }
-    let mut mismatches = Vec::new();
-    for candidate in candidates {
-        let actual = file_sha256_hex(&candidate)
-            .with_context(|| format!("hash BGE model {}", candidate.display()))?;
-        if actual == BGE_MODEL_SHA256 {
-            return Ok(());
+        let vector = normalize(embedding);
+        if self.queries.len() >= 128 {
+            self.queries.pop_front();
         }
-        mismatches.push(format!("{} => {}", candidate.display(), actual));
+        self.queries.push_back((query.to_owned(), vector.clone()));
+        Ok(vector)
     }
-    Err(anyhow!(
-        "BGE model SHA-256 mismatch; expected {}, checked {}",
-        BGE_MODEL_SHA256,
-        mismatches.join(", ")
-    ))
+}
+
+pub fn bundled_embedding_dir(resource_dir: Option<&Path>) -> Result<PathBuf> {
+    let mut dirs = Vec::new();
+    if let Some(dir) = resource_dir {
+        dirs.push(dir.join("bge"));
+    }
+    if let Some(dir) = std::env::current_exe()?.parent() {
+        dirs.push(dir.join("../Resources/bge"));
+        dirs.push(dir.join("bge"));
+    }
+    if cfg!(debug_assertions) {
+        dirs.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("bundled-models/bge"));
+    }
+    dirs.into_iter()
+        .find(|p| p.join(BGE_MODEL_FILE).is_file())
+        .context("Bundled search model is missing")
+}
+
+fn verify_bge_model_cache(dir: &Path) -> Result<()> {
+    anyhow::ensure!(
+        file_sha256_hex(&dir.join(BGE_MODEL_FILE))? == BGE_MODEL_SHA256,
+        "BGE model SHA-256 mismatch"
+    );
+    Ok(())
 }
 
 pub fn build_index(
@@ -222,21 +235,9 @@ pub fn build_index(
     provider: &mut dyn EmbeddingProvider,
 ) -> Result<ContextIndexManifest> {
     let records = history.list(save_folder)?;
-    let chunks = chunk_records(&records, provider)?;
-    let documents: Vec<String> = chunks.iter().map(|chunk| chunk.text.clone()).collect();
-    let vectors = if documents.is_empty() {
-        Vec::new()
-    } else {
-        provider.embed_documents(&documents)?
-    };
-    if vectors.len() != chunks.len() {
-        return Err(anyhow!(
-            "embedding count {} did not match chunk count {}",
-            vectors.len(),
-            chunks.len()
-        ));
-    }
-    let embedding_dim = vectors.first().map(|v| v.len()).unwrap_or(0);
+    vector_index::refresh(history, provider)?;
+    let chunks = vector_index::passages(history, provider)?;
+    let embedding_dim = chunks.first().map_or(0, |(_, v)| v.len());
     let manifest = ContextIndexManifest {
         schema_version: INDEX_SCHEMA_VERSION,
         model_id: provider.model_id().to_string(),
@@ -245,34 +246,17 @@ pub fn build_index(
         chunk_count: chunks.len(),
         corpus_fingerprint: corpus_fingerprint(&records),
     };
-    write_index(save_folder, &manifest, &chunks, &vectors)?;
     Ok(manifest)
 }
 
 pub fn search_index(
-    history: Option<&HistoryService>,
+    history: &HistoryService,
     save_folder: &str,
     provider: &mut dyn EmbeddingProvider,
     options: &SearchOptions,
 ) -> Result<Vec<ContextSearchResult>> {
-    let (manifest, chunks, vectors) = read_index(save_folder)?;
-    if manifest.schema_version != INDEX_SCHEMA_VERSION {
-        return Err(anyhow!(
-            "unsupported context index schema {}; rebuild the index",
-            manifest.schema_version
-        ));
-    }
-    if manifest.model_id != provider.model_id() {
-        return Err(anyhow!(
-            "context index was built with {}; rebuild for {}",
-            manifest.model_id,
-            provider.model_id()
-        ));
-    }
-    if chunks.len() != vectors.len() {
-        return Err(anyhow!("context index chunks/vectors are out of sync"));
-    }
-
+    vector_index::refresh(history, provider)?;
+    let chunks = vector_index::passages(history, provider)?;
     let query_vector = provider.embed_query(&options.query)?;
     let query_terms = extract_terms(&options.query);
     let now = chrono::Utc::now();
@@ -283,7 +267,6 @@ pub fn search_index(
 
     let mut results: Vec<ContextSearchResult> = chunks
         .into_iter()
-        .zip(vectors)
         .filter(|(chunk, _)| {
             if let Some(since) = since {
                 let Ok(created) = chrono::DateTime::parse_from_rfc3339(&chunk.created_at) else {
@@ -314,7 +297,7 @@ pub fn search_index(
             .then_with(|| a.chunk_id.cmp(&b.chunk_id))
     });
     results.truncate(options.limit.max(1));
-    if let Some(history) = history {
+    {
         for result in &mut results {
             if result.transcript_span.is_some() {
                 if let Some(record) = history.get(save_folder, &result.note_id)? {
@@ -327,7 +310,7 @@ pub fn search_index(
 }
 
 pub fn export_context_pack(
-    history: Option<&HistoryService>,
+    history: &HistoryService,
     save_folder: &str,
     provider: &mut dyn EmbeddingProvider,
     options: &SearchOptions,
@@ -412,7 +395,7 @@ pub fn render_context_pack(options: &SearchOptions, results: &[ContextSearchResu
     out
 }
 
-fn chunk_records(
+pub(crate) fn chunk_records(
     records: &[HistoryRecord],
     provider: &dyn EmbeddingProvider,
 ) -> Result<Vec<ContextChunk>> {
@@ -463,6 +446,104 @@ fn transcript_lines(record: &HistoryRecord) -> Vec<TranscriptLine<'_>> {
             end_ms: Some(line.end_ms),
         })
         .collect()
+}
+
+// Canonical text is assembled once per Note. Only these source coordinates
+// and the vector are persisted. Transcript coordinates retain line attribution.
+#[derive(Serialize, Deserialize)]
+pub(crate) struct PassageRef {
+    start: usize,
+    end: usize,
+    lines: Option<TranscriptSpan>,
+}
+impl ContextChunk {
+    pub(crate) fn capture(&self) -> HistoryKind {
+        match (&self.transcript_span, self.note_kind) {
+            (None, _) => HistoryKind::Written,
+            (Some(_), HistoryKind::Written) => HistoryKind::Scribe,
+            (_, kind) => kind,
+        }
+    }
+}
+pub(crate) struct NoteSource<'a> {
+    record: &'a HistoryRecord,
+    written: String,
+    transcript: String,
+    lines: Vec<TranscriptLine<'a>>,
+}
+impl<'a> NoteSource<'a> {
+    pub(crate) fn new(record: &'a HistoryRecord) -> Self {
+        let lines = transcript_lines(record);
+        let transcript = lines.iter().map(|l| l.text).collect::<Vec<_>>().join(" ");
+        let written = markdown_blocks(record.written_content.as_deref().unwrap_or("")).join("\n\n");
+        Self {
+            record,
+            written,
+            transcript,
+            lines,
+        }
+    }
+    pub(crate) fn references(&self, chunks: &[ContextChunk]) -> Result<Vec<PassageRef>> {
+        let (mut written_pos, mut transcript_pos) = (0, 0);
+        chunks
+            .iter()
+            .map(|chunk| {
+                let (text, pos) = if chunk.transcript_span.is_some() {
+                    (&self.transcript, &mut transcript_pos)
+                } else {
+                    (&self.written, &mut written_pos)
+                };
+                let start = *pos
+                    + text[*pos..]
+                        .find(&chunk.text)
+                        .context("Cannot locate passage in Note")?;
+                let end = start + chunk.text.len();
+                *pos = end;
+                Ok(PassageRef {
+                    start,
+                    end,
+                    lines: chunk.transcript_span.clone(),
+                })
+            })
+            .collect()
+    }
+    pub(crate) fn resolve(&self, ordinal: usize, reference: PassageRef) -> Result<ContextChunk> {
+        let (source, start_ms, end_ms, speaker) = if let Some(span) = &reference.lines {
+            let first = self
+                .lines
+                .get(span.first)
+                .context("Missing first transcript line")?;
+            let last = self
+                .lines
+                .get(span.last)
+                .context("Missing last transcript line")?;
+            (&self.transcript, first.start_ms, last.end_ms, first.speaker)
+        } else {
+            (&self.written, None, None, None)
+        };
+        let text = source
+            .get(reference.start..reference.end)
+            .context("Invalid passage offsets")?;
+        let mut chunk = make_chunk(
+            self.record,
+            &self.record.tags,
+            ordinal,
+            start_ms,
+            end_ms,
+            text.to_owned(),
+        );
+        chunk.speaker = speaker.map(str::to_owned);
+        if let Some(span) = &reference.lines {
+            chunk.before = span
+                .first
+                .checked_sub(1)
+                .and_then(|i| self.lines.get(i))
+                .map(display_line);
+            chunk.after = self.lines.get(span.last + 1).map(display_line);
+        }
+        chunk.transcript_span = reference.lines;
+        Ok(chunk)
+    }
 }
 
 fn span_fingerprint(lines: &[TranscriptLine<'_>]) -> u64 {
@@ -562,12 +643,21 @@ fn push_transcript_chunk(
         lines[last].end_ms,
         text,
     );
+    chunk.speaker = lines[first].speaker.map(str::to_owned);
     chunk.transcript_span = Some(TranscriptSpan {
         first,
         last,
         fingerprint: span_fingerprint(&lines[first..=last]),
     });
     chunks.push(chunk);
+}
+
+fn display_line(line: &TranscriptLine<'_>) -> String {
+    let text = snippet(line.text);
+    match line.speaker {
+        Some(speaker) => format!("{speaker}: {text}"),
+        None => text,
+    }
 }
 
 fn add_transcript_context(result: &mut ContextSearchResult, record: &HistoryRecord) {
@@ -581,13 +671,6 @@ fn add_transcript_context(result: &mut ContextSearchResult, record: &HistoryReco
     if span_fingerprint(matched) != span.fingerprint {
         return;
     }
-    let format_line = |line: &TranscriptLine<'_>| {
-        let text = snippet(line.text);
-        match line.speaker {
-            Some(speaker) => format!("{speaker}: {text}"),
-            None => text,
-        }
-    };
     let speaker = matched[0].speaker;
     if matched.iter().all(|line| line.speaker == speaker) {
         result.speaker = speaker.map(str::to_string);
@@ -596,8 +679,8 @@ fn add_transcript_context(result: &mut ContextSearchResult, record: &HistoryReco
         .first
         .checked_sub(1)
         .and_then(|index| lines.get(index))
-        .map(format_line);
-    result.context_after = lines.get(span.last + 1).map(format_line);
+        .map(display_line);
+    result.context_after = lines.get(span.last + 1).map(display_line);
 }
 
 fn chunk_text_blocks(
@@ -706,6 +789,9 @@ fn make_chunk(
         created_at: record.created_at.clone(),
         start_ms,
         end_ms,
+        before: None,
+        after: None,
+        speaker: None,
         text: text.trim().to_string(),
         transcript_span: None,
         terms,
@@ -808,128 +894,6 @@ pub fn recency_score(created_at: &str, now: chrono::DateTime<chrono::Utc>) -> f3
     0.5_f32.powf(age_days / 90.0)
 }
 
-fn write_index(
-    save_folder: &str,
-    manifest: &ContextIndexManifest,
-    chunks: &[ContextChunk],
-    vectors: &[Vec<f32>],
-) -> Result<()> {
-    let dir = index_dir(save_folder);
-    std::fs::create_dir_all(&dir).context("create context index directory")?;
-    std::fs::write(
-        dir.join("manifest.json"),
-        serde_json::to_vec_pretty(manifest).context("serialize context index manifest")?,
-    )
-    .context("write context index manifest")?;
-
-    let mut chunk_file =
-        std::fs::File::create(dir.join("chunks.jsonl")).context("create chunks.jsonl")?;
-    for chunk in chunks {
-        serde_json::to_writer(&mut chunk_file, chunk).context("serialize context chunk")?;
-        chunk_file.write_all(b"\n")?;
-    }
-    chunk_file.flush()?;
-
-    let mut vector_file =
-        std::fs::File::create(dir.join("vectors.f32")).context("create vectors.f32")?;
-    for vector in vectors {
-        for value in vector {
-            vector_file.write_all(&value.to_le_bytes())?;
-        }
-    }
-    vector_file.flush()?;
-    Ok(())
-}
-
-fn find_files_named(root: &Path, file_name: &str) -> Result<Vec<PathBuf>> {
-    let mut out = Vec::new();
-    if !root.exists() {
-        return Ok(out);
-    }
-    let mut stack = vec![root.to_path_buf()];
-    while let Some(dir) = stack.pop() {
-        for entry in std::fs::read_dir(&dir)
-            .with_context(|| format!("read cache directory {}", dir.display()))?
-        {
-            let entry = entry?;
-            let path = entry.path();
-            let file_type = entry.file_type()?;
-            if file_type.is_dir() {
-                stack.push(path);
-            } else if path.file_name().and_then(|name| name.to_str()) == Some(file_name) {
-                out.push(path);
-            }
-        }
-    }
-    Ok(out)
-}
-
-fn file_sha256_hex(path: &Path) -> std::io::Result<String> {
-    use sha2::{Digest, Sha256};
-    use std::fmt::Write as _;
-    use std::io::Read;
-
-    let mut file = std::fs::File::open(path)?;
-    let mut hasher = Sha256::new();
-    let mut buf = [0u8; 64 * 1024];
-    loop {
-        let n = file.read(&mut buf)?;
-        if n == 0 {
-            break;
-        }
-        hasher.update(&buf[..n]);
-    }
-    let digest = hasher.finalize();
-    let mut hex = String::with_capacity(digest.len() * 2);
-    for byte in digest {
-        let _ = write!(hex, "{byte:02x}");
-    }
-    Ok(hex)
-}
-
-fn read_index(
-    save_folder: &str,
-) -> Result<(ContextIndexManifest, Vec<ContextChunk>, Vec<Vec<f32>>)> {
-    let dir = index_dir(save_folder);
-    let manifest: ContextIndexManifest = serde_json::from_slice(
-        &std::fs::read(dir.join("manifest.json")).context("read context index manifest")?,
-    )
-    .context("parse context index manifest")?;
-    let chunks_file = std::fs::File::open(dir.join("chunks.jsonl")).context("open chunks.jsonl")?;
-    let mut chunks = Vec::new();
-    for line in std::io::BufReader::new(chunks_file).lines() {
-        let line = line?;
-        if line.trim().is_empty() {
-            continue;
-        }
-        chunks.push(serde_json::from_str::<ContextChunk>(&line).context("parse context chunk")?);
-    }
-    let raw_vectors = std::fs::read(dir.join("vectors.f32")).context("read vectors.f32")?;
-    if manifest.embedding_dim == 0 {
-        return Ok((manifest, chunks, Vec::new()));
-    }
-    let expected_bytes = chunks.len() * manifest.embedding_dim * std::mem::size_of::<f32>();
-    if raw_vectors.len() != expected_bytes {
-        return Err(anyhow!(
-            "vectors.f32 has {} bytes, expected {}",
-            raw_vectors.len(),
-            expected_bytes
-        ));
-    }
-    let vectors = raw_vectors
-        .chunks_exact(manifest.embedding_dim * std::mem::size_of::<f32>())
-        .map(|chunk| {
-            chunk
-                .as_chunks::<{ std::mem::size_of::<f32>() }>()
-                .0
-                .iter()
-                .map(|bytes| f32::from_le_bytes(*bytes))
-                .collect::<Vec<f32>>()
-        })
-        .collect();
-    Ok((manifest, chunks, vectors))
-}
-
 fn normalize(mut embedding: Vec<f32>) -> Vec<f32> {
     let norm = embedding.iter().map(|v| v * v).sum::<f32>().sqrt();
     if norm > 0.0 {
@@ -940,7 +904,7 @@ fn normalize(mut embedding: Vec<f32>) -> Vec<f32> {
     embedding
 }
 
-fn cosine_similarity(a: &[f32], b: &[f32]) -> f32 {
+pub(crate) fn cosine_similarity(a: &[f32], b: &[f32]) -> f32 {
     if a.len() != b.len() || a.is_empty() {
         return 0.0;
     }
@@ -1216,12 +1180,12 @@ mod tests {
 
         let mut options = SearchOptions::new("onboarding decision".into());
         options.limit = 5;
-        let results = search_index(Some(&history), &folder, &mut provider, &options).unwrap();
+        let results = search_index(&history, &folder, &mut provider, &options).unwrap();
         assert_eq!(results.len(), 1);
         assert!(results[0].score.total > 0.0);
 
         let out = PathBuf::from(&folder).join("context.md");
-        export_context_pack(Some(&history), &folder, &mut provider, &options, &out).unwrap();
+        export_context_pack(&history, &folder, &mut provider, &options, &out).unwrap();
         let markdown = std::fs::read_to_string(out).unwrap();
         assert!(markdown.contains("# Context Pack"));
         assert!(markdown.contains("Project alpha"));

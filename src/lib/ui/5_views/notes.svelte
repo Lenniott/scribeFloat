@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-svelte';
+	import { ChevronLeft, ChevronRight, Layers } from 'lucide-svelte';
 	import HistoryDetailPane from '@sections/NoteDetailPane.svelte';
 	import NoteListCard from '@components/cards/NoteCard.svelte';
-	import FilterSidePanel from '@sections/FilterPanel.svelte';
 	import ScrollablePanel from '@primitives/layout/ScrollBody.svelte';
 	import IconButton from '@components/controls/IconButton.svelte';
 	import Button from '@components/controls/Button.svelte';
@@ -14,10 +13,8 @@
 	import {
 		IMPORT_STATUS_EVENT,
 		fetchImportStatus,
-		fetchTagVocabulary,
 		retryImport,
 		searchNotes,
-		type TagVocabularyEntry,
 	} from '@services/historyActions';
 
 	const SEARCH_DEBOUNCE_MS = 120;
@@ -70,9 +67,6 @@
 	} = $props();
 
 	let activeTab = $state<CaptureFilter>('all');
-	let filterOpen = $state(false);
-	let vocabulary = $state<TagVocabularyEntry[]>([]);
-	let selectedTags = $state<Set<string>>(new Set());
 	let query = $state('');
 	/** `null` while the search box is empty: the list is not narrowed by search. */
 	let searchHits = $state<NoteSearchHit[] | null>(null);
@@ -136,7 +130,7 @@
 			: allItems,
 	);
 
-	const sourceFiltered = $derived(
+	const filteredItems = $derived(
 		activeTab === 'all'
 			? searchFiltered
 			: activeTab === 'scribe'
@@ -146,15 +140,6 @@
 					: activeTab === 'written'
 						? searchFiltered.filter((item) => item.kind === 'written')
 						: searchFiltered.filter((item) => item.kind === 'transcribe'),
-	);
-
-	const filteredItems = $derived(
-		selectedTags.size === 0
-			? sourceFiltered
-			: sourceFiltered.filter((item) => {
-					const tags = item.tags ?? [];
-					return tags.some((t) => selectedTags.has(t));
-				}),
 	);
 
 	const selectedIndex = $derived(
@@ -173,9 +158,6 @@
 		}
 	});
 
-	$effect(() => {
-		void fetchTagVocabulary().then((v) => (vocabulary = v));
-	});
 
 	function emptyMessage(filter: CaptureFilter): string {
 		if (hitById) return `No notes match “${query.trim()}”.`;
@@ -199,12 +181,6 @@
 		if (next) selectedItem = next;
 	}
 
-	function toggleTag(tag: string, checked: boolean) {
-		const next = new Set(selectedTags);
-		if (checked) next.add(tag);
-		else next.delete(tag);
-		selectedTags = next;
-	}
 </script>
 
 {#if selectedItem}
@@ -264,12 +240,12 @@
 						</p>
 					</div>
 					<Button
-						variant={filterOpen ? 'active' : 'normal'}
+						variant="normal"
 						size="small"
-						icon={SlidersHorizontal}
-						onclick={() => (filterOpen = !filterOpen)}
+						icon={Layers}
+						onclick={() => goto('/domains')}
 					>
-						Filter
+						Domains
 					</Button>
 				</div>
 
@@ -334,16 +310,5 @@
 			</ScrollablePanel>
 		</div>
 
-		{#if filterOpen}
-			<FilterSidePanel
-				{vocabulary}
-				{selectedTags}
-				activeFilterCount={selectedTags.size}
-				showingCount={filteredItems.length}
-				totalCount={sourceFiltered.length}
-				onclose={() => (filterOpen = false)}
-				ontoggle={toggleTag}
-			/>
-		{/if}
 	</div>
 {/if}

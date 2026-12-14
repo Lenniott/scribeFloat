@@ -12,7 +12,7 @@ describe('setting_advanced.svelte', () => {
 		mockedInvoke.mockImplementation(
 			createInvokeRouter({
 				settings_get_save_transcripts_as_markdown: false,
-				settings_get_keep_wav: false,
+				note_library: {notes: [], policy: {enabled: false, holdingDays: 7, trashDays: 30}},
 				settings_get_open_with_app_path: null,
 				settings_get_dictate_auto_paste: true,
 			}),
@@ -23,7 +23,7 @@ describe('setting_advanced.svelte', () => {
 		render(SettingAdvanced);
 
 		await waitFor(() => {
-			expect(mockedInvoke).toHaveBeenCalledWith('settings_get_keep_wav');
+			expect(mockedInvoke).toHaveBeenCalledWith('settings_get_save_transcripts_as_markdown');
 		});
 		expect(screen.queryByRole('button', { name: 'Save' })).not.toBeInTheDocument();
 	});
@@ -45,7 +45,7 @@ describe('setting_advanced.svelte', () => {
 	it('shows a Saved toast after an auto-save', async () => {
 		render(SettingAdvanced);
 
-		const toggle = await screen.findByRole('switch', { name: 'Keep audio after transcription' });
+		const toggle = await screen.findByRole('switch', { name: 'Save transcripts as Markdown' });
 		await fireEvent.click(toggle);
 
 		await waitFor(() => {
@@ -72,7 +72,7 @@ describe('setting_advanced.svelte', () => {
 		const { container } = render(SettingAdvanced);
 
 		await waitFor(() => {
-			expect(mockedInvoke).toHaveBeenCalledWith('settings_get_keep_wav');
+			expect(mockedInvoke).toHaveBeenCalledWith('settings_get_save_transcripts_as_markdown');
 		});
 		expect(container.textContent).not.toMatch(/voice|embedding|sensitivity|vector/i);
 		const commands = mockedInvoke.mock.calls.map(([cmd]) => cmd);

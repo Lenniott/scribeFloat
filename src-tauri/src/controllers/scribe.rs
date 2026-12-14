@@ -15,8 +15,7 @@ use crate::services::{
 use crate::types::{
     Config, DiarizationRange, HistoryRecord, Note, ProcessingStage, RecoverySessionInfo,
     ScribeLiveSegmentsEvent, ScribeState, ScribeStateEvent, ScribeTranscriptEntry, Segment,
-    SessionManifest,
-    SessionManifestState, SpeakerBlock, TranscriptAttachment,
+    SessionManifest, SessionManifestState, SpeakerBlock, TranscriptAttachment,
 };
 use anyhow::{anyhow, Result};
 use serde_json::json;
@@ -1074,22 +1073,9 @@ impl ScribeController {
         }
 
         // Persist the canonical history record — always, regardless of the markdown toggle.
-        let keep_audio = config.keep_wav && !segments.is_empty();
         // speaker_capture = user setting; dual_source = speaker PCM actually used for merge
         let speaker_capture = config.scribe_capture_speaker;
         let dual_source = prepared.speaker_pcm_16k.is_some();
-        let (session_dir, audio_path) = if keep_audio {
-            (
-                Some(prepared.session_dir.to_string_lossy().into_owned()),
-                Some(
-                    mic_wav_path_for(&prepared.session_dir)
-                        .to_string_lossy()
-                        .into_owned(),
-                ),
-            )
-        } else {
-            (None, None)
-        };
         let record = HistoryRecord::from_scribe(
             title.to_string(),
             model_name.clone(),
@@ -1097,8 +1083,8 @@ impl ScribeController {
             notes.to_vec(),
             speaker_capture,
             dual_source,
-            session_dir.clone(),
-            audio_path.clone(),
+            None,
+            None,
             markdown_path
                 .as_ref()
                 .map(|p| p.to_string_lossy().into_owned()),
@@ -1117,8 +1103,8 @@ impl ScribeController {
                 model: model_name,
                 speaker_capture,
                 dual_source,
-                session_dir,
-                audio_path,
+                session_dir: None,
+                audio_path: None,
                 markdown_path: record.markdown_path.clone(),
             });
             None
@@ -1142,8 +1128,7 @@ impl ScribeController {
                 )
                 .ok();
         }
-        self.output
-            .finalize_scribe_session(&prepared.session_dir, keep_audio)?;
+        self.output.finalize_scribe_session(&prepared.session_dir)?;
 
         let transcript_path = markdown_path.map(|p| p.to_string_lossy().into_owned());
         Ok((history_record_id, transcript_path))

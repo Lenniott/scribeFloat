@@ -1,0 +1,13 @@
+{
+  "source": "scripts/multispeaker.gold.json",
+  "note": "Gold drafts for the three enrichment jobs on the multispeaker competitive-analysis meeting. Concept text uses style A (paraphrase / topic sentence).",
+  "title": "Tier-one competitors by stage",
+  "domain": {
+    "name": "Competitive landscape",
+    "description": "How we pick stage-specific tier-one competitors and what belongs on each spreadsheet tab.",
+    "keywords": ["competitors", "tier-one", "gitlab", "monitor", "configurator"]
+  },
+  "concept": {
+    "text": "How we pick tier-one competitors by stage"
+  }
+}

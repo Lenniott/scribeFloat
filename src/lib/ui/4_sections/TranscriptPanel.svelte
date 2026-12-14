@@ -2,6 +2,9 @@
 	import { onMount } from 'svelte';
 	import { invoke } from '@tauri-apps/api/core';
 	import { writeText } from '@tauri-apps/plugin-clipboard-manager';
+	import { composeTranscriptCleanerPayload } from '$lib/prompts';
+	import { loadTranscriptPreview } from '@services/historyTranscript';
+	import { loadCleanerPrompt } from '@services/transcriptCleaner';
 	import Button from '@components/controls/Button.svelte';
 	import TextField from '@primitives/form/TextField.svelte';
 	import ScrollablePanel from '@primitives/layout/ScrollBody.svelte';
@@ -61,6 +64,11 @@
 	let pendingLabel = $state<string | null>(null);
 	let correctionError = $state('');
 	let loadError = $state('');
+	let copyingPrompt = $state(false);
+	let copyStatus = $state('');
+	let copyError = $state('');
+
+	const speakerText = $derived(speakerBlocks.map(blockPlainText).join('\n\n'));
 
 	const isChannelTier = $derived(
 		speakerBlocks.some((b) => b.label === CHANNEL_LABEL_IN || b.label === CHANNEL_LABEL_OUT),
@@ -111,10 +119,29 @@
 	async function copyTranscript() {
 		const plain =
 			speakerBlocks.length > 0
-				? speakerBlocks.map(blockPlainText).join('\n\n')
+				? speakerText
 				: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 		if (!plain) return;
 		await writeText(plain).catch(() => {});
+	}
+
+	async function copyWithPrompt() {
+		copyingPrompt = true;
+		copyError = '';
+		copyStatus = '';
+		try {
+			const [prompt, transcript] = await Promise.all([
+				loadCleanerPrompt(),
+				speakerText || loadTranscriptPreview(noteId),
+			]);
+			if (!transcript.trim()) return;
+			await writeText(composeTranscriptCleanerPayload(transcript, prompt));
+			copyStatus = 'Copied with prompt.';
+		} catch {
+			copyError = 'Could not copy with prompt.';
+		} finally {
+			copyingPrompt = false;
+		}
 	}
 
 	function formatNoteTime(ms: number): string {
@@ -188,7 +215,7 @@
 
 <div class="flex h-full min-h-0 flex-col">
 	<ScrollablePanel>
-		<div class="flex justify-end px-4 pt-3 pb-1">
+		<div class="flex justify-end gap-3 px-4 pt-3 pb-1">
 			<button
 				type="button"
 				class="sf-label-sm text-fg-dim hover:text-fg disabled:opacity-40"
@@ -197,7 +224,17 @@
 			>
 				Copy
 			</button>
+			<button
+				type="button"
+				class="sf-label-sm text-fg-dim hover:text-fg disabled:opacity-40"
+				disabled={!hasCopyableContent || copyingPrompt}
+				onclick={copyWithPrompt}
+			>
+				Copy with prompt
+			</button>
 		</div>
+		{#if copyStatus}<p role="status" class="px-4 sf-body-sm text-fg-dim">{copyStatus}</p>{/if}
+		{#if copyError}<p role="alert" class="px-4 sf-body-sm text-destructive">{copyError}</p>{/if}
 		{#if loadError}
 			<p class="px-4 pb-3 sf-body-sm text-destructive">{loadError}</p>
 		{:else if speakerBlocks.length > 0}

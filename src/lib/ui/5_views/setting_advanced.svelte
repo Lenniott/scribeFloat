@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TranscriptCleanerSettings from '@sections/TranscriptCleanerSettings.svelte';
 	import RetentionSettings from '@sections/RetentionSettings.svelte';
 	import { onDestroy, onMount } from 'svelte';
 	import { invoke } from '@tauri-apps/api/core';
@@ -118,6 +119,8 @@
 
 		</SettingsList>
 	</SettingsSection>
+
+	<TranscriptCleanerSettings />
 
 	<RetentionSettings />
 

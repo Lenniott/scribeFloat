@@ -55,6 +55,8 @@ fn main() {
         "settings_show_onboarding_window",
         "settings_get_platform",
         "settings_open_scribe_window",
+        "settings_get_transcript_cleaner_prompt",
+        "settings_set_transcript_cleaner_prompt",
         "settings_get_dictate_auto_paste",
         "settings_set_dictate_auto_paste",
         "settings_get_dictate_auto_enter",

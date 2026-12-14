@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { invoke } from '@tauri-apps/api/core';
+import { writeText } from '@tauri-apps/plugin-clipboard-manager';
 import TranscriptPanel from './TranscriptPanel.svelte';
 
 vi.mock('@tauri-apps/plugin-clipboard-manager', () => ({
@@ -224,4 +225,20 @@ describe('TranscriptPanel speaker relabeling', () => {
 
 		expect(screen.getByText('corrected')).toBeInTheDocument();
 	});
+});
+
+it('copies a formatted transcript with the latest saved prompt', async () => {
+	stubInvoke({
+		history_get_detail: {},
+		note_render_transcript_html: '<p>First paragraph.</p><p>Fish &amp; chips.</p>',
+		history_render_markdown: 'First paragraph.\n\nFish & chips.',
+		settings_get_transcript_cleaner_prompt: 'Keep the original wording.',
+	});
+	render(TranscriptPanel, { props: { noteId: 'note-1' } });
+	const copy = screen.getByRole('button', { name: 'Copy with prompt' });
+	await waitFor(() => expect(copy).toBeEnabled());
+	await fireEvent.click(copy);
+	await waitFor(() => expect(writeText).toHaveBeenCalledWith(
+		'Keep the original wording.\n\n---\n\n## Transcript\n\nFirst paragraph.\n\nFish & chips.\n'
+	));
 });

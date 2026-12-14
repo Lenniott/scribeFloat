@@ -52,6 +52,8 @@ permissions = [
   "allow-settings-show-onboarding-window",
   "allow-settings-get-platform",
   "allow-settings-open-scribe-window",
+  "allow-settings-get-transcript-cleaner-prompt",
+  "allow-settings-set-transcript-cleaner-prompt",
   "allow-settings-get-dictate-auto-paste",
   "allow-settings-set-dictate-auto-paste",
   "allow-settings-get-dictate-auto-enter",

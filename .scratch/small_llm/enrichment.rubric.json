@@ -1,0 +1,47 @@
+{
+  "source": "scripts/multispeaker.gold.json",
+  "gold": ".scratch/small_llm/enrichment.gold.json",
+  "normalize": "Lowercase; replace every character that is not a letter, digit, apostrophe or space with a space; collapse whitespace. Phrases below are already normalized and matched as contiguous word sequences.",
+  "title": {
+    "gold": "Tier-one competitors by stage",
+    "must_mention_any": ["competitor", "competitors", "competitive", "tier"],
+    "max_words": 8,
+    "fail": "Names a meeting type, date, product roadmap item, or decision nobody discussed."
+  },
+  "domain": {
+    "name": {
+      "must_mention_any": ["competitor", "competitors", "competitive", "landscape", "tier"],
+      "max_words": 6
+    },
+    "description": {
+      "must_mention_any": ["competitor", "competitors", "stage", "tier", "spreadsheet", "monitor", "configurator"],
+      "max_words": 40,
+      "min_words": 6
+    },
+    "keywords": {
+      "count": [2, 8],
+      "accept": [
+        "competitors",
+        "competitor",
+        "competitive",
+        "tier-one",
+        "tier-1",
+        "tiers",
+        "gitlab",
+        "monitor",
+        "configurator",
+        "spreadsheet",
+        "stages",
+        "cd"
+      ],
+      "min_accepted": 2
+    }
+  },
+  "concept": {
+    "style": "A — paraphrase / topic sentence, not a quote mashup",
+    "must_mention_any": ["competitor", "competitors", "tier", "stage"],
+    "max_words": 20,
+    "min_words": 4,
+    "fail": "Copies a long transcript span, invents speakers/tools not in the notes, or is a bare noun phrase with no verb/relation."
+  }
+}

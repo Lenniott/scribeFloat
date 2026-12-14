@@ -7,7 +7,7 @@ import {
 describe('transcriptCleaner', () => {
 	it('exposes a non-empty default prompt with core rules', () => {
 		expect(DEFAULT_TRANSCRIPT_CLEANER_PROMPT.length).toBeGreaterThan(200);
-		expect(DEFAULT_TRANSCRIPT_CLEANER_PROMPT).toContain('speech-to-text transcript cleaner');
+		expect(DEFAULT_TRANSCRIPT_CLEANER_PROMPT.startsWith('Your job is to clean up the transcription')).toBe(true);
 		expect(DEFAULT_TRANSCRIPT_CLEANER_PROMPT).toContain('Do not introduce new words');
 		expect(DEFAULT_TRANSCRIPT_CLEANER_PROMPT).toContain('Remove filler sounds');
 		expect(DEFAULT_TRANSCRIPT_CLEANER_PROMPT).toContain('Single words and short phrases');

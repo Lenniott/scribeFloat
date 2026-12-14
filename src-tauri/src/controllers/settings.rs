@@ -282,6 +282,18 @@ impl SettingsController {
             .map_err(|e| format!("failed to request permission for {kind}: {e}"))
     }
 
+    pub fn get_transcript_cleaner_prompt(&self) -> Option<String> {
+        self.config.get().transcript_cleaner_prompt
+    }
+
+    pub fn set_transcript_cleaner_prompt(&self, prompt: Option<String>) -> anyhow::Result<()> {
+        let prompt = prompt
+            .map(|text| text.trim().to_owned())
+            .filter(|text| !text.is_empty());
+        self.config
+            .update(|cfg| cfg.transcript_cleaner_prompt = prompt)
+    }
+
     pub fn get_dictate_auto_paste(&self) -> bool {
         self.config.get().dictate_auto_paste
     }

@@ -95,6 +95,10 @@ pub struct Config {
     #[serde(default = "default_true")]
     pub dictate_auto_paste: bool,
 
+    /// Optional override of the bundled transcript cleaner prompt.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transcript_cleaner_prompt: Option<String>,
+
     /// Simulate Enter after paste (useful for chat/message apps). Default off.
     #[serde(default)]
     pub dictate_auto_enter: bool,
@@ -132,6 +136,7 @@ impl Default for Config {
             onboarding_complete: false,
             onboarding_step: default_onboarding_step(),
             dictate_auto_paste: true,
+            transcript_cleaner_prompt: None,
             dictate_auto_enter: false,
             save_transcripts_as_markdown: false,
             user_display_name: default_user_display_name(),

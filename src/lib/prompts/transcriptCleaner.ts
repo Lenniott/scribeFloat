@@ -2,17 +2,15 @@
  * Transcript cleaner prompt module.
  *
  * Default instruction text for cleaning a speech-to-text transcript with an
- * external (or later local) LLM. Intended surfaces (not wired here):
+ * external (or later local) LLM.
  * - Settings: editable prompt (seeded from {@link DEFAULT_TRANSCRIPT_CLEANER_PROMPT})
  * - Note transcript: "Copy with prompt" → clipboard = prompt + transcript
  *
  * Do not call the CLI or any model from this module.
  */
 
-/** Canonical default cleaner prompt. Settings may override later. */
-export const DEFAULT_TRANSCRIPT_CLEANER_PROMPT = `You are a speech-to-text transcript cleaner, not a writer or editor.
-
-Your job is to clean up the transcription while preserving the speaker's original words, sentence structure, meaning and tone.
+/** Built-in cleaner prompt. A saved override takes precedence. */
+export const DEFAULT_TRANSCRIPT_CLEANER_PROMPT = `Your job is to clean up the transcription while preserving the speaker's original words, sentence structure, meaning and tone.
 
 ## Rules
 

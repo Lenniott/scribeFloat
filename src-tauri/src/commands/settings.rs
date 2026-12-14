@@ -231,6 +231,22 @@ pub fn settings_reset_onboarding(ctrl: State<'_, Arc<SettingsController>>) -> Re
 }
 
 #[tauri::command]
+pub fn settings_get_transcript_cleaner_prompt(
+    ctrl: State<'_, Arc<SettingsController>>,
+) -> Option<String> {
+    ctrl.get_transcript_cleaner_prompt()
+}
+
+#[tauri::command]
+pub fn settings_set_transcript_cleaner_prompt(
+    ctrl: State<'_, Arc<SettingsController>>,
+    prompt: Option<String>,
+) -> Result<(), AppError> {
+    ctrl.set_transcript_cleaner_prompt(prompt)
+        .map_err(AppError::from)
+}
+
+#[tauri::command]
 pub fn settings_get_dictate_auto_paste(
     ctrl: State<'_, Arc<SettingsController>>,
 ) -> Result<bool, AppError> {

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-settings-get-transcript-cleaner-prompt"
+description = "Enables the settings_get_transcript_cleaner_prompt command without any pre-configured scope."
+commands.allow = ["settings_get_transcript_cleaner_prompt"]
+
+[[permission]]
+identifier = "deny-settings-get-transcript-cleaner-prompt"
+description = "Denies the settings_get_transcript_cleaner_prompt command without any pre-configured scope."
+commands.deny = ["settings_get_transcript_cleaner_prompt"]

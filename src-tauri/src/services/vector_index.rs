@@ -8,16 +8,17 @@ use rusqlite::params;
 
 pub(crate) type IndexedPassage = (ContextChunk, Vec<f32>);
 
-const CHUNK_VERSION: &str = "speaker-chunks-v1";
+// Version the stored passage format together with the chunking rules.
+const INDEX_VERSION: &str = "speaker-chunks-v2";
 pub(crate) fn pending(history: &HistoryService) -> Result<bool> {
     let version = format!(
-        "{CHUNK_VERSION}/{}",
+        "{INDEX_VERSION}/{}",
         super::context_search::DEFAULT_MODEL_ID
     );
     history.read_store(|conn| Ok(conn.query_row("SELECT EXISTS(SELECT 1 FROM note_lifecycle l LEFT JOIN indexed_notes i USING(note_id) WHERE l.trashed_at IS NULL AND i.version IS NOT ?1)", [version], |r| r.get(0))?))
 }
 fn version(provider: &dyn EmbeddingProvider) -> String {
-    format!("{CHUNK_VERSION}/{}", provider.model_id())
+    format!("{INDEX_VERSION}/{}", provider.model_id())
 }
 
 pub(crate) fn refresh(

@@ -204,3 +204,31 @@ fn edited_source_cannot_publish_its_old_embedding() {
     assert_eq!(passages[0].0.text, "The revised passage.");
     assert_eq!(passages[0].0.note_title, "Final");
 }
+
+#[test]
+fn review_rebuilds_legacy_passage_rows() {
+    let folder = tempfile::tempdir().unwrap();
+    let store = HistoryService::with_database(folder.path().join("notes.sqlite"));
+    let mut note = HistoryRecord::from_written("Settings".into());
+    note.written_content = Some("The settings are hard to find.".into());
+    let id = store.append("", note).unwrap();
+    let definition = domain();
+    save(&store, &definition).unwrap();
+    decide(&store, &definition.id, &id, Some(Decision::Linked)).unwrap();
+
+    store.read_store(|conn| {
+        conn.execute(
+            "INSERT INTO indexed_notes(note_id, version) VALUES (?1, 'speaker-chunks-v1/fixture')",
+            [&id],
+        )?;
+        conn.execute(
+            "INSERT INTO search_chunks(note_id, ordinal, passage, embedding) VALUES (?1, 0, ?2, ?3)",
+            rusqlite::params![id, r#"{"text":"The settings are hard to find."}"#, 1.0_f32.to_le_bytes()],
+        )?;
+        Ok(())
+    }).unwrap();
+
+    let result = review(&store, &definition, Some(&mut SameVector)).unwrap();
+    assert!(!result.evidence.is_empty());
+    assert_eq!(catalog(&store).unwrap().decisions.len(), 1);
+}

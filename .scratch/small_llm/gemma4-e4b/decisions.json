@@ -1,0 +1,150 @@
+{
+  "model": "gemma4:e4b",
+  "decisions": [
+    [
+      0,
+      "it'll be",
+      "KEEP",
+      true
+    ],
+    [
+      1,
+      "Aside",
+      "KEEP",
+      true
+    ],
+    [
+      6,
+      "your",
+      "KEEP",
+      true
+    ],
+    [
+      9,
+      "I",
+      "KEEP",
+      true
+    ],
+    [
+      11,
+      "has uh",
+      "KEEP",
+      true
+    ],
+    [
+      14,
+      "this",
+      "DELETE",
+      true
+    ],
+    [
+      21,
+      "I",
+      "KEEP",
+      true
+    ],
+    [
+      23,
+      "I'm",
+      "DELETE",
+      true
+    ],
+    [
+      25,
+      "Yeah.",
+      "KEEP",
+      false
+    ],
+    [
+      27,
+      "for sure,",
+      "KEEP",
+      false
+    ],
+    [
+      31,
+      "Yeah.",
+      "KEEP",
+      false
+    ],
+    [
+      36,
+      "if",
+      "KEEP",
+      true
+    ]
+  ],
+  "arms": {
+    "model": {
+      "gates": [],
+      "repairs_made": {
+        "passed": 2,
+        "of": 22
+      },
+      "content_kept": {
+        "passed": 61,
+        "of": 61
+      }
+    },
+    "delete_all": {
+      "gates": [],
+      "repairs_made": {
+        "passed": 7,
+        "of": 22
+      },
+      "content_kept": {
+        "passed": 60,
+        "of": 61
+      }
+    },
+    "rule": {
+      "gates": [],
+      "repairs_made": {
+        "passed": 7,
+        "of": 22
+      },
+      "content_kept": {
+        "passed": 61,
+        "of": 61
+      }
+    },
+    "rule_and_model": {
+      "gates": [],
+      "repairs_made": {
+        "passed": 2,
+        "of": 22
+      },
+      "content_kept": {
+        "passed": 61,
+        "of": 61
+      }
+    }
+  },
+  "repair_seconds": 11.861685457988642,
+  "clean": {
+    "calls": 15,
+    "edits": [
+      [
+        30,
+        "2",
+        "1",
+        "2"
+      ]
+    ],
+    "fixed": 0,
+    "damaged": 1
+  },
+  "corrupted": {
+    "calls": 15,
+    "edits": [
+      [
+        30,
+        "2",
+        "1",
+        "2"
+      ]
+    ],
+    "fixed": 0,
+    "damaged": 1
+  }
+}

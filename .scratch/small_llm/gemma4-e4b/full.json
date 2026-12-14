@@ -1,0 +1,5971 @@
+{
+  "model": "gemma4:e4b",
+  "word_targets": [
+    320
+  ],
+  "cases": {
+    "record_discourse": [
+      {
+        "name": "no_op",
+        "calls": [],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for example, for, uh, for monitor, uh, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, uh, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "Um, they may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, uh, has, uh, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of comp competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't, uh, not",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 2",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 2",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [],
+        "fallbacks": 0,
+        "wall_ms": 0
+      },
+      {
+        "name": "whole",
+        "calls": [
+          {
+            "owned": [
+              0,
+              88
+            ],
+            "context": [
+              0,
+              88
+            ],
+            "wall_ms": 51166.9,
+            "model_load_ms": 4.456834,
+            "prompt_tokens": 3241,
+            "generated_tokens": 956,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 1,\n      \"value\": \"Aside from the goofy name, I thought that, and of course we can't talk about any\"\n    },\n    {\n      \"id\": 4,\n      \"value\": \"And so I think we just need to get better at this as a company.\"\n    },\n    {\n      \"id\": 5,\n      \"value\": \"I think this exercise is an opportunity that, I think we do a little bit of\"\n    },\n    {\n      \"id\": 6,\n      \"value\": \"\"\n    },\n    {\n      \"id\": 7,\n      \"value\": \"So, Sami, you have some questions here.\"\n    },\n    {\n      \"id\": 14,\n      \"value\": \"So for monitor, we may not have like a GitHub or\"\n    },\n    {\n      \"id\": 15,\n      \"value\": \"something like that.\"\n    },\n    {\n      \"id\": 16,\n      \"value\": \"We would have monitor based competitors or was that the understanding because we\"\n    },\n    {\n      \"id\": 20,\n      \"value\": \"So I just wanted your input on what, because I saw, some of you have\"\n    },\n    {\n      \"id\": 22,\n      \"value\": \"They may not be relevant.\"\n    },\n    {\n      \"id\": 24,\n      \"value\": \"Um, so that's what I wanted to check with you.\"\n    },\n    {\n      \"id\": 34,\n      \"value\": \"So each sheet has, ADO at last year and GitHub Jenkins, JFrog and cloud\"\n    },\n    {\n      \"id\": 35,\n      \"value\": \"piece, right?\"\n    },\n    {\n      \"id\": 36,\n      \"value\": \"So that may not be relevant for monitor.\"\n    },\n    {\n      \"id\": 37,\n      \"value\": \"So fun figure.\"\n    },\n    {\n      \"id\": 38,\n      \"value\": \"It would be a different set of competitors that we need to include, which I think we\"\n    },\n    {\n      \"id\": 40,\n      \"value\": \"I think we identified top three competitors for every stage.\"\n    },\n    {\n      \"id\": 44,\n      \"value\": \"That's probably why I cut and paste them.\"\n    },\n    {\n      \"id\": 45,\n      \"value\": \"Cause those are all tier ones.\"\n    },\n    {\n      \"id\": 46,\n      \"value\": \"So we're just focusing on tier one right now.\"\n    },\n    {\n      \"id\": 51,\n      \"value\": \"We just use the tier one competitors and if they're not, if they don't,\"\n    },\n    {\n      \"id\": 52,\n      \"value\": \"applicable, then we don't have to fill out anything for them yet for now, but then we'll\"\n    },\n    {\n      \"id\": 55,\n      \"value\": \"Do we need to add a line item for GitLab as well?\"\n    },\n    {\n      \"id\": 56,\n      \"value\": \"Because I think that's the same over here.\"\n    },\n    {\n      \"id\": 58,\n      \"value\": \"We should add a, I think you asked me that before, right?\"\n    },\n    {\n      \"id\": 59,\n      \"value\": \"Or someone asked me.\"\n    },\n    {\n      \"id\": 63,\n      \"value\": \"Because the way without it, you're basically putting all the things that we're better at.\"\n    },\n    {\n      \"id\": 71,\n      \"value\": \"Well, I thought it was supposed to be not, none of them should be GitLab only, right?\"\n    }\n  ]\n}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "And so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for monitor, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "They may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't,",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 2",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 2",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          14,
+          20,
+          22,
+          34,
+          38,
+          51
+        ],
+        "fallbacks": 0,
+        "wall_ms": 51166.9
+      },
+      {
+        "name": "320_words_context_0",
+        "calls": [
+          {
+            "owned": [
+              0,
+              30
+            ],
+            "context": [
+              0,
+              30
+            ],
+            "wall_ms": 32016.5,
+            "model_load_ms": 37.958333,
+            "prompt_tokens": 1262,
+            "generated_tokens": 324,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 1,\n      \"value\": \"Aside from the goofy name, I thought that, and of course we can't talk about any\"\n    },\n    {\n      \"id\": 4,\n      \"value\": \"and so I think we just need to get better at this as a company.\"\n    },\n    {\n      \"id\": 5,\n      \"value\": \"I think this exercise is an opportunity that, I think we do a little bit of\"\n    },\n    {\n      \"id\": 6,\n      \"value\": \"that, but this is doing it more.\"\n    },\n    {\n      \"id\": 7,\n      \"value\": \"So, Sami, you have some questions here.\"\n    },\n    {\n      \"id\": 14,\n      \"value\": \"So for, for monitor, we may not have like a GitHub or\"\n    },\n    {\n      \"id\": 16,\n      \"value\": \"We would have monitor based competitors or was that the understanding because we\"\n    },\n    {\n      \"id\": 20,\n      \"value\": \"So I just wanted your input on what, because I saw, some of you have\"\n    },\n    {\n      \"id\": 22,\n      \"value\": \"They may not be relevant.\"\n    }\n  ]\n}"
+          },
+          {
+            "owned": [
+              30,
+              71
+            ],
+            "context": [
+              30,
+              71
+            ],
+            "wall_ms": 25116.4,
+            "model_load_ms": 11.474125,
+            "prompt_tokens": 1552,
+            "generated_tokens": 110,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 34,\n      \"value\": \"So each sheet has ADO at last year and GitHub Jenkins, JFrog and cloud\"\n    },\n    {\n      \"id\": 51,\n      \"value\": \"We just use the tier one competitors and if they're not applicable, then we don't have to fill out anything for them yet for now, but then we'll\"\n    }\n  ]\n}",
+            "fallback": "line 51 is not deletion-only"
+          },
+          {
+            "owned": [
+              71,
+              88
+            ],
+            "context": [
+              71,
+              88
+            ],
+            "wall_ms": 10914.4,
+            "model_load_ms": 32.729417,
+            "prompt_tokens": 725,
+            "generated_tokens": 85,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 71,\n      \"value\": \"Well, I thought it was supposed to be not, none of them should be GitLab only, right?\"\n    },\n    {\n      \"id\": 72,\n      \"value\": \"It should be all through the lens of.\"\n    }\n  ]\n}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for, for monitor, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "They may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, uh, has, uh, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of comp competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't, uh, not",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 2",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 2",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [
+          1,
+          4,
+          5,
+          7,
+          14,
+          20,
+          22
+        ],
+        "fallbacks": 1,
+        "wall_ms": 68047.3
+      },
+      {
+        "name": "320_words_context_2",
+        "calls": [
+          {
+            "owned": [
+              0,
+              30
+            ],
+            "context": [
+              0,
+              32
+            ],
+            "wall_ms": 20221.8,
+            "model_load_ms": 19.458333,
+            "prompt_tokens": 1333,
+            "generated_tokens": 287,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 1,\n      \"value\": \"Aside from the goofy name, I thought that, and of course we can't talk about any\"\n    },\n    {\n      \"id\": 4,\n      \"value\": \"and so I think we just need to get better at this as a company.\"\n    },\n    {\n      \"id\": 5,\n      \"value\": \"I think this exercise is an opportunity that, I think we do a little bit of\"\n    },\n    {\n      \"id\": 6,\n      \"value\": \"that, but this is doing it more.\"\n    },\n    {\n      \"id\": 7,\n      \"value\": \"So, Sami, you have some questions here.\"\n    },\n    {\n      \"id\": 14,\n      \"value\": \"So for, for monitor, we may not have like a GitHub or\"\n    },\n    {\n      \"id\": 15,\n      \"value\": \"something like that.\"\n    },\n    {\n      \"id\": 20,\n      \"value\": \"So I just wanted your input on what, because I saw, some of you have\"\n    }\n  ]\n}"
+          },
+          {
+            "owned": [
+              30,
+              71
+            ],
+            "context": [
+              28,
+              73
+            ],
+            "wall_ms": 17606.2,
+            "model_load_ms": 24.472834,
+            "prompt_tokens": 1705,
+            "generated_tokens": 110,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 34,\n      \"value\": \"So each sheet has ADO at last year and GitHub Jenkins, JFrog and cloud\"\n    },\n    {\n      \"id\": 51,\n      \"value\": \"We just use the tier one competitors and if they're not applicable, then we don't have to fill out anything for them yet for now, but then we'll\"\n    }\n  ]\n}",
+            "fallback": "line 51 is not deletion-only"
+          },
+          {
+            "owned": [
+              71,
+              88
+            ],
+            "context": [
+              69,
+              88
+            ],
+            "wall_ms": 10852.3,
+            "model_load_ms": 9.751875,
+            "prompt_tokens": 788,
+            "generated_tokens": 34,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 70,\n      \"value\": \"\"\n    }\n  ]\n}",
+            "fallback": "unowned or repeated line 70"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for, for monitor, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "Um, they may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, uh, has, uh, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of comp competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't, uh, not",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 2",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 2",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [
+          1,
+          4,
+          5,
+          7,
+          14,
+          20
+        ],
+        "fallbacks": 2,
+        "wall_ms": 48680.3
+      }
+    ],
+    "record_speaker": [
+      {
+        "name": "no_op",
+        "calls": [],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for example, for, uh, for monitor, uh, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, uh, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "Um, they may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, uh, has, uh, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of comp competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't, uh, not",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 2",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 2",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [],
+        "fallbacks": 0,
+        "wall_ms": 0
+      },
+      {
+        "name": "whole",
+        "calls": [
+          {
+            "owned": [
+              0,
+              88
+            ],
+            "context": [
+              0,
+              88
+            ],
+            "wall_ms": 26447.0,
+            "model_load_ms": 27.1305,
+            "prompt_tokens": 3224,
+            "generated_tokens": 38,
+            "response": "{\n  \"edits\": [\n    {\n      \"id\": 68,\n      \"value\": \"Speaker 3\"\n    }\n  ]\n}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for example, for, uh, for monitor, uh, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, uh, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "Um, they may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, uh, has, uh, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of comp competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't, uh, not",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 3",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 2",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [
+          68
+        ],
+        "fallbacks": 0,
+        "wall_ms": 26447.0
+      },
+      {
+        "name": "320_words_context_0",
+        "calls": [
+          {
+            "owned": [
+              0,
+              30
+            ],
+            "context": [
+              0,
+              30
+            ],
+            "wall_ms": 15254.0,
+            "model_load_ms": 25.109917,
+            "prompt_tokens": 1245,
+            "generated_tokens": 19,
+            "response": "{\"edits\": [{\"id\": 1, \"value\": \"Speaker 1\"}]}"
+          },
+          {
+            "owned": [
+              30,
+              71
+            ],
+            "context": [
+              30,
+              71
+            ],
+            "wall_ms": 22409.1,
+            "model_load_ms": 14.793833,
+            "prompt_tokens": 1535,
+            "generated_tokens": 24,
+            "response": "{\"edits\": [\n    {\"id\": 57, \"value\": \"Speaker 3\"}\n]}"
+          },
+          {
+            "owned": [
+              71,
+              88
+            ],
+            "context": [
+              71,
+              88
+            ],
+            "wall_ms": 20458.3,
+            "model_load_ms": 35.292125,
+            "prompt_tokens": 708,
+            "generated_tokens": 24,
+            "response": "{\"edits\": [\n    {\"id\": 73, \"value\": \"Speaker 4\"}\n]}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 1",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for example, for, uh, for monitor, uh, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, uh, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "Um, they may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, uh, has, uh, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of comp competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't, uh, not",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 3",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 2",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 2",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [
+          1,
+          57
+        ],
+        "fallbacks": 0,
+        "wall_ms": 58121.4
+      },
+      {
+        "name": "320_words_context_2",
+        "calls": [
+          {
+            "owned": [
+              0,
+              30
+            ],
+            "context": [
+              0,
+              32
+            ],
+            "wall_ms": 24918.8,
+            "model_load_ms": 24.762958,
+            "prompt_tokens": 1316,
+            "generated_tokens": 20,
+            "response": "{\"edits\": [{\"id\": 31, \"value\": \"Speaker 2\"}]}",
+            "fallback": "unowned or repeated line 31"
+          },
+          {
+            "owned": [
+              30,
+              71
+            ],
+            "context": [
+              28,
+              73
+            ],
+            "wall_ms": 26952.3,
+            "model_load_ms": 12.879458,
+            "prompt_tokens": 1688,
+            "generated_tokens": 20,
+            "response": "{\"edits\": [{\"id\": 71, \"value\": \"Speaker 2\"}]}",
+            "fallback": "unowned or repeated line 71"
+          },
+          {
+            "owned": [
+              71,
+              88
+            ],
+            "context": [
+              69,
+              88
+            ],
+            "wall_ms": 11665.8,
+            "model_load_ms": 7.80025,
+            "prompt_tokens": 771,
+            "generated_tokens": 24,
+            "response": "{\"edits\": [\n    {\"id\": 75, \"value\": \"Speaker 4\"}\n]}"
+          }
+        ],
+        "output": [
+          {
+            "id": 0,
+            "turn": 0,
+            "speaker": "Speaker 1",
+            "text": "cleaned and just, you know, sit on them and it'll be great.",
+            "start_ms": 0,
+            "end_ms": 3840
+          },
+          {
+            "id": 1,
+            "turn": 1,
+            "speaker": "Speaker 2",
+            "text": "Aside from the goofy name, I thought that, um, and of course we can't talk about any",
+            "start_ms": 3840,
+            "end_ms": 9120
+          },
+          {
+            "id": 2,
+            "turn": 2,
+            "speaker": "Speaker 2",
+            "text": "of it on YouTube, but man, that was like a really awesome look back at like, here's",
+            "start_ms": 9120,
+            "end_ms": 14960
+          },
+          {
+            "id": 3,
+            "turn": 3,
+            "speaker": "Speaker 2",
+            "text": "some wins and here's some exciting things that we've done.",
+            "start_ms": 14960,
+            "end_ms": 17040
+          },
+          {
+            "id": 4,
+            "turn": 4,
+            "speaker": "Speaker 2",
+            "text": "Um, and so I think we just need to get better at this as a company.",
+            "start_ms": 17040,
+            "end_ms": 20880
+          },
+          {
+            "id": 5,
+            "turn": 5,
+            "speaker": "Speaker 2",
+            "text": "I think this exercise is an opportunity that, um, I think we do a little bit of",
+            "start_ms": 20880,
+            "end_ms": 24480
+          },
+          {
+            "id": 6,
+            "turn": 6,
+            "speaker": "Speaker 2",
+            "text": "that, but this is doing it more.",
+            "start_ms": 24480,
+            "end_ms": 26000
+          },
+          {
+            "id": 7,
+            "turn": 7,
+            "speaker": "Speaker 2",
+            "text": "So, uh, Sami, you have some questions here.",
+            "start_ms": 26000,
+            "end_ms": 29280
+          },
+          {
+            "id": 8,
+            "turn": 8,
+            "speaker": "Other",
+            "text": "Yes.",
+            "start_ms": 30560,
+            "end_ms": 30560
+          },
+          {
+            "id": 9,
+            "turn": 9,
+            "speaker": "Speaker 3",
+            "text": "So in the competitive sheet, I was, I mean, I've already identified the features for",
+            "start_ms": 30560,
+            "end_ms": 38640
+          },
+          {
+            "id": 10,
+            "turn": 10,
+            "speaker": "Speaker 3",
+            "text": "CD configure as well as a monitor, getting it reviewed from PM.",
+            "start_ms": 38640,
+            "end_ms": 44240
+          },
+          {
+            "id": 11,
+            "turn": 11,
+            "speaker": "Speaker 3",
+            "text": "My guess was, or my understanding was that we wouldn't have the same set of",
+            "start_ms": 44240,
+            "end_ms": 49360
+          },
+          {
+            "id": 12,
+            "turn": 12,
+            "speaker": "Speaker 3",
+            "text": "competitors that we're going to compare to, but the right competitors for that",
+            "start_ms": 49360,
+            "end_ms": 53600
+          },
+          {
+            "id": 13,
+            "turn": 13,
+            "speaker": "Speaker 3",
+            "text": "particular stage, right?",
+            "start_ms": 53600,
+            "end_ms": 55200
+          },
+          {
+            "id": 14,
+            "turn": 14,
+            "speaker": "Speaker 3",
+            "text": "So for example, for, uh, for monitor, uh, we may not have like a GitHub or",
+            "start_ms": 55200,
+            "end_ms": 61760
+          },
+          {
+            "id": 15,
+            "turn": 15,
+            "speaker": "Speaker 3",
+            "text": "something like that.",
+            "start_ms": 61760,
+            "end_ms": 62400
+          },
+          {
+            "id": 16,
+            "turn": 16,
+            "speaker": "Speaker 3",
+            "text": "We would have monitor based competitors or was that the understanding because we",
+            "start_ms": 62400,
+            "end_ms": 68960
+          },
+          {
+            "id": 17,
+            "turn": 17,
+            "speaker": "Speaker 3",
+            "text": "identified that entire list of competitors and partners for every single stage.",
+            "start_ms": 68960,
+            "end_ms": 74080
+          },
+          {
+            "id": 18,
+            "turn": 18,
+            "speaker": "Speaker 3",
+            "text": "I thought we were going to be using those competitors to compare against.",
+            "start_ms": 74080,
+            "end_ms": 79840
+          },
+          {
+            "id": 19,
+            "turn": 19,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on that.",
+            "start_ms": 79840,
+            "end_ms": 82800
+          },
+          {
+            "id": 20,
+            "turn": 20,
+            "speaker": "Speaker 3",
+            "text": "So I just wanted your input on what, because I saw, uh, some of you have",
+            "start_ms": 82800,
+            "end_ms": 88560
+          },
+          {
+            "id": 21,
+            "turn": 21,
+            "speaker": "Speaker 3",
+            "text": "compared with the five competitors already listed over there.",
+            "start_ms": 88560,
+            "end_ms": 91920
+          },
+          {
+            "id": 22,
+            "turn": 22,
+            "speaker": "Speaker 3",
+            "text": "Um, they may not be relevant.",
+            "start_ms": 91920,
+            "end_ms": 94640
+          },
+          {
+            "id": 23,
+            "turn": 23,
+            "speaker": "Speaker 3",
+            "text": "For example, cloud beats may not be relevant for monitor stage at all.",
+            "start_ms": 94640,
+            "end_ms": 98240
+          },
+          {
+            "id": 24,
+            "turn": 24,
+            "speaker": "Speaker 3",
+            "text": "Um, so that's what I wanted to check with you.",
+            "start_ms": 98240,
+            "end_ms": 101440
+          },
+          {
+            "id": 25,
+            "turn": 25,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 101440,
+            "end_ms": 101680
+          },
+          {
+            "id": 26,
+            "turn": 26,
+            "speaker": "Speaker 4",
+            "text": "That's the case.",
+            "start_ms": 101680,
+            "end_ms": 102560
+          },
+          {
+            "id": 27,
+            "turn": 27,
+            "speaker": "Speaker 4",
+            "text": "I need to go back and look at the spreadsheet.",
+            "start_ms": 102560,
+            "end_ms": 104240
+          },
+          {
+            "id": 28,
+            "turn": 28,
+            "speaker": "Speaker 4",
+            "text": "I mean, if the competitor does not apply to that particular stage, they shouldn't",
+            "start_ms": 104240,
+            "end_ms": 108720
+          },
+          {
+            "id": 29,
+            "turn": 29,
+            "speaker": "Speaker 4",
+            "text": "be on that tab in the spreadsheet.",
+            "start_ms": 108720,
+            "end_ms": 110480
+          },
+          {
+            "id": 30,
+            "turn": 30,
+            "speaker": "Speaker 4",
+            "text": "So are you saying that you see competitors on that tab for a stage where they don't apply?",
+            "start_ms": 110480,
+            "end_ms": 116320
+          },
+          {
+            "id": 31,
+            "turn": 31,
+            "speaker": "Speaker 1",
+            "text": "Yeah.",
+            "start_ms": 116320,
+            "end_ms": 117360
+          },
+          {
+            "id": 32,
+            "turn": 32,
+            "speaker": "Speaker 1",
+            "text": "I think it was copy pasted.",
+            "start_ms": 117360,
+            "end_ms": 119200
+          },
+          {
+            "id": 33,
+            "turn": 33,
+            "speaker": "Speaker 1",
+            "text": "Each one has the same.",
+            "start_ms": 119200,
+            "end_ms": 120480
+          },
+          {
+            "id": 34,
+            "turn": 34,
+            "speaker": "Speaker 3",
+            "text": "So each sheet has, uh, has, uh, ADO at last year and GitHub Jenkins, JFrog and cloud",
+            "start_ms": 120480,
+            "end_ms": 126720
+          },
+          {
+            "id": 35,
+            "turn": 35,
+            "speaker": "Speaker 3",
+            "text": "piece, right?",
+            "start_ms": 126720,
+            "end_ms": 127520
+          },
+          {
+            "id": 36,
+            "turn": 36,
+            "speaker": "Speaker 3",
+            "text": "So that may not be relevant for monitor.",
+            "start_ms": 127520,
+            "end_ms": 131040
+          },
+          {
+            "id": 37,
+            "turn": 37,
+            "speaker": "Speaker 3",
+            "text": "So fun figure.",
+            "start_ms": 131040,
+            "end_ms": 131840
+          },
+          {
+            "id": 38,
+            "turn": 38,
+            "speaker": "Speaker 3",
+            "text": "It would be a different set of comp competitors that we need to include, which I think we",
+            "start_ms": 131840,
+            "end_ms": 136000
+          },
+          {
+            "id": 39,
+            "turn": 39,
+            "speaker": "Speaker 3",
+            "text": "already identified a while back.",
+            "start_ms": 136000,
+            "end_ms": 137920
+          },
+          {
+            "id": 40,
+            "turn": 40,
+            "speaker": "Speaker 3",
+            "text": "I think we identified top three competitors for every stage.",
+            "start_ms": 137920,
+            "end_ms": 141840
+          },
+          {
+            "id": 41,
+            "turn": 41,
+            "speaker": "Speaker 4",
+            "text": "That's when we tiered them right.",
+            "start_ms": 141840,
+            "end_ms": 144400
+          },
+          {
+            "id": 42,
+            "turn": 42,
+            "speaker": "Speaker 4",
+            "text": "Tier one, tier two, tier three.",
+            "start_ms": 144400,
+            "end_ms": 145760
+          },
+          {
+            "id": 43,
+            "turn": 43,
+            "speaker": "Speaker 4",
+            "text": "So this, this where we are right now is we're looking at just tier one competitors.",
+            "start_ms": 145760,
+            "end_ms": 149760
+          },
+          {
+            "id": 44,
+            "turn": 44,
+            "speaker": "Speaker 4",
+            "text": "That's probably why I cut and paste them.",
+            "start_ms": 149760,
+            "end_ms": 151200
+          },
+          {
+            "id": 45,
+            "turn": 45,
+            "speaker": "Speaker 4",
+            "text": "Cause those are all tier ones.",
+            "start_ms": 151200,
+            "end_ms": 152560
+          },
+          {
+            "id": 46,
+            "turn": 46,
+            "speaker": "Speaker 4",
+            "text": "So we're just focusing on tier one right now.",
+            "start_ms": 152560,
+            "end_ms": 155280
+          },
+          {
+            "id": 47,
+            "turn": 47,
+            "speaker": "Speaker 4",
+            "text": "So if they don't apply to that stage, don't worry about it.",
+            "start_ms": 155280,
+            "end_ms": 157360
+          },
+          {
+            "id": 48,
+            "turn": 48,
+            "speaker": "Speaker 4",
+            "text": "Makes sense.",
+            "start_ms": 157360,
+            "end_ms": 158880
+          },
+          {
+            "id": 49,
+            "turn": 49,
+            "speaker": "Speaker 1",
+            "text": "So just pick the ones out of that list that apply to our stage.",
+            "start_ms": 158880,
+            "end_ms": 162480
+          },
+          {
+            "id": 50,
+            "turn": 50,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 162480,
+            "end_ms": 163520
+          },
+          {
+            "id": 51,
+            "turn": 51,
+            "speaker": "Speaker 3",
+            "text": "We just use the tier one competitors and if they're not, if they don't, uh, not",
+            "start_ms": 164880,
+            "end_ms": 170080
+          },
+          {
+            "id": 52,
+            "turn": 52,
+            "speaker": "Speaker 3",
+            "text": "applicable, then we don't have to fill out anything for them yet for now, but then we'll",
+            "start_ms": 170080,
+            "end_ms": 174240
+          },
+          {
+            "id": 53,
+            "turn": 53,
+            "speaker": "Speaker 4",
+            "text": "move to tier two and tier three.",
+            "start_ms": 174240,
+            "end_ms": 176480
+          },
+          {
+            "id": 54,
+            "turn": 54,
+            "speaker": "Speaker 4",
+            "text": "Then we'll look at those.",
+            "start_ms": 176480,
+            "end_ms": 177520
+          },
+          {
+            "id": 55,
+            "turn": 55,
+            "speaker": "Speaker 3",
+            "text": "Do we need to add a line item for GitLab as well?",
+            "start_ms": 177520,
+            "end_ms": 182080
+          },
+          {
+            "id": 56,
+            "turn": 56,
+            "speaker": "Speaker 3",
+            "text": "Because I think that's the same over here.",
+            "start_ms": 182080,
+            "end_ms": 184720
+          },
+          {
+            "id": 57,
+            "turn": 57,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 184720,
+            "end_ms": 186080
+          },
+          {
+            "id": 58,
+            "turn": 58,
+            "speaker": "Speaker 4",
+            "text": "We should add a, I think you asked me that before, right?",
+            "start_ms": 186080,
+            "end_ms": 190000
+          },
+          {
+            "id": 59,
+            "turn": 59,
+            "speaker": "Speaker 4",
+            "text": "Or someone asked me.",
+            "start_ms": 190000,
+            "end_ms": 192160
+          },
+          {
+            "id": 60,
+            "turn": 60,
+            "speaker": "Speaker 5",
+            "text": "I'm just looking at it.",
+            "start_ms": 192160,
+            "end_ms": 193280
+          },
+          {
+            "id": 61,
+            "turn": 61,
+            "speaker": "Speaker 5",
+            "text": "Brian asked.",
+            "start_ms": 193280,
+            "end_ms": 194000
+          },
+          {
+            "id": 62,
+            "turn": 62,
+            "speaker": "Speaker 1",
+            "text": "Yeah, we did.",
+            "start_ms": 195280,
+            "end_ms": 195840
+          },
+          {
+            "id": 63,
+            "turn": 63,
+            "speaker": "Speaker 5",
+            "text": "Because the way without it, you're basically putting all the things that we're better at.",
+            "start_ms": 195840,
+            "end_ms": 202480
+          },
+          {
+            "id": 64,
+            "turn": 64,
+            "speaker": "Speaker 4",
+            "text": "Yeah, for sure.",
+            "start_ms": 202480,
+            "end_ms": 204240
+          },
+          {
+            "id": 65,
+            "turn": 65,
+            "speaker": "Speaker 4",
+            "text": "For sure.",
+            "start_ms": 204240,
+            "end_ms": 204720
+          },
+          {
+            "id": 66,
+            "turn": 66,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 204720,
+            "end_ms": 205760
+          },
+          {
+            "id": 67,
+            "turn": 67,
+            "speaker": "Speaker 4",
+            "text": "Right.",
+            "start_ms": 205760,
+            "end_ms": 206000
+          },
+          {
+            "id": 68,
+            "turn": 68,
+            "speaker": "Speaker 2",
+            "text": "Ideally, when we pick like the 10 to 15 features, though, some of those were like",
+            "start_ms": 206000,
+            "end_ms": 213200
+          },
+          {
+            "id": 69,
+            "turn": 69,
+            "speaker": "Speaker 2",
+            "text": "GitLab only.",
+            "start_ms": 213200,
+            "end_ms": 213840
+          },
+          {
+            "id": 70,
+            "turn": 70,
+            "speaker": "Speaker 2",
+            "text": "Some of those were like GitLab didn't have.",
+            "start_ms": 213840,
+            "end_ms": 216320
+          },
+          {
+            "id": 71,
+            "turn": 71,
+            "speaker": "Speaker 1",
+            "text": "Well, I thought it was supposed to be not, none of them should be GitLab only, right?",
+            "start_ms": 216320,
+            "end_ms": 221040
+          },
+          {
+            "id": 72,
+            "turn": 72,
+            "speaker": "Speaker 1",
+            "text": "It should be all through the lens of.",
+            "start_ms": 221040,
+            "end_ms": 222640
+          },
+          {
+            "id": 73,
+            "turn": 73,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 222640,
+            "end_ms": 222960
+          },
+          {
+            "id": 74,
+            "turn": 74,
+            "speaker": "Speaker 4",
+            "text": "Exactly.",
+            "start_ms": 222960,
+            "end_ms": 224480
+          },
+          {
+            "id": 75,
+            "turn": 75,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 224480,
+            "end_ms": 224720
+          },
+          {
+            "id": 76,
+            "turn": 76,
+            "speaker": "Speaker 2",
+            "text": "It should be like market lens.",
+            "start_ms": 224720,
+            "end_ms": 226000
+          },
+          {
+            "id": 77,
+            "turn": 77,
+            "speaker": "Speaker 2",
+            "text": "So in an ideal world, most of them are like, this is what I'm shopping for, the solution.",
+            "start_ms": 226000,
+            "end_ms": 230720
+          },
+          {
+            "id": 78,
+            "turn": 78,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be GitLab only.",
+            "start_ms": 230720,
+            "end_ms": 233840
+          },
+          {
+            "id": 79,
+            "turn": 79,
+            "speaker": "Speaker 2",
+            "text": "Some of them might be like competitor only.",
+            "start_ms": 233840,
+            "end_ms": 236720
+          },
+          {
+            "id": 80,
+            "turn": 80,
+            "speaker": "Speaker 2",
+            "text": "So that somebody would look at it and be like, this looks honest and trustworthy and like",
+            "start_ms": 236720,
+            "end_ms": 240960
+          },
+          {
+            "id": 81,
+            "turn": 81,
+            "speaker": "Speaker 2",
+            "text": "an accurate assessment of the market.",
+            "start_ms": 240960,
+            "end_ms": 243360
+          },
+          {
+            "id": 82,
+            "turn": 82,
+            "speaker": "Speaker 4",
+            "text": "Fair.",
+            "start_ms": 243360,
+            "end_ms": 244000
+          },
+          {
+            "id": 83,
+            "turn": 83,
+            "speaker": "Speaker 4",
+            "text": "Yeah.",
+            "start_ms": 244000,
+            "end_ms": 244480
+          },
+          {
+            "id": 84,
+            "turn": 84,
+            "speaker": "Speaker 2",
+            "text": "And then, yeah, I think Samia for this, just to kind of reiterate for this one,",
+            "start_ms": 244480,
+            "end_ms": 249920
+          },
+          {
+            "id": 85,
+            "turn": 85,
+            "speaker": "Speaker 2",
+            "text": "we're only doing these five competitors.",
+            "start_ms": 249920,
+            "end_ms": 251680
+          },
+          {
+            "id": 86,
+            "turn": 86,
+            "speaker": "Speaker 2",
+            "text": "So we'll do the other ones in a later stage.",
+            "start_ms": 251680,
+            "end_ms": 253680
+          },
+          {
+            "id": 87,
+            "turn": 87,
+            "speaker": "Speaker 2",
+            "text": "And then if the vendor bills themselves as a platform.",
+            "start_ms": 254480,
+            "end_ms": 261680
+          }
+        ],
+        "changed_line_ids": [
+          75
+        ],
+        "fallbacks": 2,
+        "wall_ms": 63536.9
+      }
+    ]
+  }
+}

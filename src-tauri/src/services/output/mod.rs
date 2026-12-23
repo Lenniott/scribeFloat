@@ -247,9 +247,10 @@ pub fn format_dictate_segments(segments: &[Segment]) -> String {
         .filter(|s| !s.is_empty())
         .collect::<Vec<_>>()
         .join(" ");
-    dedup::dedup_repeated_block(&dedup::dedup_consecutive_phrases(
+    let deduped = dedup::dedup_repeated_block(&dedup::dedup_consecutive_phrases(
         &dedup::dedup_exact_halves(&joined),
-    ))
+    ));
+    cleanup::soften_short_dictate_paste(&deduped)
 }
 
 #[cfg(test)]
@@ -751,4 +752,18 @@ mod tests {
         let result = svc.format_dictate_text(&segments);
         assert_eq!(result, "hello world again");
     }
+
+    #[test]
+    fn format_dictate_text_softens_short_spelling_utterance() {
+        let svc = OutputService;
+        let segments = vec![Segment {
+            start_ms: 0,
+            end_ms: 500,
+            text: "Apple.".to_string(),
+            source: None,
+            speaker: None,
+        }];
+        assert_eq!(svc.format_dictate_text(&segments), "apple");
+    }
+
 }
